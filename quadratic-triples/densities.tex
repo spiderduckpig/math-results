@@ -1,0 +1,948 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,top=1.025in,bottom=1.025in,left=1.025in,right=1.025in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173D57}
+\definecolor{accent}{HTML}{106C6B}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Brian Yu},pdftitle={Quadratic densities for triples},pdfsubject={EXTREMAL COMBINATORICS}]{hyperref}
+\usepackage{microtype}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Brian Yu}
+\fancyhead[R]{\small\color{ink}Quadratic densities for triples}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}{Claim}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{2.3pt}
+\usepackage{enumitem}
+\setlist{topsep=4pt,itemsep=3pt,parsep=1pt,leftmargin=1.65em}
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\begin{document}
+\thispagestyle{plain}
+\noindent {\small\sffamily\color{accent}\textbf{EXTREMAL COMBINATORICS}\hfill PREPRINT\quad 29 DECEMBER 2026}\par
+\vspace{9pt}
+\noindent {\color{ink}\LARGE\bfseries Quadratic Brown--Erd\H{o}s--S\'os densities\\[2pt] for triple systems\par}
+\vspace{6pt}
+\noindent {\large Brian Yu}\par
+\vspace{9pt}
+\hrule height .35pt
+\vspace{8pt}
+\noindent\begin{minipage}{\linewidth}\small
+\textbf{Abstract.} For each fixed even \(k\ge8\), we determine the limiting maximum number of triples per \(n^2\) on \(n\) vertices when every \(k\) triples span more than \(k+2\) vertices. The value is \(3/16\) for \(3\nmid k\), and \(2/11\) for \(k\equiv6\pmod{12}\). When \(12\mid k\), a recurrence gives the exact density. It starts at \(31/184\) and tends to \(1/6\). We construct finite systems by attaching diamonds along pairs, and bound their efficiency by counting pairs through minimal tight witnesses. Finite computations check the lists of attainable sizes used in the upper bounds.
+\end{minipage}
+\vspace{7pt}
+\hrule height .35pt
+\vspace{6pt}
+\section{The density and the three cases}\label{intro}
+
+Let \(f_3(n;v,k)\) be the largest number of distinct triples on \(n\) vertices such that every \(k\) triples span more than \(v\) vertices. The limit
+\[
+           \pi(k)=\lim_{n\to\infty} \frac{f_3(n;k+2,k)}{n^2}
+\]
+exists by Delcourt and Postle \cite{dp}. We use the normalization by \(n^2\) throughout.
+
+\begin{theorem}\label{thm}
+For every even \(k\ge8\),
+\[
+ \pi(k)=
+ \begin{cases}
+  3/16 & 3\nmid k,\\
+  2/11 & k\equiv6\pmod {12},\\
+  L_{k/4}/(6L_{k/4}-2) & 12\mid k.
+ \end{cases}
+\]
+To compute \(L_h\), set \(g(i)=2i^2-i+1,\ c_1=1\), and for \(2\le n\le h\) put
+\begin{align*}
+ c_n&=\sum_{i=1}^{n-1}(-1)^{n-i-1}c_i\binom{g(i)}{n-i},&
+ u_n&=\sum_{i=1}^{n-1}(-1)^{n-i-1}(n-i)c_i\binom{g(i)}{n-i}.
+\end{align*}
+Then \(L_h=3+2\sum_{n=2}^h u_n\).
+\end{theorem}
+
+For example, the first three multiples of twelve give
+\[
+ \pi(12)=\frac{31}{184},\qquad
+ \pi(24)=\frac{83431}{500584},\qquad
+ \pi(36)=\frac{2756303719}{16537822312}.
+\]
+Along multiples of twelve the excess above \(1/6\) is \(\exp(-(k/4)\log k+O(k))\). Thus the even sequence has exactly three accumulation points.
+
+\subsection*{Context}
+The theorem addresses Question~5.1 of Chao, Huang and Liu \cite{chl}. Their work settles the odd case and shows strict excess over \(1/6\) for every even \(k\ge4\). For \(k=8\) we use the known value due to Liu and Wang \cite{lw} and Wu and Peng \cite{wp}, resolving a conjecture of Pikhurko and Sun. The lower bound \(31/184\) at twelve has also been reported \cite{left}. The general Brown--Erd\H{o}s--S\'os problem includes other relations between \(v\) and \(k\).
+
+\subsection*{Why twelve occurs}
+A diamond consists of two triples \(xuv,yuv\) with tip pair \(xy\). A single edge \(xyz\) can be combined with this diamond to form a five-vertex configuration of three edges using only eight covered pairs. If many copies share a missing pair, any \(k/3\) copies on that pair span at most \(k+2\) vertices when \(3\mid k\). There is a corresponding obstruction for two diamonds with a common tip pair when \(4\mid k\). When both obstructions apply, the best configuration grows recursively. The recurrence in the theorem counts the diamonds by their dependencies.
+
+\subsection*{Proof map}
+The lower bounds use a probabilistic construction followed by a packing theorem. The upper bounds count pairs of vertices, starting with the pairs directly covered by triples. A tight set of \(j\) triples on \(j+2\) vertices provides additional pairs that can be counted. If many tight sets use the same pairs, the corresponding incidence graph often has to be a forest. To prove this, we show that a cycle would admit a segment with optional attachments reaching exactly \(k\) triples. This develops the alteration and incidence methods of \cite[Sections 2--3]{chl}.
+
+\begin{center}
+\small\begin{tabular}{@{}ll@{}}
+\toprule
+Cases & Upper bound\\
+\midrule
+\(3\nmid k\), \(k\ge16\) & Section~\ref{general}, an upper bound for all even \(k\ge16\)\\
+\(k=10,14\) & Sections~\ref{ten} and \ref{fourteen}, removing small tight sets\\
+\(k\equiv6\pmod{12}\), \(k\ge18\) & Section~\ref{six}, an upper bound for multiples of six\\
+\(12\mid k\), \(k\ge36\) & Sections~\ref{atomic}--\ref{big}, including the recurrence checks\\
+\(k=24,12\) & Section~\ref{atomic} and Sections~\ref{twentyfour} and \ref{twelve}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The common lemmas are in Section~\ref{assembly}. Two small programs accompany the proof. The finite tests used in the upper bounds are in \texttt{spectra.py}. The recurrence and a direct construction through the case \(k=24\) are in \texttt{ideals.py}. Both use only the Python standard library.
+
+\section{Lower bounds}\label{seeds}
+\subsection{Packing with additive restrictions}
+
+Fix \(k\ge 3\). A seed consists of a finite nonempty triple system \(E\) on its support \(V\) and a set \(J\) of reserved pairs including its shadow. Require that each \(j\le k\) edges use at least \(j+2\) vertices, with strict inequality for \(j=k\). Call exact equality tight, and let \(B=\binom V2\setminus J\). The shadow is the set of pairs contained in a triple. Suppose every tight set of at most \(k\) edges whose support contains a pair of \(B\) has size in a set \(S\subset\mathbb N_{>0}\) closed under addition and missing \(k\). Then
+\[
+       \liminf_{n\to\infty} n^{-2} f_3(n;k+2,k)\ \ge\ |E|/(2|J|).
+\]
+
+\paragraph{Proof.} Suppose the minimum size of such a tight set is at least \(u\), initially \(u=2\). We replace the seed with a new one satisfying the same conditions with \(2u\) in place of \(u\) and losing arbitrarily little in the ratio \(|E|/|J|\). Iterating a bounded number of times gives minimum size greater than \(k/2\), so the packing theorem of Glock, Joos, Kim, K\"uhn, Lichev and Pikhurko \cite[Theorem~3.1]{packing}, in the form of \cite[Lemma~3.4]{chl}, proves the assertion. If \(B\) is empty the packing theorem already applies.
+
+Write \(s=|V|, b=|B|\). Take \(N\) clones per vertex. Select each clone pair over any pair of \(B\) independently with probability \(\delta\), and let \(Z\) count these pairs. For every transversal copy of the seed independently toss a coin of success probability \(c\delta^{-b}N^{2-s}\), retaining the copy if successful and if all of its pairs above \(B\) were selected. Take \(c=L\delta\), with \(L\) a large constant, \(\delta\) sufficiently small depending on the seed and \(L\), and \(N\) sufficiently large. The expected number of retained copies is \(cN^2\) and \(\mathbb E Z=b\delta N^2\).
+
+For \(2\le q\le k\) distinct copies, write \(h\) for \(qs\) minus the number of distinct clones used. Let \(D\) be \(qb\) minus the number of distinct clone pairs over \(B\) that occur in these copies. The expected number of retained ordered tuples with prescribed \(q,h,D\) is at most
+\[
+        C_{k,s}\,c^q\delta^{-D}N^{2q-h},
+\]
+by specifying all coincidences between their vertices. Count as bad any tuple having \(h>2q-2\) or having \(h=2q-2\) and \(D\le q-2\). The expected total \(Y\) is \(O_{k,s,L,\delta}(N)+O_{k,s,L}(\delta^2 N^2)\), hence at most \(cN^2/4\) with these choices. If \(X\) copies are retained, some outcome has
+\[
+          X-Y-(L/(4b))Z\ \ge\ cN^2/2 .
+\]
+Delete a copy per bad tuple. The \(M\ge X-Y\) survivors are edge-disjoint by the \(q=2\) condition, and \(Z/M\le 4b/L\). Reserve the images of \(J\) and all selected clone pairs on the support of the survivors. The ratio is at least \(|E|/(|J|+4b/L)\).
+
+Consider any choice of at most \(k\) triples from \(q\ge2\) surviving copies, with \(j_i\) triples taken in each. Their support has size at least
+\(\sum_i(j_i+2)-h\ge\sum_i j_i+2\).
+Equality forces equality in every copy, \(h=2q-2\), and every clone shared by two or more of these copies in the full tuple must occur in the chosen support of \emph{each} of those copies. This follows by counting, for each clone of multiplicity \(a\), the maximum possible saving \(a-1\) in the union.
+
+In this equality case \(D\ge q-1\). Make a bipartite graph on copies and repeated pairs over \(B\), with membership as adjacency. It is a forest. Indeed, along any cycle on \(p\) copies, order those copies along the cycle. Each after the first repeats at least two vertices, and the last repeats at least three since its incident pair nodes are distinct. This would give \(h\ge 2p-1\) on that subtuple, which was excluded. If there are \(l\) pair nodes the graph has \(q+l\) vertices and \(D+l\) edges, so it is a tree. Each copy therefore witnesses an unreserved pair in the old seed by the equality condition above. Every \(j_i\) lies in \(S\) and is at least \(u\). Thus their sum lies in \(S\), is different from \(k\), and is at least \(2u\). Tight sets contained in one copy have all their pairs reserved in the new seed. This proves the replacement claim. The loss can be made arbitrarily small by taking \(L\) large at each of the finitely many steps. \(\square\)
+
+Taking \(S=3\mathbb N_{>0}\) and \(E=\{abc,auv,buv\}\) with the eight covered pairs as \(J\) gives \(3/16\) for every \(k\ge4\) with \(3\nmid k\). Indeed, only the full triple of edges can witness \(cu\) or \(cv\), the two unreserved pairs. Taking \(S=2\mathbb N_{>0}\) and a single diamond with just its five covered pairs reserved recovers the odd-size construction of Chao, Huang and Liu.
+
+Take the two diamonds \(xuv,yuv\) and \(xst,yst\) on six distinct vertices. They have four triples and eleven reserved pairs (their ten shadow pairs and the common tip pair \(xy\)). All other pairs are witnessed only by all four triples. The same argument, with \(S=4\mathbb N_{>0}\), gives
+\[
+                        \pi(k)\ge 2/11
+\]
+whenever \(4\nmid k\) and \(k\ge5\).
+
+\subsection{A recursively closed family of diamonds}\label{build}
+Let \(12\mid k\) and \(h=k/4\).
+Begin with a single triple \(abc\), with its three covered pairs reserved. Put a diamond on \(ab\) with two fresh core vertices, reserving its five newly covered pairs. From now on take any unreserved pair witnessed by a tight set of at most \(k/2\) edges, attach a diamond on that pair with two fresh core vertices, and reserve all six pairs of the diamond. Stop when no such pair exists.
+
+By induction each nonempty choice of triples has at least two more vertices than edges. At a step with some old edges present, equality can persist if the old edges form a tight set and the new edges, if used, are a whole diamond whose tips are already in the support. The only other tight choices are a single new edge or the new diamond. All pairs in those are reserved. Thus every tight choice of at least three triples consists of the initial triple followed by whole diamonds attached along pairs in the support. Such a choice has odd size, so no tight \(k\)-set occurs.
+
+After the first diamond, each new diamond belongs to a tight choice comprising the initial triple and at most \(h\) diamonds, including itself. Indeed \(1+2t\le k/2\) gives \(t+1\le h\) for a preceding tight witness. We bound the number of such choices, uniformly in any finite prefix of the process. A choice of \(t\) diamonds containing the initial triple can be encoded by assigning distinct labels \(1,\ldots,t\) to its diamonds. Fix names for each diamond's two new vertices in the construction, in addition to the names \(a,b,c\). Each diamond label records a pair among the \(2t+3\) named vertices on which it was attached. Every valid record determines at most one labelled choice, by following the acyclic dependencies starting with \(a,b,c\), since no pair is used twice as a tip. Each unlabelled choice contributes \(t!\) records. Thus any prefix contains at most
+\[
+              \sum_{t=1}^h t\,\binom{2t+3}{2}^{t}/t!
+              \ \le\ \exp(h\log h+O(h))
+\]
+diamonds. This also proves termination.
+
+With \(B_h\) diamonds there are \(L_h=1+2B_h\) triples and \(8+6(B_h-1)=3L_h-1\) reserved pairs. Since every pair witnessed by at most \(k/2\) edges is reserved at termination, \cite[Theorem~3.1]{packing} yields \(\pi(k)\ge L_h/(6L_h-2)\).
+
+\subsection{Dependencies and enumeration}\label{depend}
+For the construction that defines \(B_h\), an ideal slot is a pair where a diamond is to be added after \(D_0\). The parents of a slot are the diamonds introducing its two endpoints, ignoring endpoints of \(S\). No slot uses both fresh vertices of a single diamond, since those two vertices already form a reserved pair. A slot's ancestors are the parents together with all their recursive parents, including \(D_0\). If there are \(t\) ancestors, its primitive witness is \(S\) and these \(t\) diamonds, of size \(r=1+2t\). To see this when each diamond is treated as a unit, the slot is not in a single atom, and any tight choice witnessing it and using more than one atom must start with \(S,D_0\) and include the parents of every later diamond it uses. Peel off diamonds in reverse order as above. The same description holds for the underlying triples by that proof. Thus the slots are precisely those generated with \(t\le h-1\). This also proves order independence by generating them by increasing ancestor count.
+
+Order diamonds in the unbounded ideal by dependence, putting each diamond above all of its ancestors. A finite nonempty downward closed selection of \(i\) diamonds includes the first diamond. Together with the singleton it spans \(2i+3\) vertices and has \(6i+2\) reserved pairs. Thus exactly
+\[
+                      g(i)=2i^2-i+1
+\]
+new diamonds can be added individually. Any subset of these can be added at once as incomparable elements.
+
+Fix a downward closed base of size \(a\ge1\), and let \(c_n\) be the number of downward closed supersets of size \(n\), starting with \(c_a=1\). Let \(u_n\) count those with a unique maximal element outside the base, counting maximality amongst the added elements. Then for \(n>a\)
+\[
+ c_n=\sum_{j=1}^{n-a}(-1)^{j-1}c_{n-j}\binom{g(n-j)}j,\qquad
+ u_n=\sum_{j=1}^{n-a}(-1)^{j-1}j c_{n-j}\binom{g(n-j)}j .
+\]
+These identities follow by marking \(j\) maximal new elements and removing them. A set with \(d\) new maximal elements has alternating sum one in the first identity and alternating weighted sum \(\mathbf1_{d=1}\) in the second. Write \(U(a,h)=\sum_{n=a+1}^h u_n\). Then \(B_h=1+U(1,h)\), since every principal ideal is determined by its top diamond. A slot of ancestor count \(t\) has loss, meaning number of diamonds depending on its diamond \(v\) including itself, at most \(1+U(t+1,h)\). Take the base to be \(v\) and all its ancestors.
+
+In fact its loss equals
+\[
+             b_{t,h}=1+U(t+1,h)-U_*(t,h-1),
+\]
+where \(U_*\) uses the same recurrence with \(g(i)-1\). In the extensions counted by \(U(t+1,h)\), the unique maximal new element either lies above \(v\), in which case the entire extension is exactly its principal ideal, or it does not. In the latter case remove \(v\). One obtains just the extensions of the ancestor base of size \(t\) with a unique maximal new element, avoiding \(v\). The inverse is to put \(v\) back. Since \(v\) is always available at every intermediate step without it, the extension count uses \(g(i)-1\). This proves the formula and in particular shows \emph{loss depends only on the number of ancestors}.
+
+To estimate the order of \(B_h\), count just chains of diamonds. After \(i\) members of a chain, one can attach a diamond between one of the last two fresh vertices and any earlier vertex outside the last attachment pair. This gives \(4i-2\) choices with the entire chain as the ancestor set. The last member determines the chain, so
+\[
+ \prod_{i=1}^{h-1}(4i-2)
+ \ \le B_h\le \sum_{i=1}^h \frac{i}{i!}\binom{2i+3}{2}^{i}.
+\]
+Both logarithms equal \(h\log h+O(h)\). Since \(L_h/(6L_h-2)-1/6=1/(6(3L_h-1))\), the excess in the theorem follows once the upper bound has been proved.
+
+\section{Tight sets, trees and attainable sums}\label{assembly}
+For all upper bounds we work in a \(k\)-sparse system. This means that every nonempty set of \(j\le k\) triples spans at least \(j+2\) vertices, with strict inequality when \(j=k\). By Delcourt and Postle \cite[Theorem~2.1]{dp} this suffices for the limiting upper bound. More precisely, the additional restrictions for \(j<k\) preserve the limit superior after division by \(n^2\). We use only this equality of limit superiors.
+
+\subsection{Primitive witnesses}
+We allow triples to be grouped into disjoint units, called atoms. Throughout Sections~\ref{general}--\ref{fourteen} the atoms are the individual triples. From Section~\ref{atomic} onwards some atoms are diamonds.
+Each atom \(A\) has a positive integer size \(s(A)\) and a support of \(s(A)+2\) vertices. For a collection \(B\) of atoms let \(s(B)\) be the sum of sizes and \(V(B)\) the union of supports. We assume
+\[
+      |V(B)|\ge s(B)+2 \qquad(0<s(B)\le k)
+\]
+with strict inequality at \(k\). Equality below \(k\) defines a tight collection. A witness for a pair \(p\) is a tight collection with \(p\subseteq V(B)\). Primitivity refers to inclusion among subcollections witnessing that pair. A smaller disjoint witness does not affect primitivity.
+
+If tight \(A,B\) have a common atom and \(s(A\cup B)\le k\), then
+\[
+         V(A\cap B)=V(A)\cap V(B)
+\]
+and both intersection and union are tight. Indeed the lower bounds on union and intersection already use up \(|V(A)|+|V(B)|\). If the atom sets are disjoint but their supports meet on a pair, then, for total size at most \(k\), they meet on exactly that pair and their union is tight. In particular every tight subcollection straddling this split cuts into two tight parts which both witness the joining pair. This follows from the same count. Two distinct primitives at a pair therefore have disjoint atom sets whenever the total fits.
+
+Consider a tight set \(X=A\sqcup B\) made of two primitive witnesses for the same pair. The \(s(A)s(B)\) pairs joining the exclusive vertices of the two sides will be called its \emph{cross pairs}. At each of them \(X\) is primitive. Indeed a tight subset containing both exclusive vertices must take atoms on both sides. Equality in the support count forces the two selections to be tight and meet on the original joining pair. This forces each entire side by primitivity.
+
+\paragraph{Uniqueness.} This decomposition of \(X\), when it exists, is unique as an unordered split. In fact every proper tight subset of \(X\) lies in one side, by the very same argument applied to any subset using atoms of both sides. In another split each of the two parts would therefore lie within one of the original parts, forcing equality.
+
+We call a tight union constructed by such a split a block. Its size is its total number of triples. In particular a block with a split of sizes \(a,b\) has \(ab\) cross pairs. A primitive witness on a pair in the support of a tight set will be called external if its atoms are disjoint from the set.
+
+\subsection{Gluing along a tree}\label{tree}
+Take a finite rooted tree of tight collections. On an edge \(X\to Y\) specify a pair \(p\) on both supports. Impose the following conditions.
+
+\begin{enumerate}
+\item \(Y\) is primitive at \(p\) and external to \(X\), meaning that they have no common atom.
+\item The incoming pair at a vertex differs from every outgoing pair there.
+\item Children attached at the same pair are distinct as \emph{sets of atoms}.
+
+\end{enumerate}
+These are only local checks. In particular we have not required disjointness between a child and a distant vertex of the tree.
+
+\paragraph{Lemma.} If the sum of the sizes of its node labels, counting every occurrence, is at most \(k\), the collections throughout the tree are pairwise disjoint in atoms. Their union is tight. At every edge cut, the supports of the two sides intersect exactly on the specified pair. In particular the sum cannot be \(k\).
+
+\paragraph{Proof.} Induct on the number of vertices. Remove a leaf \(Y\) at pair \(p\) on its parent \(X\). Suppose \(Y\) shares any atom with the union \(U\) of the remaining tree. The intersection lemma gives a tight intersection witnessing \(p\), so \(Y\subseteq U\) by primitivity. But \(Y\) avoids \(X\) by the first local check.
+
+Cut the remaining tree at vertex \(X\) and consider the branches. If \(Y\) uses atoms on both sides of any branch cut, it includes the cut pair \(q\) on its support, with a proper tight part witnessing \(q\) on each side. Now \(Y\) meets \(X\) precisely at \(p\) on vertices, since it is external. The pair \(q\) lies in both, so \(q=p\). A proper tight part witnessing \(p\) contradicts primitivity. Hence \(Y\) is wholly contained in one branch. That branch must meet \(X\) on \(p\), by the cut assertion for the smaller tree. It cannot be the incoming branch by condition 2.
+
+Thus the branch begins at a sibling \(Z\) attached to \(X\) at \(p\). The two are distinct primitive witnesses at \(p\) by conditions 1 and 3, so \(Y\) avoids \(Z\) in atoms. Apply the same cut argument inside this branch at \(Z\). Containment would require an outgoing pair of \(Z\) equal to \(p\), forbidden by condition 2. This rules out the overlap with \(U\).
+
+It follows that \(Y\) is external to \(U\). They meet on \(p\), so their union is tight. Every proper connected subtree is tight by induction. The two sides of any cut are disjoint on atoms, tight and meet on the joining pair, giving the full cut assertion. \(\square\)
+
+Condition 2 is essential. Take two atoms \(A,B\) meeting at \(p\), with a rooted three-vertex path labelled \(A,B,A\) joined twice at \(p\). Adjacent labels are disjoint and primitive but the repeated label makes the conclusion false. Condition 3 is essential for the same example rooted at its middle.
+
+The lemma also holds for arbitrary tight child witnesses if condition 3 is strengthened to require atom-disjointness of children at the same pair. In the overlap case take a minimal witness \(T\) for \(p\) \emph{within the tight intersection \(Y\cap U\)}. Repeat the cut argument with \(T\) in place of \(Y\). Since \(T\subseteq Y\), it avoids \(X\) and every sibling attached to \(X\) at \(p\) on atoms. The rest of the proof is identical. Thus for attachments at distinct outgoing pairs, externality alone suffices. A nested option can be treated as a single tight witness, provided it is external. For a three-option and an additional atom this follows either from the original lemma applied to the two-step path, or directly because the added atom uses a vertex of the three-option outside the original block.
+
+\subsection{Blocks with options}\label{paths}
+An option consists of a further external witness attached at a specified pair. The tree lemma lets us count choices simultaneously when their total fits the cutoff. If one addition is used to grow a block, the other options stay available when they fit. The new cross pairs each contain a vertex outside the old block, so old options are rooted away from these new pairs.
+
+Designate some cross pairs of each terminal block as ports. Use the bipartite graph with the blocks on one side and pairs on the other, with edges precisely at these incidences. Along a simple path of distinct blocks, the connecting pairs are distinct. Each block is primitive at its incoming pair and, when the sum fits, disjoint from the preceding block by primitivity there. Rooting at the first block, the tree lemma applies, including options away from the connecting pairs. Distinct blocks on a path are therefore disjoint in atoms whenever their total size fits. In particular no such path can attain exactly \(k\) triples.
+
+On a cycle the sum of the unextended sizes must exceed \(k\). Otherwise opening it at one pair would give a path whose first block meets the rest exactly on its first connecting pair, although the closing pair is different. Hence in the periodic list obtained by repeating a cycle, any consecutive segment attaining \(k\) would use fewer blocks than one full period. The path argument forbids such a segment.
+
+Once an incidence graph is a forest, root every component containing a block at a pair. Each pair can serve as a child of only one block. Consequently if each block can pay its demand from the capacities of all its ports except any one, all blocks can be paid simultaneously.
+
+\subsection{A test using two adjacent starting positions}\label{filter}
+Here is a finite test used in three places. Each letter in an alphabet \(\mathcal A\) is a set of positive attainable sizes for a block. Replacing a letter by a nonempty subset, with the same minimum, only makes it harder to rule out a periodic list avoiding the target \(k\).
+
+For \(S\subseteq\{0,\ldots,k\}\), put \(V(\varnothing)=1\), put \(V(S)=0\) when \(k\in S\), and otherwise take
+\[
+ V(S)=\max_{A\in\mathcal A}V\big((S+A)\cap[0,k]\big).
+\]
+Here \(S+A\) contains every sum \(s+a\). Each nonempty successor has larger minimum, so the recursion terminates. Keep only the letters \(A\) with \(V((\{0\}\cup A)\cap[0,k])=1\), and repeat with the reduced alphabet.
+
+Indeed, if \(A\) occurs in a periodic list avoiding \(k\), append its subsequent letters in order. The initial \(\{0\}\cup A\) and its successors record totals from the start at \(A\) or immediately after it. All must pass \(k\) without hitting it. Thus each letter of that periodic list survives every round. An empty alphabet proves impossibility. The program \texttt{spectra.py} implements the recursion, using bit \(j\) for the presence of total \(j\).
+
+\section{The general bound for even sizes from sixteen onwards}\label{general}
+We prove that any \(k\)-sparse triple system \(F\) on \(n\) vertices satisfies
+\( (8/3)|F|\le \binom n2\). For even \(k\ge16\) not divisible by three, the construction in Section~\ref{seeds} attains the resulting limit.
+
+\subsection{Initial demands}
+
+Join triples sharing a pair. Every component has fewer than \(k\) edges since \(k\) in connected order would span at most \(k+2\) vertices. In any connected ordering of a component of size \(s\), each triple after the first must introduce exactly one vertex by sparsity. The component covers \(2s+1\) pairs, and different components cover disjoint pairs. For each triple after the first, choose one earlier neighbour. Record their diamond and its tip pair. The \(s-1\) recorded tips are distinct and none is covered in the component. Each joins a new vertex to a vertex omitted from the neighbour, and no later edge can cover an old uncovered pair since it adds one new vertex along a previously covered pair.
+
+Start with one unit at every covered pair. To reach \(8s/3\) for a component of size \(s\ge2\), assign demand \(1/3\) to its recorded diamond if \(s=2\), or \(2/3\) to each recorded diamond if \(s\ge3\). These demands suffice since \(8s/3-(2s+1)=(2s-3)/3\). A singleton component has a surplus of \(1/3\). Our task is to meet these demands with the singleton surpluses and at most one unit per uncovered pair.
+
+Process the recorded diamonds with common tip \(p\) together.
+
+\begin{itemize}
+\item If \(p\) is uncovered, pay one diamond of greatest demand directly from \(p\), calling it the anchor. If there is just one other diamond and both demands are \(1/3\), pay the other one directly as well. For every remaining diamond make an initial block by adjoining it to the anchor, a primitive split of sizes two and two. The block inherits the remaining diamond's demand. If the anchor belongs to a component of size at least three, a third connected edge of this component is available as an optional addition of size one. It attaches at a covered pair in the anchor. Otherwise all demands here are \(1/3\), and any block made here has at least one further diamond at \(p\) available as an optional addition of size two.
+\item If \(p\) is covered, choose one covering triple \(S\) and make a block of \(S\) and each recorded diamond with this tip. The split has sizes one and two. If the diamond belongs to a component of size at least three, or \(S\) belongs to a nonsingleton component, take an adjacent edge in the corresponding component as an optional addition of size one. Otherwise \(S\) is a singleton and the demand is \(1/3\). If \(S\) was chosen to cover just one recorded diamond altogether, pay this demand from its surplus and omit that block. If it was chosen for several, another such diamond is available as an optional addition of size two, rooted at its tip in \(S\).
+
+\end{itemize}
+In the last case the two hosted diamonds are disjoint in edges. Indeed their hosted three-sets are tight with common edge \(S\). If they shared a diamond edge as well, the intersection would be a nontight two-set, since no diamond edge is adjacent to \(S\). In the other cases the assertions of disjointness follow from the distinct components of the diamonds at \(p\) and of any covering edge. Each optional addition is primitive at an internal pair of one side of the split, hence at a pair different from every cross pair. Every block with demand \(2/3\) has an optional addition of size one. The blocks just constructed are distinct by uniqueness of primitive splitting and the choice of a single anchor or covering edge per tip.
+
+At every uncovered pair at least \(1/3\) of capacity remains. Call it light if at least \(2/3\) remains. A nonlight uncovered pair is the tip of a recorded diamond since direct payments have gone only to such pairs.
+
+\subsection{Growing the blocks}
+
+Each block \(X\) retains its demand and its primitive split. We keep optional additions, primitive witnesses of size one or two at distinct pairs in \(V(X)\) other than cross pairs. They are disjoint in edges from \(X\) whenever their sizes fit within the limit \(k-|X|\).
+
+At a block of demand \(1/3\), stop when there are at least two uncovered cross pairs. At demand \(2/3\), stop when there are at least three uncovered cross pairs or at least two light cross pairs. If we stop, designate all uncovered cross pairs as ports. Even after the loss of any one port the remaining ports have enough total capacity to pay the demand.
+
+Otherwise, if there are covered cross pairs, choose an edge covering one of them. Merge this edge with \(X\) along that pair to form the next block \(X'\), with primitive split \(X\) and the new edge. Keep one covering edge for every *other* covered cross pair of \(X\) as a new optional addition. These are distinct outside edges by primitivity of \(X\) and sparsity. The earlier optional additions are also retained.
+
+The only remaining case is failure to stop when every cross pair is uncovered. Then the block has demand \(2/3\) and exactly two cross pairs, with at least one nonlight. Such a split has sizes one and two. Merge the block with a recorded diamond whose tip is a nonlight cross pair, growing from size three to five. Retain the initial optional addition of size one.
+
+These rules are valid. Each new primary addition is a different primitive witness at a cross pair, so it is disjoint from \(X\). A step to size \(k\) is impossible, and the only size-two step starts at three. All retained options attach at distinct pairs in the old block, whereas each new cross pair uses a new vertex. An old or new option of size at most \(k-|X'|\) stays disjoint from \(X'\) by the simultaneous addition rule applied to the primary step and the option at their distinct pairs on \(X\). Larger options can be ignored whenever they do not fit. Thus we may keep a formal list of all options, with the guarantee that any sublist that fits is usable. The procedure must terminate because sizes increase and are bounded. Distinct initial blocks have distinct final blocks. The split of every grown block has a unique side of size at least three, which recovers its parent, whereas initial blocks have both sides of size at most two.
+
+\paragraph{Attainable sizes.} Write \(m\) for the size of a terminal block. In addition to \(m\), we may use the following sizes by adding options, provided they are at most \(k\).
+\[
+\begin{array}{c|l}
+m&\text{guaranteed choices (including the original size)}\\ \hline
+3&\{3,4\}\ \text{or}\ \{3,5\}\\
+4&\{4,5\}\ \text{or}\ \{4,6\}\\
+5&[5,6]\\
+6&[6,8]\\
+7&[7,11]\\
+m\ge8&[m,2m-1]
+\end{array}
+\]
+All intervals here are integer intervals. For \(m=3,4\) use the initial option. At size five we have at least one single-edge option. Indeed the special step from three to five has this property. If the initial option has size two, demand is \(1/3\) and a step from four to five requires at least two covered pairs among at least three cross pairs, giving the extra single-edge option. For every step from size \(j\ge5\), there are at least \(j-1\) cross pairs and at most two uncovered ones. Thus at least \(j-4\) more single-edge options are retained. This gives at least \(2,4,7\) single-edge options at sizes \(6,7,8\) respectively, and at least \(m-1\) thereafter.
+
+\subsection{The terminal forest}
+Section~\ref{paths} shows that any cycle would give a periodic list avoiding a consecutive segment of total \(k\). We exclude every such cycle.
+
+If the largest size \(m\ge8\), start there and take the longest prefix of total minimum size at most \(k\). Its shortfall is less than \(m\), so the initial block alone can make it up.
+
+Now all sizes are at most seven. First let \(k\ge22\). If there is any choice with increment one available, start at a largest block having that property. Take the longest prefix whose minimum sizes sum to \(L\le k\) and set \(g=k-L\). The possible sums of increments form a complete interval from zero to the sum of the option widths, since at least one interval includes 0 and 1 and the rest are intervals or \(\{0,2\}\). Each width is at least a fifth of its minimum size. If the maximum size is at most five, \(g\le4\) and the total width is at least \((k-4)/5>3\), enough by integrality. If the maximum size is six then \(g\le5\) and the initial six gives an extra \(4/5\) over its one-fifth bound. Total width is at least \((k-5+4)/5>4\). If the maximum is seven then \(g\le6\) and the initial block gives width four. For \(g=5,6\), the rest has minimum sum at least \(22-6-7=9\), hence width at least two more. Smaller gaps need no other choices.
+
+If all options are \(\{0,2\}\) the blocks have sizes three and four. Start with a three if there is one. Take the same longest prefix and if its sum is odd discard the initial three. This leaves an even sum at least \(k-6\), with at least three blocks, each allowing an increment of two. Thus the gap can be filled.
+
+For \(k=16,18,20\), apply Section~\ref{filter} to the seven letters of minimum at most seven in the table. The successive alphabet sizes are
+\[
+  7,4,1,0\quad(k=16,18),\qquad 7,2,0\quad(k=20).
+\]
+This completes the proof that the incidence graph is a forest.
+\subsection{Counting}
+
+Root each nontrivial component of the incidence forest at a pair. Each block can use all child pairs to pay its demand, since it loses just its parent port. Each pair is used by at most one block, and we used only capacity left after direct payments. The singleton surpluses were used at most once each. Consequently
+\[
+                    \binom n2\ \ge\ (8/3)|F|,
+\]
+which proves the theorem. \(\square\)
+
+\section{Multiples of six from eighteen onwards}\label{six}
+We now prove \(11|F|\le4\binom n2\) in the sparse system. In particular the construction with two diamonds gives equality in the limit for \(k\equiv6\pmod {12}\), \(k\ge18\). We again use the primitive splits of Section~\ref{assembly}, now with options of sizes one, two or three. Each is an external primitive witness rooted at an internal pair other than a cross pair. We only retain one at a given option site unless the tree lemma is explicitly applied to siblings there.
+
+\subsection{The initial accounting}
+
+Use four units per pair. As in Section~\ref{general}, join triples sharing a pair, select the \(s-1\) recorded diamonds in every component with \(s\ge2\) edges, and spend all four units at every covered pair. A singleton has one unit of surplus. Assign a demand of two to the recorded diamond of a two-edge component, and three to every recorded diamond of a larger component. This covers the shortfall \(11s-4(2s+1)=3s-4\). Call a recorded diamond small if its component has two edges.
+
+At each uncovered tip pay one diamond of maximum demand directly, calling it the anchor. If there are exactly two diamonds, both small, and \emph{no primitive three-witness at the tip}, pay both directly. In all other cases join every unpaid diamond with the anchor to form a four-block inheriting that diamond's demand. Take as option one of the following.
+
+\begin{itemize}
+\item If the anchor is in a larger component, use a neighbouring edge of the anchor.
+\item With at least three small diamonds and no larger ones, use another small diamond at the tip.
+\item With exactly two small diamonds, use a primitive three-witness at the tip, which exists by the rule above.
+
+\end{itemize}
+At each covered tip choose a single covering edge \(S\) and join it with each recorded diamond there to form a three-block, inheriting its diamond's demand. If \(S\) or the diamond is in a larger component than its part in the block, use a neighbouring edge as option. Otherwise \(S\) is a singleton and the diamond is small. If \(S\) was chosen to cover several diamonds, use another hosted diamond as an option. If it was chosen for just one, use the singleton surplus, leaving a demand of one on the block. In this last case call it \emph{rigid}. The disjointness and primitivity assertions follow as in Section~\ref{general}, also for the three-witness option since it is primitive at the common tip.
+
+\subsubsection{The rigid forest}
+
+Take only rigid blocks, with both cross pairs as ports. Their incidence graph is a forest. Otherwise a cycle would have total minimum size more than \(k\), so \(k/3\) consecutive blocks would already sum to \(k\). Root each tree at a covered pair if there is one, otherwise at any pair. Each rigid block has one child pair. If it is uncovered, spend one unit there and dismiss the block. This is possible since any uncovered port of a three-block had at least one unit remaining. No pair has more than one parent block.
+
+If the child pair is covered, join the rigid block with one covering edge there to form a four-block with demand one. If the parent pair is covered take as option a covering edge there. Otherwise the parent pair is not the root, and we take as option the preceding rigid block on the tree. This is primitive at the parent pair and external to the current rigid block. It stays external after the merge, by the distinct-pair rule.
+
+We now have a family of distinct flexible blocks of size three or four. Distinctness follows from uniqueness of the primitive split. At each uncovered pair let \(c\) be the remaining capacity. Put \(c=0\) at covered pairs. The following facts are crucial.
+
+\begin{itemize}
+\item At an uncovered pair with \(c<3\) there is a recorded diamond.
+\item At an uncovered cross pair of a three-block with \(c<2\), either a rigid block used a unit there, or the anchor is from a component of size at least three. Indeed the only full direct payment of four would require absence of a primitive three-witness.
+
+\end{itemize}
+\subsection{Growth}
+
+For a block of demand \(d\) and \(t\) cross pairs, stop if the sum of the capacities on the cross pairs after discarding the largest is at least \(d\). Use all the cross pairs as ports. Otherwise at least \(t-1\) cross pairs have \(c<d\), and each of these has an available addition of size one or two. Use a covering edge if covered, and a recorded diamond otherwise.
+
+In an ordinary step merge one available addition into the block and retain the others as options, at least \(t-2\) new ones. If there is no size-one option already, prefer merging a size-two addition when available. For steps from size at least four, which have \(t\ge3\), this guarantees that either a size-one option is present afterwards or the size increases by two.
+
+Only at size three with no size-one option do we modify the step. Here the block has a size-two option and demand two. If some deficient cross pair (meaning \(c<2\)) is covered we may merge a covering edge there and keep the original option. Otherwise fix a deficient pair.
+
+\begin{itemize}
+\item If a rigid block used a unit here, merge that rigid block instead, growing to six. Keep the diamond at the pair as an additional option of size two. This is external by primitivity of all three witnesses at the pair.
+\item Otherwise merge the anchor diamond at that pair and take a neighbouring edge in its component as an additional option of size one. This edge lies outside the new block since it meets the diamond on a pair different from the tip, and the old block met the diamond just on the tip.
+
+\end{itemize}
+Retain the original option in either event. In all steps, earlier options remain valid by the distinct-pair rule on the old block, and new cross pairs use fresh vertices. The additional option in the second special step attaches at a pair containing a fresh vertex. All options are rooted away from the new cross pairs. As in Section~\ref{general}, an option too large to fit may be kept formally.
+
+Every grown block with a split of sizes three and three has precisely one rigid side, so its parent is uniquely determined. In other growth steps the larger side determines the parent. In particular, the initial size-four blocks from the rigid forest have rigid parents and cannot be created by ordinary growth. Thus distinct chains yield distinct terminal blocks.
+
+A merge to size \(k\) is impossible. The only step adding three starts at size three. A step adding two at \(k-1\) is unnecessary, since every odd size at least five has an option of size one. Indeed at size five this is guaranteed either by the special step, by the original option of a three-block in an ordinary two-edge step, or by the preference rule at four. Afterwards the preference rule preserves this property. Hence the process terminates.
+
+\subsection{Terminal options}
+
+In the following table an entry is a list of available option sizes. We can take arbitrary sublists up to the size limit. Each alternative is separated by a vertical line.
+\[
+\begin{array}{c|l}
+ m & \text{one guaranteed list}\\ \hline
+ 3&1\ \mid\ 2\\
+ 4&1\ \mid\ 2\ \mid\ 3\\
+ 5&1\\
+ 6&1,1\ \mid\ 1,3\ \mid\ 2,2\ \mid\ 2,3\\
+ 7&\text{all increments from 0 to 4}\\
+ m\ge8 & [0,m-1]\ \text{or, for even } m,\ \{0,2,\ldots,m\}
+\end{array}
+\]
+
+To check it, recall that a step from size \(j\ge4\) gains at least \(t-2\ge j-3\) options, each one or two. At size five the option of size one is guaranteed as above, and a block with just one option must have come by a two-edge step from three, so it has six cross pairs. At size six there are at least two options, at most one of size three. Two options of sizes one and two give every increment from zero to three. At size seven a step from six leaves at least five options in total, and a step from five leaves at least four, by the observation about six cross pairs. There is a one, so these give all increments up to four. In fact, with at least three options of sizes one or two including at least one of size one, their subset sums form an interval of length at least three, and any further three extends it.
+
+At size eight, a step from seven leaves at least eight options. A step from six with a \(2+4\) or \(3+3\) split at the six-block leaves at least eight options also. For a \(1+5\) split at six, the step from five already left at least four options, and at least three more are gained. Thus in all cases there are at least seven options. At each larger size \(m\) there are at least \(m-1\) options by induction, since steps add at most two to the size and gain at least two options. If one is a single edge, they give an interval as required. Otherwise \(m\) is even and at least \(m-2\) options are twos. This proves the table.
+
+\subsection{No terminal cycle}
+
+On a cycle let \(M\) be the largest block size. If \(M\ge8\) and a largest block has the interval option, start there and take the longest forward segment of minimum sum at most \(k\). Its gap is less than \(M\), so can be filled. Otherwise \(M\ge8\) even with the even-increment option can be handled as follows. Start at that block. Grow a segment maintaining even total. Take an adjacent block of even size at its minimum, or an adjacent odd block with a one option at size one above its minimum. The latter size is also at most \(M\). When neither is possible the two adjacent blocks must both be threes with just a two option, so add both simultaneously. If there is only one such block left, the cycle minimum sum exceeds \(k\), so the gap is smaller than three. At the first step that would pass \(k\), the gap is even and less than or equal to \(M\), so the initial block fills it. The total minimum exceeds \(k\), ensuring that the whole cycle is never needed.
+
+Suppose \(M\le7\). For \(k=18,24,30,36\), the test of Section~\ref{filter} on the eleven letters in this table of minimum at most seven yields
+\[
+ 11,6,3,0\quad(k=18),\qquad 11,3,0\quad(k=24),\qquad
+ 11,2,0\quad(k=30,36).
+\]
+For example, the four alternatives at six give
+\[
+\{6,7,8\},\qquad\{6,7,9,10\},\qquad\{6,8,10\},\qquad\{6,8,9,11\}.
+\]
+
+Let \(k\ge42\). Classify blocks as A if their list has a one, B otherwise if it has a two, C otherwise. The only C is a four with a three option. Start at an A if present and take the longest prefix of minimum sum at most \(k\). Its gap is at most six and there are at least six blocks. With two As, or an A and a B, all increments through six occur, since each block provides at least one option and two ones or a one and two can start a complete interval. With only one A and the rest Cs, there are at least eight Cs, since the minimum sum is at least 36 and the A has size at most seven. Drop zero, one or two final Cs to make the gap divisible by three. It is then at most fourteen, and the remaining Cs suffice.
+
+If all are Cs the same argument works. If all are Bs, choose a three first if present. The gap is at most five. For an odd gap drop the first three, leaving an even gap at most eight and at least six blocks providing increments of two. If the gap is even from the start it is also attainable.
+
+Finally suppose there are both Bs and Cs but no As. Start at a C immediately followed by a B. The longest prefix has at least seven blocks and gap \(g\le5\). With at least two Bs, increments \(0,2,3,4,5\) are available. For \(g=1\) discard the last block. The new gap is four, five or seven, each attainable if two Bs remain, since the first C still remains. If just one B remains, the prefix now has the form C, B, then at least four Cs. This form also covers the case of just one B from the start. In either case gaps of \(0,2,3,5\) are available directly, and for a gap of \(1,4,7\) drop one final C, giving \(5,8,11\), attainable with the B and at most three Cs.
+
+This proves the forest assertion. Root at pair vertices and pay each terminal block out of the capacities of its child pairs. Our stopping criterion guarantees enough capacity even after discarding the parent pair. This finishes the proof. \(\square\)
+
+\section{The upper bound at ten}\label{ten}
+Write \(P_{\le i}\) for the pairs witnessed by tight sets of at most \(i\) edges, and call pairs lying in edges covered. We prove for every such sparse \((12,10)\)-free system \(F\) that
+\[
+     |P_{\le5}(F)|\ \ge\ (8/3)|F|.
+\]
+
+Two edge-disjoint tight sets of sizes adding to at most nine have at most two common vertices, by sparsity. For sizes adding to ten they have at most one. In particular, if two edge-disjoint tight sets meet on a pair and their sizes sum to at most nine, their union is tight.
+
+\paragraph{Two stages of removal.} A diamond consists of two triples \(xuv,yuv\) with tip pair \(xy\). Take a maximal family of edge-disjoint tight five-sets each containing a tight four-set (type A) and remove their edges, obtaining \(F'\). In \(F'\) take a maximal family of edge-disjoint tight five-sets consisting of a single edge \(S\) and two disjoint-in-edges diamonds whose tips are pairs in \(S\) (type B). Remove their edges to leave \(H\). All removed supports have seven vertices and their pair sets are mutually disjoint, since \(5+5=10\).
+
+In \(F'\), hence also in \(H\), no edge outside a tight four-set can cover any pair in its support, since that would create type A. For a type B set, its two diamonds each have just their tips in common with \(S\) (meaning the two vertices of their own tip pair), and contribute four distinct new vertices in total. Their tip pairs are different, since otherwise their union is tight of size four. Thus the two diamond supports meet in one vertex. In \(H\) no diamond can meet either of these two supports in a pair. Indeed, the new diamond and the old one would give a tight four-set in \(F'\), extendible by \(S\), a contradiction.
+
+\paragraph{Groups in the residual system.} Join two triples in \(H\) if they share a pair. Each component has at most four edges, since five in connected order give type A. A component of size \(s\) in connected order has each edge after the first introducing exactly one vertex by sparsity. Thus it covers \(2s+1\) pairs. Its shadow (set of covered pairs) is disjoint from the other component shadows. For each edge after the first choose an earlier neighbour and record the tip pair of their diamond. The recorded \(s-1\) pairs are distinct and internally uncovered. Each joins the new vertex to the omitted vertex of the neighbour, and no subsequent edge covers an old uncovered pair.
+
+In a component with three or four edges each recorded pair has witnesses of every size from two to the component size, by connected extension. A recorded pair cannot be in the support of any diamond in another component. If so, the two diamonds would give a tight four-set extendible by the third edge of a connected three-edge witness. In particular any outside covering edge of a recorded pair is a singleton component. A four-edge component has no such covering edge, and a three-edge component can have at most one, again by the ban on type A. That edge cannot cover both recorded pairs by sparsity. Group it with the three-edge component when present.
+
+For the components of exactly two edges, make a graph on these diamonds by joining any two whose supports share a pair. Partition them by its connected components, called groups of \(m\) diamonds. In connected order each further diamond introduces two new vertices by sparsity up through \(m=4\), and \(m=5\) would violate \((12,10)\)-freeness. In a one-diamond group, if its tip is covered the covering edge must be a singleton component. Group it with the diamond. No singleton is used twice in any of these assignments, since that would give two edge-disjoint diamonds with tips in one edge, a type B configuration by sparsity. Leave unassigned singletons alone.
+
+\paragraph{Weights.} Give every covered pair weight one. Supplement this by the following charges on uncovered pairs.
+
+\begin{itemize}
+\item In a three-edge component alone give each of its two recorded pairs \(1/2\). If grouped with a singleton give the remaining uncovered one \(2/3\). In a four-edge component give each of the three recorded pairs \(2/3\).
+\item Give an ungrouped diamond's uncovered tip \(1/3\). In a group of two diamonds give an uncovered tip \(2/3\). Such a tip exists because the intersection of their supports is exactly a pair, which cannot be covered by both. Either it is both tips or the other tip is outside that intersection. No external edge covers any missing pair of this tight four-set.
+\item For \(m=3,4\), in a connected ordering take each noninitial diamond and an earlier adjacent diamond. Mark the four pairs joining the two vertices exclusive to each side of this adjacency. Each mark receives \(1/8\). The marks are distinct within the group since each step uses two new vertices. Each has a four-edge witness and a six-edge witness by adjoining a third neighbouring diamond. It is uncovered because the four-edge witness does not cover it and cannot be extended by one edge.
+
+\end{itemize}
+The first two rules give charges witnessed by diamonds. These charged pairs are distinct across groups by the component and diamond grouping rules. Marks are distinct across groups by \(4+6=10\). A charge of \(2/3\) has a four-edge witness and cannot coincide with a mark elsewhere. Hence the total weight on any uncovered pair is at most \(2/3\). Each positive weight is on a pair of \(P_{\le4}(H)\). Each group contributes at least \(8/3\) per edge. Indeed a lone singleton contributes 3, a singleton with a diamond 8, a three-edge component alone \(7+1\), one with a singleton \(10+2/3\), and a four-edge component \(9+2\). For groups of \(m\) diamonds without singletons the sum is \(5m+m/3\) for \(m=1,2\) and \(5m+(m-1)/2\) for \(m=3,4\).
+
+\paragraph{Restoring a removed support.} Let \(X\) be any removed support. An \(H\)-witness of size at most four for a pair inside \(X\) meets it exactly on that pair. No \(H\)-edge is inside \(X\), and at most four \(H\)-edges meet it in two vertices. Otherwise five such edges plus the removed five would use at most twelve vertices. Call their number \(b\).
+
+If \(b\ge1\), no mark is in \(X\), since its four-edge witness and one such edge would supply five edges adding at most five vertices. The edge is outside the witness since the mark is uncovered. Likewise for \(b\ge3\) there is no charge with a diamond witness. For \(b=1,2\) at most one pair has a diamond charge, since two such witnesses and one of the \(b\) edges suffice. Two distinct charged pairs in \(X\) have disjoint-in-edges diamond witnesses, since overlapping witnesses would give a tight three-set meeting \(X\) in at least three vertices. Thus for \(b>0\) the total weight on \(X\) is at most four.
+
+Let \(b=0\). For type A take the six vertices of the internal tight four-set. At most two diamond charges occur there, by \(4+2+2+2=10\). With the marks and remaining pairs this bounds weight on \(X\) by
+\[
+       2(2/3)+15/8+6(2/3)=173/24.
+\]
+For type B its two diamond supports have twelve distinct pairs in total. None can have a diamond charge by the first stage of removal. Thus the bound is
+\[
+       12/8+9(2/3)=15/2.
+\]
+Both bounds are at most \(15/2\). Replacing the weights on each removed support by one per pair gains at least \(21-15/2=27/2\), which exceeds \(5(8/3)\) by \(1/6\). This proves the desired bound with an extra \(1/6\) per removed configuration.
+
+This gives \(\pi(10)\le3/16\), completing this case.
+\section{The upper bound at fourteen}\label{fourteen}
+We retain the terminology of Section~\ref{ten} and use the sparsity condition at \(k=14\). Our goal is again \((8/3)|F|\le\binom n2\).
+
+The following observations are useful. Two edge-disjoint tight sets of combined size at most thirteen meeting in a pair have exactly that pair in common on vertices, and tight union. At combined size fourteen they cannot meet in a pair. A tight set \(Q\) of size \(z\) and witnesses disjoint in edges from \(Q\) for \emph{distinct} pairs of its support enjoy the following rule.
+
+\begin{itemize}
+\item If the witness sizes sum to at most \(14-z\), the witnesses must be pairwise edge-disjoint. Indeed if two overlap in \(t\ge1\) edges, their common vertices number at least \(t+2\). By sparsity their union is tight and has size at most \(13-z\). It would meet \(Q\) in at least three vertices, impossible.
+\item Consequently the sizes cannot sum to \(14-z\). The witnesses would together with \(Q\) give fourteen edges on at most sixteen vertices.
+
+\end{itemize}
+\subsection{The removals}
+
+All removals below are of seven edges on nine vertices. At each stage take a maximal edge-disjoint collection of the indicated type in the current system and delete its edges.
+
+\begin{enumerate}
+\item Type A contains a tight six-set.
+\item Type B contains a tight four-set nested in a tight five-set.
+\item Type C is the union of two tight four-sets sharing an edge.
+\item Type D consists of a tight five-set formed by an edge \(S\) hosting two edge-disjoint diamonds (their tip pairs lie in \(S\)), and another diamond.
+
+\end{enumerate}
+The order matters. For example, in a set removed at stage D the three diamond supports meet pairwise in at most one vertex. If the first two met in a pair they would give a tight four-set inside the initial five. If the third met one of the first two in a pair they would give a tight four-set extendible by \(S\). Either situation would have been removed at stage B. All removed supports are pairwise disjoint on pairs because \(7+7=14\).
+
+Call the remainder \(H\). It has the following restrictions.
+
+\begin{itemize}
+\item A tight six-set cannot have any additional edge meeting its support in a pair (A).
+\item Call a tight five-set eligible if it contains a tight four-set, or consists of \(S\) and two diamonds hosted by \(S\). No outside diamond can meet its support in a pair (B or D), and at most one outside edge can do so (A).
+\item No one outside edge can meet each of two disjoint tight three-sets in a pair (C). Here and below disjointness of sets of triples means disjointness in edges.
+
+\end{itemize}
+\subsection{Structure in the remainder}
+
+Use adjacency of triples sharing a pair. The components are trees of \(s\le6\) edges in the sense that every connected ordering adds one vertex per step after the first, by sparsity and A. Size-one components are called singletons, size-two components are diamonds, and sizes three to six will be called trees of size \(s\) to distinguish them from the first two cases. For each nonsingleton component \(T\) let \(M(T)\) comprise all pairs lying in supports of its internal diamonds. It contains its shadow and has size at least \(3s\) by the \(2s+1\) covered pairs and \(s-1\) recorded tips from Section~\ref{ten}. Every pair in \(M(T)\) has nested witnesses of all sizes \(2,\ldots,s\), by connected extension. For a three-edge tree \(|M(T)|\) is nine or ten.
+
+Join nonsingleton components when their sets \(M\) intersect. Call each connected group under this rule a group, with \(M\) the union of the constituent sets. Different groups have disjoint sets \(M\). Here is the full list, using \(D\) for a two-edge component and \(T_s\) for an \(s\)-edge tree.
+
+\begin{itemize}
+\item A group formed only of diamonds contains \(m\le6\) of them. As the diamonds are added in connected order they each add two vertices, and a seventh would violate fourteen-freeness. The group has \(5m+1\) pairs in \(M\) and covers \(5m\), leaving just one pair of \(M\) internally uncovered.
+\item A tree \(T_s\) with \(s\ge5\) is alone. Five edges can be grown from any contacting internal diamond and the contact with the other component gives a tight four-set inside a tight five-set using that internal diamond, a third tree edge and an external diamond. The whole seven is thus excluded by B.
+\item A \(T_4\) can have only diamond neighbours, since a neighbour of size at least three gives seven edges with a tight six-subset. A diamond neighbour cannot lead to another component. Otherwise three edges of the tree, chosen to contain the contacting diamond, and two diamonds along the two contacts give seven edges of type B. In the latter argument a neighbour of size two consists precisely of the diamond used at either contact. For distinct neighbours their chosen contacting internal diamonds in \(T_4\) must be edge-disjoint. If they meet, extend their union to a connected three-set and obtain type B with the two neighbours. Thus the group is \(T_4\) with \(t=0,1,2\) diamonds.
+\item A \(T_3\) has at most one neighbour, as two contacting diamonds with the tree would give type B. If the neighbour is another \(T_3\), the same applies to it. If the neighbour is a diamond, it cannot lead farther by the same two-contact argument used for \(T_4\).
+
+\end{itemize}
+In all cases the group is tight and has \(|M|=\sum_T |M(T)|-(\#\text{components}-1)\). Indeed the order by contacts gives tight prefixes, with each new component meeting the earlier support exactly on the pair of contact. This determines the loss of one pair per join.
+
+Say that a singleton touches a group when one of its three pairs lies in the group's \(M\). The singleton meets the group precisely on this one pair whenever there is a touch, by sparsity (the groups have size at most twelve). Its contact pair is internally uncovered. The following further rules follow from the removals.
+
+\begin{itemize}
+\item There are no touches on a group with six edges, a group \(T_4\) with at least one diamond, or a pure diamond group of size \(m\ge3\). A tight six-set containing the contact pair is available in each case. A group of one or two diamonds admits at most one touch, at its only missing pair. For isolated \(T_3,T_4,T_5\) the numbers of touches are at most \(3,2,1\) respectively, and for \(T_3+D\) at most one. Indeed each touch adds one edge along a pair, and extending to seven in this way violates A.
+\item A singleton touches at most two groups. Three touches give three diamonds attached along its pairs, hence type D. If there are two touches then one of the groups must be a lone \(D\). To see the full restriction, if either contact has a four-edge witness in its group that extends a diamond at this pair, combining the four edges with the singleton and a contacting diamond from the second group gives seven with a tight six-subset if a three-edge step is available, or type B using the four-set extended by the singleton. In particular this excludes \(T_4,T_5\), a pure group of two diamonds, and \(T_3+D\) touched on its diamond. If both contacts have three-edge witnesses, they give type C. Thus the only possibilities are \(D,D\), \(D,T_3\), and \(D,T_3+D\) where in the last case the contact is on \(T_3\). In the second case the tree cannot have another touch, since the six-set using the tree, the singleton and the lone diamond could then be extended.
+
+\end{itemize}
+These rules allow us to join each touching singleton to the corresponding one or two groups. The two-group cases are separate units, since neither group then has a further touch. Each touch costs exactly one in the count of distinct pairs, starting with the groups' sets \(M\) and the three pairs of each singleton. This follows from disjointness between different groups' sets \(M\), and disjoint shadows of different singletons.
+
+\subsection{Pair weights}
+
+Give every covered pair weight one. Pay one on each uncovered pair in \(M(T_s)\) for trees of size at least three. In a mixed group of trees and diamonds pay \(3/4\) on any remaining uncovered pair in \(M\) (there is at most one such pair per attached diamond). For a pure group of \(m\) diamonds pay its missing pair, if uncovered, \(2/3\) when \(m=2\) and \(1/3\) otherwise.
+
+Two types of additional marks will be used, on uncovered pairs.
+
+\begin{itemize}
+\item For every pure diamond group of \(m\ge3\), use the four cross pairs per adjacency in a connected ordering as in Section~\ref{ten}. Give these \emph{even marks} \(1/12\) each. Each has witnesses of four and six edges, so no outside edge covers it by A. The marks are distinct within the group and do not belong to its own \(M\), since each subsequent diamond has only its pair of contact among the old vertices.
+\item An \emph{odd mark} has witnesses of sizes three and five in its own unit, with the five-set eligible. Give it \(1/3\). We use only marks outside all sets \(M\), with no covering edge. The cases below specify them.
+
+\end{itemize}
+The group estimates are as follows.
+
+\begin{enumerate}
+\item Pure diamond groups with \(m\ge3\) give \(5m+1/3+4(m-1)/12=16m/3\). Lone or double diamonds without touches give the required \(16m/3\) as well. A single diamond with a single touching singleton gives eight pairs. A singleton standing alone gives three.
+\item A lone singleton touching two lone diamonds, or touching a pure group of two diamonds, yields five edges and thirteen pairs counted at unit weight. For a touching diamond \(xuv,yuv\) with singleton \(xyz\), the pairs \(zu,zv\) have witnesses three and five. Each pair is missing internally, since the singleton meets the entire two-diamond group just on \(xy\) in the second case, and the other diamond brings two new vertices in the first case. No outside diamond can touch these pairs by eligibility, and at most one is covered by an outside edge. Take one surviving odd mark. This gives \(13+1/3\).
+\item A \(T_4\) alone with \(r\le2\) touches gives at least \(12+2r\) for \(4+r\) edges. With \(t=1,2\) added diamonds it gives at least \(12+(5-1/4)t\) for \(4+2t\) edges. A \(T_5\) with \(r\le1\) touches gives at least \(15+2r\). A \(T_6\) gives at least eighteen, and two joined \(T_3\)'s give at least seventeen.
+\item A \(T_3\) alone with \(r\) singly touching singletons gives at least \(|M(T_3)|+2r\). This suffices unless \(r=2\) and \(|M(T_3)|=9\) (three touches require three distinct missing pairs, hence \(|M|=10\)). In the exceptional case the remaining pair on the five tree vertices is witnessed by three and five. No outside diamond touches it by eligibility. If uncovered, take it as an odd mark. If covered it is covered by a further singleton not touching any group. Indeed a further touch would give seven by taking the tree, this singleton, one of the original touching singletons and a contacting diamond, of type B. The further singleton cannot serve another such exception, by C. Count it with this unit, obtaining sixteen pairs on six edges.
+\item A \(T_3+D\) with no touch gives at least \(9+5-1/4\) on five edges. With a singly touching singleton this becomes at least \(9+5-1/4+2\) on six. If \(|M(T_3)|=10\) this already suffices with the extra pair. Otherwise mark the remaining pair on the tree. It lies outside the group's \(M\) by the two-vertex intersection with the diamond, and is not covered by the singleton since the latter touches \(M\). No outside edge covers it by A applied to the six-set, and no outside diamond contacts it by eligibility of \(T_3+D\). Hence it gives another \(1/3\).
+\item A singleton touching \(T_3\) and a lone \(D\) gives at least \(9+2+5=16\) on six edges. When the tree itself has a diamond neighbour, the unit instead gives at least \(9+5-1/4+2+5=20+3/4\) on eight edges before odd marks. Use both marks of the lone diamond with the singleton, as in case 2. They have a five-edge witness by including the contacting internal diamond of the tree, hosted by the singleton since the contact is an uncovered pair of \(M(T_3)\). The third edge of the tree makes a six-set, excluding outside coverage by A. Within the unit, no edge of the tree or its neighbour covers either mark because the lone diamond contributes two new vertices to the full unit. No other diamond can contact the marks by eligibility, so both marks are available. The sum exceeds \(64/3\).
+
+\end{enumerate}
+All unit counts are therefore at least \(8/3\) per triple.
+
+To check that weights are legal, note that even marks at a given pair occur at most twice by \(4+4+6=14\), and odd marks at most three times by \(3+3+3+5=14\). The witnesses compared here are in different units. If both mark types occur, at most one odd mark occurs by \(3+5+6=14\). Even marks cannot coincide with an uncovered tree pair of weight one, since its nested two- and three-edge witnesses would combine with the four-edge witness to give type A. They can coincide with a pure two-diamond charge of \(2/3\) at most once by \(4+4+6=14\). All other overlaps have total weight at most one as well.
+
+\subsection{Restoring a removed support}
+
+Let \(X\) be any removed support of size nine, and write \(b\) for the number of \(H\)-edges meeting it in two vertices. There are at most six, and no edge lies inside \(X\). The distinct-pair rule above applies to \(X\) and to any tight subset of its removed edges. It bounds the number of \emph{distinct pairs} receiving a given kind of weight, even when a pair receives multiple marks.
+
+If \(b>0\), there is no even mark inside \(X\), since \(6+1=7\) on the outside. There are at most two uncovered pairs charged from \(M\) by \(2+2+2+1=7\) and at most one odd marked pair by \(3+3+1=7\). The weight is at most nine. Assume henceforth \(b=0\).
+
+On any internal tight six-set there is at most one odd marked pair by \(5+3=8\) and at most one even marked pair by \(4+4=8\). On an internal four-set the corresponding bounds follow from \(5+5=10\) and \(4+6=10\). On an internal diamond support there is at most one even marked pair by \(6+6=12\).
+
+\paragraph{Only marks.} If any odd mark occurs, no charged pair from \(M\) occurs in \(X\) by \(5+2=7\), since odd marks are outside \(M\). Suppose now that there are no \(M\) charges.
+\begin{itemize}
+\item On type A use the internal six-set. Weight is at most \(1+1/6\) there and at most eight outside it. On type C apply the bound \(1+1/6\) to both four-sets. The two six-vertex supports intersect exactly in their shared triple by tightness of the union, leaving nine other pairs.
+\item On types B and D use the specified five-set. If it has any odd marked pair, at most two such pairs occur by \(3+3+3=9\), and no other pair can have an even mark by \(5+4=9\). Thus at most two weight units are used on its support. If it has no odd mark, type B uses at most \(7/6\) on its internal four-set and at most \(6/6\) on the other six pairs. In type D use the supports of the two hosted diamonds. There are at most two even marked pairs among their twelve pairs, and the other nine pairs cost at most \(9/6\). In all cases there are just fifteen pairs outside the five-set's support.
+
+\paragraph{Charges from \(M\).} No odd mark is present. If any uncovered charged pair has a three-edge witness, at most two \(M\)-charged pairs occur by \(3+2+2=7\). If one has a five-edge witness there is at most one by \(5+2=7\). Either case costs at most \(2+36/6\). These cases include all charges in groups involving trees. Indeed the tip of any attached diamond has a five-edge witness by taking that diamond with a connected three-edge subset of the tree containing the contacting internal diamond.
+
+\end{itemize}
+In the remaining case every \(M\) charge is from a pure group and total weight per pair is at most \(3/4\), including even marks. For type A there are at most three charged pairs on the six-set by \(4\cdot2=8\). Thus the bound is \(3+1/6+8(3/4)\). For type C each four-set has at most four charged pairs by \(5\cdot2=10\), giving at most \(2(4+1/6)+9(3/4)\) in all.
+\begin{itemize}
+\item In type B no diamond in \(H\) can meet the specified inner four-set in a pair. With the four-set it would create six, extendible to seven by the fifth edge, contradicting the priority of A. Thus the total is at most \(1/6+21(3/4)\).
+\item In type D no diamond in \(H\) can meet either of the hosted diamond supports in a pair. The added diamond and that hosted diamond would form four, extended to five by \(S\), in a seven-set formed from the original five and the added diamond. This contradicts the priority of B. On the third diamond support there are at most five charged pairs by \(6\cdot2=12\), at most two of them charged \(2/3\) since these have four-edge witnesses and \(3\cdot4=12\). Overall this gives at most
+\[
+           3(1/6)+2(2/3)+3(1/3)+18(3/4).
+\]
+
+\end{itemize}
+Every bound is at most \(52/3\). Replacing weights by one on every pair of each removed support therefore gains at least \(36-52/3=56/3\), enough for its seven edges. Consequently \(\binom n2\ge (8/3)|F|\) as required.
+
+\section{The atomic system for multiples of twelve}\label{atomic}
+Write \(k=4h\) with \(3\mid h\). For the upper bound we will prove
+\[
+          (3-1/L_h)|F|\le\binom n2 .
+\]
+In this section we describe the common counting argument. Its application for \(k\ge36\) follows in Section~\ref{big}. The smaller orders need their own rules for charging pairs.
+
+\subsection{Pair costs and initial blocks}
+Take a maximal packing of edge-disjoint diamonds, where two distinct triples sharing two vertices form a diamond. Regard every packed diamond as one atom of size two on its four vertices, and each remaining triple as an atom of size one. We use the terms two-atom and one-atom respectively. A singleton in the atomic system is a one-atom. The latter atoms cover disjoint sets of pairs. For a set of atoms its size is the sum of their sizes. The same sparsity property holds. A set of size \(m\) is tight if its support has \(m+2\) vertices. Each atom by itself is tight, and contains exactly three pairs per unit of size.
+
+Use Section~\ref{assembly} with these weighted atoms. Unless stated otherwise, disjointness means disjointness on atoms. Each atom is itself primitive at all pairs in its support. A pair in a two-atom is counted even when it is the tip and belongs to neither of its two triples.
+
+An option on a block is an external primitive witness at an internal pair different from its designated ports. Several options can be used, at distinct pairs. Besides options of sizes one, two and three, allow a three-option to have a further attachment of one atom of size \(j=1\) or \(2\), rooted at a different pair within the three-option. Its increments are then \(0,3,3+j\). Call this an extended option. We will only use options which are external whenever their sizes fit. In particular those with size greater than the available space can be kept formally.
+
+Here an internal pair just means a pair of vertices in the support. Extended options are justified by the tree lemma in Section~\ref{tree}. Its second attachment is on a different pair of the added three-block, so this pair includes a new vertex. In particular the second step is external to the enlarged block whenever it fits.
+
+Our aim is to pay three units per unit of size with one unit per pair plus \(1/L_h\) per unit of size. This would imply
+\[
+                    (3-1/L_h)|F|\le\binom n2
+\]
+as required.
+
+Spend one unit immediately at every pair contained in an atom, calling these pairs occupied. If a pair is in \(b\ge2\) atoms, select one size-two atom among them as anchor and join each other atom to the anchor at that pair. This gives \(b-1\) different initial blocks, each of size three or four and with demand one. These demands are exactly the remaining cost. Distinctness follows from the primitive split rule. The choice of a size-two anchor is possible because the one-atoms have pair-disjoint supports.
+
+\subsection{Special roots}\label{roots}
+We give the rules for \(k\ge24\). The arguments apply also in a subsystem left after removing collections of whole atoms. In particular saturation is tested in the subsystem currently in use.
+Every initial three-block \(R=S+D_0\) consists of a one-atom \(S\) and the selected two-atom at a pair in \(S\). Call \(R\) saturated if there is no tight set of even size at most \(k\) containing it. Call it special if saturated and both its cross pairs are occupied. Each is then occupied only by two-atoms, since a one-atom there would give a tight four.
+
+Here is a sufficient criterion for saturation. If \(R\) has a chain adding one two-atom at a time on a pair already in the support up to size \(k-1\), it is saturated. Indeed start with any even tight set containing \(R\), and follow the chain, skipping atoms already present. Every new atom attaches along a pair already present so gives tightness as long as it fits. Since the total would reach at least \(k-1\) and is even, it must reach \(k\), impossible.
+
+\subsection{Realizing the ideal}\label{slots}
+Call the recursively closed system of Section~\ref{build} the ideal. An ideal slot after the first diamond has \(t\le h-1\) ancestors, and a primitive witness of size \(1+2t\le k/2-1\) by Section~\ref{depend}.
+
+At each special root try to realize the ideal with actual atoms. Fix arbitrary names for the two fresh vertices of each realized diamond. At each available slot, use a two-atom containing that pair if there is one. Otherwise the slot is called a hole. Stop just that branch, meaning that later slots requiring the missing diamond are not tried. A one-atom at an available slot is impossible by saturation. For any attempted slot, the ancestor set is realized as an isomorphic copy in the atomic system. In a topological order the atoms already chosen carry their two attachment vertices, and adding the next forces two fresh vertices by sparsity. They are genuinely new atoms since the attachment pair is not contained in any of the earlier atoms of that ideal selection. Hence the primitive witness assertion holds in the realized set. Only these small ancestor selections need be embedded injectively on vertices.
+
+If several special roots use the same \(S\), also consider one mixed slot between fresh vertices of \(D_0,D'_0\) for each pair of these roots. The two atoms are distinct and attach at different pairs of \(S\). Sparsity forces their four fresh vertices to be distinct outside \(S\). This slot has primitive witness \(S,D_0,D'_0\) of size five and is treated once in the same fashion, without descendants.
+
+\paragraph{Distinctness.} All attempted slots across all the roots, including mixed slots, have distinct actual pairs, and all the additional two-atoms used for them are distinct and different from the starting two-atoms of special roots. Indeed two different primitive witnesses of slots at the same pair would be disjoint and form an even tight set of size at most \(k-2\) containing a special root. Thus they must be identical. Two slots at different pairs cannot use the same two-atom. It is external to both witnesses. If these have a common atom, their union is tight of size at most \(k-2\) and meets the two-atom in at least three vertices, impossible. Otherwise adjoining that two-atom to both gives an even tight set of size at most \(k\), again impossible. A starting two-atom cannot be used this way either. If its hosting singleton differs from the one in the slot witness, adjoining the two-atom and its singleton gives an even tight set. If the singleton is the same, the atom would attach to the witness on at least three vertices. Distinct special roots also have different starting two-atoms, since a two-atom shared by two different one-atoms would yield a tight four including a special root.
+
+For clarity the equality case for primitive witnesses is handled inductively. Process ordinary slots by ancestor count with the mixed slots included at count two. Previously realized ancestor atoms are uniquely identified with their ideal diamonds by the distinctness just proved for earlier stages. An equal set of atoms therefore determines the same singleton and ancestors. It distinguishes a mixed slot by its two starting diamonds, and otherwise determines the same root. On this ancestor selection the embedding is injective, so equality of the actual pair means the identical slot. This closes the induction.
+
+\subsection{Losses and the cost of special roots}\label{loss}
+For \(k\ge36\) use the following reservations. At \(k=24\) the same argument uses the smaller amounts specified in Section~\ref{twentyfour}.
+
+A hole of witness size at most \(k/4\) is protected. Reserve one unit there. At any other hole reserve just \(1/70\) unit. We also have a global allowance of \(1/L_h\) per unit of size of \(F\), beyond the one unit per pair. We show that these resources cover the initial demand of one per special root.
+
+There are at least \(P_t=\prod_{i=1}^t(4i-2)\) slots of ancestor count \(t\), by extending a chain from its last diamond. At the \(i\)-th step there are two fresh vertices and \(2i-1\) choices of older vertex outside the attachment pair. Each resulting slot determines its chain by its dependencies. Summing their equal losses counts each diamond at most \(h\) times, so \(b_{t,h}/B_h\le h/P_t\). At an unprotected slot \(1+2t>h\), hence \(h\le 2t\) and \(t\ge5\) since \(h\ge9\). This gives
+\[
+               b_{t,h}/B_h\le 2t/P_t\le 10/30240<1/70.
+\]
+
+Charge a root in the following way. Give it \(1/L_h\) for the singleton and \(2/L_h\) per realized diamond in its ideal. Every missing diamond is in the loss of some hole, so the reserved hole amounts cover the remainder. Indeed \(2B_h/L_h<1\), and at a protected hole this even covers the loss of the entire ideal. A singleton used by several special roots should supply its allowance only once. For each extra use compensate by a different mixed slot involving that root and the first root. Its additional two-atom or its protected hole supplies at least \(1/L_h\). Distinctness from Section~\ref{slots} verifies the budget.
+
+\section{All multiples of twelve from 36 onwards}\label{big}
+Assume \(12\mid k\) and \(k\ge36\). The main task left by Section~\ref{atomic} is to pay the demands of the other initial blocks. We first use forests for sizes four and six and then use two further forests with disjoint budgets. The latter separation matters. For \(k=36\), the periodic list of four letters \(\{6,8\}\) followed by one \(\{7,9,11,13\}\) has no consecutive sum 36. One odd letter makes any total odd, two cost at least \(7+24+7=38\), and four even letters give at most 32.
+
+\subsection{Paying ordinary three-blocks}
+
+Set aside the special roots. Each has both cross pairs occupied, so does not take part in any unoccupied-pair rule. Process the remaining initial three-blocks as follows.
+
+Give each of the two cross pairs of a three-block half its demand. At an unoccupied pair incident to just one initial three-block pay its half directly. If the other cross pair is occupied, pay the entire demand at the unoccupied pair instead. This last case will be a \emph{hard pair}, like occupied pairs. It comes with a primitive three-witness and an additional atom of size one or two at its other cross pair. Thus it can be used as a witness of size three with a further attachment.
+
+At an unoccupied pair shared by \(h\ge2\) three-blocks, consider their half-demands together. Call a block active here if its other cross pair is occupied. Select a single anchor among the \(h\), choosing an inactive one if possible. Pay the anchor's half directly. For each nonanchor join it to the anchor to make a six-block of demand \(1/2\). If the nonanchor is active, transfer its other half-demand to that same six-block, raising its demand to one. In that case give it an option at the other cross pair of the nonanchor by using the atom there.
+
+The only remaining half-demands of three-blocks at occupied pairs arise in two cases.
+
+\begin{itemize}
+\item Both cross pairs were occupied. For each of them join the block to one atom at that pair and keep an atom at the other pair as an option.
+\item A block was the active anchor at a shared unoccupied pair. All nonanchors there were also active. Join the anchor to the atom at its occupied cross pair and keep one nonanchor at the shared pair as an extended option, using the atom at that nonanchor's other cross pair.
+
+\end{itemize}
+Each of these joins produces a four- or five-block of demand \(1/2\) with a one, two or extended option. When there are choices of atom use any one. The new blocks and options are valid by primitivity at the joining pairs and the distinct-pair rule. With the fan of joins at any shared pair, no unordered pair of three-blocks is used twice. Hence the blocks here are distinct.
+
+Recall that the occupied pairs and the pairs paid one full unit in this step are hard. All other pairs are soft. A soft pair has spent at most \(1/2\) on ordinary blocks. A contact means an atom on a pair or an initial three-block primitive there at one of its two cross pairs. In particular every hard pair has a contact. We use an atom at an occupied pair and the owner's three-block with its further attachment at other hard pairs. A pair with no contact is bare and has spent nothing so far on ordinary blocks.
+
+All holes are bare. Indeed their primitive witness \(Y\) has odd size at least five, at most \(k/2-1\), and contains a special root. Any three-block at that pair would be disjoint by primitivity and give an even completion of that root. The pair was unoccupied by definition.
+
+We need three more observations about an ordinary block \(X\) of size \(m\le k/2\) occurring in the remaining proof.
+
+\begin{enumerate}
+\item It is never equal to a hole witness. Every such \(X\) contains an initial four-block of two atoms sharing a pair, or a nonspecial initial three-block. In a hole witness the only atoms meeting in pairs are the starting singleton and its initial diamond, or its two initial diamonds at a mixed slot. Every later diamond attaches on a pair not contained in a single earlier atom, and introduces two fresh vertices. Thus \(X\) cannot be equal to a hole witness.
+\item If a cross pair of \(X\) is protected, then \(X\) is even and there is at most one protected cross pair. Indeed \(X\) and the corresponding slot witness are distinct primitive witnesses at the pair. Odd \(X\) would give a forbidden even completion of the special root. With two protected pairs the two odd witnesses could be added at distinct pairs to the even \(X\), again a contradiction, since \(m+2(k/4)\le k\).
+\item With a protected cross pair, every contact on another cross pair is a two-atom. An atom of size one or a primitive three-witness could be added alongside the protected witness to give even size at most \(k\). Consequently all other cross pairs are either hard with size-two witnesses or bare. The same observation excludes an odd option on \(X\) rooted away from that protected cross pair.
+
+\end{enumerate}
+Exclude protected pairs from the usable cross pairs at every step, spending nothing there. We describe how to avoid these pairs and, at the same time, prevent new chains of pure odd blocks.
+
+\subsection{Four- and six-blocks}
+
+\subsubsection{The four-block forest}
+
+Use the incidence graph on all four-blocks, designating their cross pairs as ports except for the exclusions here. This is a forest since \(4\mid k\). On a cycle the total would exceed \(k\) and \(k/4\) consecutive blocks would attain it. If no protected pair is present and there is just one hard cross pair with all others bare, omit that hard pair for either type of four-block. Root the resulting forest at pair vertices. In every case at least two ports remain. Split the demand equally among the child ports. A soft pair pays at most \(1/3\), except that a bare pair may pay \(1/2\). Indeed dropping a protected or a single hard pair costs at most one port, and all remaining soft pairs in that case are bare.
+
+Each hard child port generates a transfer of its share to a successor, generally by merging the specified witness and retaining options on other pairs. The following rules specify the exceptions. They ensure that any transition \emph{from even size to odd size retains an odd option}.
+
+\begin{itemize}
+\item With a protected pair, any transfer is by a two-atom, of demand at most \(1/2\). It produces a six-block, possibly without an option.
+\item With exactly one hard cross pair and no protected pair, if a transfer is needed then a different cross pair has a three-block contact. Merge at that other pair with the three-block, keeping the hard witness as option. When that hard witness has size two, instead merge the hard witness itself and keep the three-block contact as an option. In the latter case the size is six. In the former case the new seven-block has an odd option of size one or an extended option.
+\item With at least two hard cross pairs, if exactly one hard witness has odd size, direct its transfer, if needed, to a hard pair with size-two witness instead. Combine transfers at the same pair. Every merge then uses a two-atom, keeping the odd witness as option. In all other cases merge at the actual hard child port, keeping a witness at another hard pair, chosen odd when the merge used an odd witness.
+
+\end{itemize}
+All prior options are retained. A hard witness of size three kept as an option is extended as before. Without a protected pair the demand transferred is at most \(1/3\), except a combined transfer of at most \(2/3\) into a six-block with an odd option. Sizes five and seven have ordinary or extended options and both have an odd increment. In particular no transfer from four creates a pure odd block.
+
+\subsubsection{Two terminal allowances}
+
+We use two further forests, described below. On each soft pair the main one can spend \(1/9\), increased to \(1/8\) on bare pairs. The pure forest may spend \(1/18\) on any soft pair. The pure forest is only for odd blocks of size at least seven having no odd option. The main forest handles all other terminals. At a stopping test use the available soft cross pairs after deducting the largest allowance among them. If their allowances cover the demand, declare that block terminal with those soft pairs as ports.
+
+\subsubsection{The six-blocks}
+
+The following rules apply to \emph{all} six-blocks, including those formed during later growth. If there are at least three unprotected bare cross pairs for demand at most \(1/2\), or at least five for larger demand, use just those pairs as ports in a separate six-block forest. It is a forest since \(6\mid k\), by the same argument as at four. After rooting at pairs, charge at most \(1/4\) on each child pair. The rest of this paragraph concerns six-blocks not settled in this way.
+
+An unsettled demand above \(1/2\) arises only from an active nonanchor in the three-block stage, with nine cross pairs and demand one, or from combining two four-block transfers, with eight cross pairs and demand at most \(2/3\). In the latter case a protected cross pair is impossible because there is an odd option. Thus at least eight cross pairs are unprotected, and at most four of those are bare. Choose one contact at each of the other unprotected pairs, using an atom or a three-block as specified above. Split the whole demand equally over those contacts, omitting a lone odd contact if all others are even. Merge at the contact for each share and retain the other contacts as options. Each share is at most \(1/2\), and in an odd merger retain an odd option among the others.
+
+For an unsettled six-block with demand at most \(1/2\), at most two unprotected cross pairs are bare. If it lacks any option, choose a contact at an unprotected cross pair as an option and set that pair aside. If the only option is now a plain three, set aside one further contact as an option. There were at least eight cross pairs for a six-block arriving with a lone plain three, and nine when a \(3+3\) block needs its first option. An unaugmented \(4+2\) block came from a four with a protected pair. Its protected witness stays external to the six by the distinct-pair rule and lies at a site away from the new cross pairs. An odd contact at a new cross pair could be used alongside that witness to produce an even completion of a special root. Thus even here it suffices to set aside one two-atom. Hence for these blocks at least seven pairs remain before excluding the protected pair if present. A \(5+1\) six-block has just five cross pairs but already has a one, two or extended option. If the only available increments are multiples of three, there are now at least two three-options.
+
+\subsection{Growth}
+
+After applying the four- and six-block rules, the blocks still to be handled have size at least five and demand at most \(1/2\). This includes each \(3+2\) five-block of demand \(1/2\), each \(4+1\) five-block of demand at most \(1/3\) and the \(4+3\) seven-blocks. The \(4+1\) and \(4+3\) transitions retain an odd option. All mergers keep earlier options. A retained hard three-contact is extended. A merged hard three-contact yields an additional option of size one or two from its other cross pair. The usable cross pairs of a new split are all its cross pairs other than protected pairs or those set aside explicitly. Subject every newly produced size-six block to the six-block rule.
+
+When the stopping test fails, grow by merging at a hard pair. Use the entire current demand for the successor. For an even parent prefer a two-atom. In an odd merge from an even parent, retain at least one odd option. For an even size at least eight, a single odd hard witness without any even hard witness could not force a merge, since there would be at least six soft pairs. At six with a lone odd hard witness, there is an additional soft three-contact since at most two pairs are bare. With two odd hard contacts retain one when merging the other.
+
+The only possible failure with no hard pair is a \(5+1\) six-block having five usable soft pairs. Here merge a soft three-contact. There are at least three such contacts since at most two pairs are bare. Keep an odd option from another contact. To check that these cases suffice, note that a \(3+2\) five-block has six cross pairs and a \(4+1\) five-block has four, enough at their respective demands if all soft. A six-block with four usable pairs has one protected pair, hence at most two of the four can be soft after the separate six-block test. A block of size at least seven has at least six usable pairs, since size seven admits no protected pair.
+
+Keep unused hard witnesses as options. Also keep unused soft three-contacts as plain three-options when useful. These are at distinct pairs of the old block away from the cross pairs of its successor. No successor duplicates an earlier block. The unique split of a grown block identifies its parent as the side of size at least five. Distinct contacts used from that parent make distinct successors. Earlier starting blocks have no such side.
+
+For a pure odd block of size at least seven, if it fails to stop, choose an odd hard witness to merge whenever one exists. Otherwise use a two-atom, retaining just the other hard witnesses of size two as new options. Discard optional soft contacts on this transition, so the successor stays pure. The only transitions into the pure odd family start at a \(3+2\) block with an option two and proceed by successive two-atom mergers, since every even-to-odd transition keeps an odd option. When passing from five to seven, a failure at the five-block, with six cross pairs, means at most four bare pairs. There is a hard pair, and at least one other contact can always be retained. If that contact is a soft three-block, retain it. Thus a pure seven-block has at least two options of size two. The new annotations preserve block distinctness by the same unique split argument.
+
+\subsection{The two spectra}
+
+\subsubsection{Pure odd blocks}
+
+At sizes seven and nine there are at least two two-options. At size \(m\ge7\) a pure odd block has \(2(m-2)\) cross pairs. Failure to stop leaves at most nine soft pairs. Thus on going from nine to eleven we gain at least four further two-options. From eleven to thirteen we gain at least eight more. In general the gain from \(m\) to \(m+2\) is at least \(2(m-2)-10\). Consequently at \(m\ge13\) there are at least \(m\) two-options. In particular reaching \(k/2-1\ge17\) is impossible by the saturation argument of Section~\ref{roots}, since the options can extend the chain to \(k-1\).
+
+To see why saturation is contradictory here, the first \(3+2\) block of a pure chain comes with a two-option from the other occupied pair of its initial three-block. Both pairs were occupied, and this initial block was not special. Thus it was not saturated. The two-options at the end of the chain attach to existing pairs, so they can be taken one at a time up to size \(k-1\).
+
+The pure terminal graph is a forest. On a cycle whose maximum \(b\) is at least thirteen, take a longest even-length segment starting at that maximum of total at most \(k\). Its gap is even and less than \(2b\), also if one unused block remains since the cycle minimum exceeds the target, so the initial block fills it. If \(b\le9\), there are at least four blocks in such a segment since \(k\ge36\), and its available even increments through sixteen suffice. If \(b=11\) and \(k\ge48\), there are at least four blocks and the first gives twelve in place of four, so again the gap is filled. At \(b=11,k=36\), if an eleven has a neighbour at least nine, those two have total at least twenty with increments through sixteen. Otherwise take an eleven between two sevens and add one more block. Their total lies between 32 and 36 and they can fill the gap. In these arguments a whole cycle already has minimum total greater than \(k\).
+
+\subsubsection{Main blocks}
+
+For a block of size \(m\), let \(I\) contain zero and the obtainable increments, formally including those too large to fit. Say \(I\) is wide if either it contains \(m\) consecutive integers starting at some \(a\in[0,m]\), or \(m\) is even and it contains all even increments through \(m+2\). For \(m\ge16\) strengthen the first requirement to reach at least \(m+4\) as well, and the second to include all even increments through \(m+4\).
+
+Here are the numerical facts used. We give a small recurrence with a reproducible verification in \texttt{spectra.py}.
+
+\begin{itemize}
+\item All main blocks from size thirteen onwards are wide, with the strengthened meaning from sixteen.
+\item Every main block of size five through twelve admits at least \(\lceil m/7\rceil\) independent choices of positive increments among
+\[
+  P=\{1\},\quad Q=\{2\},\quad U=\{3\},\quad R=\{3,4\},\quad T=\{3,5\}.
+\]
+\end{itemize}
+Each choice may also contribute zero. At least one choice differs from \(U\), with a possible exception at size six where two copies of \(U\) are available.
+\begin{itemize}
+\item For \(k=36,48,60,72\), no cycle of the attainable sets for sizes five through twelve avoids a consecutive sum of \(k\). We use the test in Section~\ref{filter}.
+
+\end{itemize}
+Appendix~\ref{records} details the passage from the growth rules to the records. In the recurrence, a state is \(m,t,I\), with \(t\) a lower bound on the cross count before excluding a protected pair. Count only a subset of actual options, ensuring the presence of an odd increment whenever a relevant odd choice must be retained. Summing choices means taking all subset sums with at most one positive increment per choice. We may forget a state if another of the same size with no larger \(t\) has a subset of its increments and agrees on the presence of an odd option. The initial states are as follows.
+
+\begin{itemize}
+\item \(m=5,t=6\) with one choice in \(P,Q,R,T\), or \(m=5,t=4\) with one choice in \(P,R,T\). The latter came from an even-to-odd transition.
+\item \(m=6,t=7\) with one choice in \(P,Q,R,T\), or two copies of \(U\). This includes the higher demands by lowering the cross count. It also includes the \(4+2\) case with an unused two-contact set aside. A \(5+1\) block enters separately by the growth rule.
+\item \(m=7,t=12\) with one choice in \(P,R,T\). The script also inserts the options \(Q,U\) or \(Q,P\) with \(t=10\), which are harmless enlargements of the candidate family.
+\item A transition from a pure odd size \(m\ge7\) to the main family uses a primary addition of \(j=1\) or 3. Start at size \(m+j\), with \(t=mj\), retaining the two-options from the pure odd case and at least \(\max(0,2(m-2)-10)\) other hard options. We may omit a bonus from a three-merge.
+
+\end{itemize}
+For each main state, consider primary additions of \(j=1,2,3\) giving a successor of size \(m+j\) with \(mj\) cross pairs. An even parent and odd \(j\) require a retained odd increment. At odd size at least seven do not process a spectrum with no odd increments here, since these transitions are covered by the pure rule. For an ordinary main transition, use the following lower bounds on retained new choices, in addition to the old ones.
+
+\begin{itemize}
+\item Outside size six and without a protected pair there are at most five soft pairs and at most four bare pairs at failure. Retain at least \(\max(0,t-5)\) choices from the five types, at most one of which need be a plain \(U\). Indeed the unused hard contacts provide \(P,Q,R,T\), and when an extra soft contact is needed it gives \(U\). The merge of a hard three-witness also adds a bonus choice \(P\) or \(Q\).
+\item At six without a protected pair retain \(\min(3,t-3)\) new choices of any type. This follows from the two-bare bound on ordinary failure. A high demand has at least eight actual cross pairs with at most four bare, giving at least three unused contacts. Here a three-merge may be soft so we omit its bonus. When the old option set consists only of the two plain threes, retain at least one new hard choice. In that case at least seven usable pairs and at most five soft pairs ensure another hard contact besides the merge.
+\item With a protected pair only \(j=2\) is possible. Retain \(\max(0,t-6)\) new twos, or \(\max(0,t-4)\) at six. In the latter case the bound uses at most two bare pairs on ordinary failure. For a high six-demand with a protected pair, the actual cross count is nine and at most four additional pairs are bare. This gives three new twos, as required for \(t=7\). No previous odd option can be present.
+
+\end{itemize}
+When a lower bound on new options leaves a choice of witnesses at an even-to-odd merge, keep an odd option as required. For clarity, if an optional odd choice is discarded in a transition to an even size, one may from then on treat that block as having only its recorded choices. The transfer rules for a future odd merge ensure a recorded odd option independently of a discarded one.
+
+The numbers of undominated states after each size from five to eighteen are
+\[
+             4,6,10,19,18,19,17,21,17,21,17,21,17,21 .
+\]
+The program verifies the assertions by direct containment tests at these sizes. For the first assertion induction now suffices. A transition from \(m\ge16\) retains at least \(m-6\) new choices. A previously complete interval extends by at least one for each retained choice, since it has length at least five. An even progression through \(m+4\) can also be extended. For an even successor, pair the new odd increments, and use each even one singly, choosing from 1, 2 or 3 per option. Each resulting positive even increment is at most six, so the progression stays complete with spacing two. The total gain exceeds the increase in size. For an odd successor, there is an odd increment among the new choices. In fact we prefer a two-atom and have at least two hard witnesses whenever no two-atom is available in this size range. Hold an odd increment of at most three aside and extend the even progression with the other new choices as above. Taking the union with the progression shifted by this odd increment supplies the required complete interval starting at most at three. Transitions out of the pure family also meet the strengthened condition by the count of two-options in the pure odd case.
+
+The strengthened width excludes a main size in \([k/2-2,k/2]\), since \(k\ge36\) and \(k-m\) is an available increment there. The pure case was checked above. As each increase is at most three, all growth steps respect the claimed size bound.
+
+\subsection{The main terminal forest}
+
+On a cycle let \(b\) be the largest minimum size. For \(b\ge13\) use its width. With an interval choose the starting block at size \(b+a\) at the beginning of that interval, then take a longest forward segment adding minimum sizes as long as the total is at most \(k\). The gap is less than \(b\) and can be filled. With an even progression at even \(b\), grow a segment in both directions maintaining even total. An adjacent block admitting an even representative has one of size at most \(b+2\), since a minimum odd size is at most \(b-1\) and any odd option can contribute one or three. If both neighbours cannot take even values, they have minimum five, since larger pure odd blocks were treated separately. Take both together at total size ten, noting that with a single remaining block the gap is already less than five. Thus the starting block fills the gap.
+
+Assume \(b\le12\). For \(k=36,48,60,72\) take the minimal increment lists by inclusion at each size in \texttt{spectra.py}, adding the size to obtain the choice sets. In order from size five through twelve there are \(4,5,3,7,7,5,6,7\) lists. A cycle avoiding \(k\) would produce a periodic word over this alphabet with no consecutive sum \(k\), since the sum of minima round the cycle exceeds \(k\).
+
+Apply the test in Section~\ref{filter}. The successive alphabet sizes are
+\[
+ \begin{array}{c|l}
+ k & |\mathcal A|\\ \hline
+ 36 & 44,16,15,8,4,0\\
+ 48,60,72 & 44,5,0 .
+ \end{array}
+\]
+These counts are verified by \texttt{spectra.py}. As controls the program also checks that the alphabet \(\{\{6,8\},\{7,9,11,13\}\}\) survives at 36, and the one-letter alphabet \(\{\{7,9,11\}\}\) survives at 24.
+
+For \(k\ge84\) use the independent choices for sizes five through twelve. Call a block special for this paragraph if it uses only two \(U\)'s at minimum six. If there are \(k/12\) consecutive such blocks, use all at size twelve. Otherwise a run of them has minimum total at most \(k/2-6\).
+
+If there are special blocks, start at the last one before a nonspecial block. If there are none, start at a block offering an odd increment among the selected choices, if possible. If the selected choices have no odd increment anywhere but an actual block has one, start at that block. If there is no odd increment at all, start at a five if one occurs. Take the longest prefix with minimum total at most \(k-10\). The gap \(g\) is between ten and 21 inclusive. At least two nonspecial blocks occur, since even with an intervening run it suffices to take total at most \(6+12+(k/2-6)+12\). There are at least nine independent choices, by dividing the minimum sum by seven.
+
+\begin{itemize}
+\item With two ones or a one and a two available from distinct choices, extend to a longest prefix of minimum at most \(k\). Increments fill an interval starting at zero of length at least the number of choices, since every further choice can give one, two or three. There are at least \(\lceil(k-11)/7\rceil\ge11\), enough for the gap.
+\item Otherwise suppose there are at least two \(Q\)'s and one choice offering three. Extend to a longest prefix of minimum at most \(k-3\), so the gap is between three and fourteen. The original choices already cover this range. Indeed there are no \(P\)'s, and \(q\ge2\) twos and \(c\ge1\) threes cover all integers from two to \(2q+3c-2\) by parity, with \(q+c\ge9\).
+\item If there is at most one \(Q\) and the first case did not apply, all but at most one choice offer three. Using at most two choices at the nonspecial blocks attain the residue of \(g\) modulo three, since each supplies zero and at least one nonzero residue. The cost is at most ten. For residue zero spend nothing and use threes. For the other residues at least six threes remain, and the gap left is at most eighteen.
+
+\end{itemize}
+In the remaining case all selected choices are \(Q\)'s. If any block has an odd option even outside the selected subset, we have already started there. Take a longest prefix of minimum at most \(k-3\), and if necessary use its increment of one or three. The remaining blocks supply the rest in twos. Indeed even the original prefix, omitting its first block, has total minimum at least \(k-21-12\ge51\) and hence at least eight twos. Any added blocks may be used at their minimum sizes. If no block offers any odd option, the only possible odd minimum is five. Start at such a block if one exists, take the longest prefix of minimum at most \(k\), dropping the initial five if needed for parity. The remaining gap is even and at most sixteen, with at least ten twos available.
+
+\subsection{Summation}
+
+In both forests root each component at a pair and give each terminal block its required amount from the child ports. This suffices by the stopping test, since only the parent port is lost. Each pair supplies at most its allowance in each forest. The total cost of a soft nonbare pair is at most
+\[
+           1/2+1/3+1/9+1/18=1.
+\]
+A bare pair, allowing for all four forests and a possible unprotected hole, costs at most
+\[
+           1/2+1/4+1/8+1/18+1/70<1.
+\]
+Protected pairs are used only for the special roots and hard pairs have already been settled. Adding the allowance of \(1/L_h\) per unit of size for the special roots, the total covers every initial cost. This proves the upper bound. \(\square\)
+
+\section{The case of twenty-four triples}\label{twentyfour}
+For \(k=24\), \(B_6=41715,\ L_6=83431\) and \(\pi(24)=83431/500584\) is the claimed value. Use the atomic system in Section~\ref{atomic}. Remove a maximal family of disjoint tight sets of size twelve. Then remove a maximal family of disjoint tight sixes containing a tight four, followed by a maximal family of disjoint tight sixes containing at least two two-atoms. All disjointness is on atoms. Work in the final remainder \(H\). Supports of removed twelves share no pair since two of them already have size 24. The sixes were chosen after the twelve-removal, so their supports share no pair either.
+
+\subsection{Charging the remainder}
+
+Spend one unit per occupied pair. Use the same initial blocks, saturated roots and ideal as in Section~\ref{atomic}. Settle the special roots there with allowance \(1/L_6\) per unit of size in \(H\). The following smaller reserves suffice. Use \(1/5\) on holes with witness size five, including mixed slots, and \(1/70\) at all later holes. Indeed the upper bounds on losses for \(t=2,3,4,5\) ancestors are \(4753,552,47,1\) respectively, as given by the recurrence in Section~\ref{depend}. The fractions with denominator \(B_6=41715\) are smaller than the proposed reserves. Mixed slots only have to compensate \(1/L_6\).
+
+No two initial three-blocks have a common cross pair, by the forbidden six containing two two-atoms. For any other initial three-block \(R\), pay \(1/2\) directly per cross pair if both are unoccupied. If exactly one is unoccupied, pay one there and call it hard. If both are occupied, their witnesses are either both one-atoms or both two-atoms, since \(3+1+2\) would be a forbidden six. In the first case transfer \(1/2\) to each of the two four-blocks formed by joining the relevant one-atom to \(R\). In the second case we proceed as follows.
+
+\subsubsection{Five-blocks}
+
+Let \(Y,Z\) be the five-blocks formed from \(R\) with the two respective two-atoms. Each has six primitive cross pairs, all twelve distinct since \(Y,Z\) overlap but are different. Each has a further option of size two from the other addition. No cross pair is in a one-atom by the forbidden six. At most seven of their twelve cross pairs can be in two-atoms. Otherwise start with \(R\), then both additions, then eight more two-atoms, reaching size 23. Indeed the latter atoms are external to the seven-set, since none of its two-atoms contains one of these cross pairs. They can be added independently at the distinct pairs. This would prove saturation of a root with both cross pairs occupied, contrary to our case.
+
+If each five-block has a cross pair in a two-atom, none of their unoccupied cross pairs meets a three-block contact. The further addition of two and a two-atom at the occupied cross pair, together with a three-block at a different cross pair, would give \(5+2+2+3=12\). Thus at least five unoccupied cross pairs are available. If one of the five-blocks has no occupied cross pair, use that one alone. A hard pair with a three-block having a two-atom at its other cross pair is impossible there by \(5+2+3+2=12\). If a hard pair has a one-atom at the other cross pair, no other cross pair has a three-block contact, by \(5+4+3=12\). These extensions are valid as for extended options in Section~\ref{tree}, since the other cross pair in the three-block uses a fresh vertex. Thus also in this case at least five unoccupied nonhard pairs are available. Spend \(1/5\) on each of five such pairs.
+
+All these five-payments, including hole payments of witness size five, have a primitive five-witness with an option of size two at a different internal pair. This holds for ordinary size-five holes by the other occupied pair of their special root. For a mixed hole take an occupied cross pair of either special root, which cannot be internal to the other starting diamond by sparsity. Thus no two such five-payments can occur at one pair by \(5+2+5=12\) and primitivity. The five-witnesses are distinct across the constructions, by the initial root in the witness, with mixed holes distinguished by having two such roots.
+
+\subsubsection{Four-blocks}
+
+The \(2+2\) four-blocks need one unit over their four cross pairs. The \(3+1\) four-blocks need \(1/2\) over three. A cross pair is lost if occupied or hard. There is no two-atom at such a cross pair by \(4+2=6\), and at most one one-atom contact by \(4+1+1=6\). There is at most one hard contact. Indeed each hard three-block has the further atom at its other cross pair. If this has size two then another three-block contact elsewhere gives \(4+3+2+3=12\). Two hard contacts with further size one give \(4+4+4=12\).
+
+Call a surviving cross pair shared if it has a second primitive four-witness. At most one is shared by \(4+4+4=12\). With both losses none is shared by \(4+1+3+4=12\). With at most one loss pay \(2/5\) per unshared surviving pair and \(1/5\) per shared one. This gives at least \(2/5+2/5+1/5=1\) or \(2/5+1/5\ge1/2\), as required. With two losses take \(1/2\) on each surviving pair. The primitive split rule excludes duplicate production.
+
+These payments fit. At most two four-witnesses occur per pair and shared payments total at most \(2/5\). A five-payment cannot coincide with both a three- and a four-payment by \(5+3+4=12\). A payment at a later hole has no three-contact by saturation, and there is at most one hole at a pair. Five-witness cross pairs cannot be occupied by a one-atom, and we excluded occupied and hard pairs for ordinary five-payments. Thus all totals are at most one. This gives weight at least \((3-1/L_6)|H|\), where size is measured in units of triples.
+
+\subsection{Restoring the sixes}
+
+Let \(X\) be a removed six-set support of eight vertices. Restoring one unit on every pair in \(X\) gains at least eighteen if the old weight is at most ten. In \(X\) at most five pairs have one-atoms in \(H\), at most two have two-atoms, and at most one has a three-block contact, all by the twelve restriction. All later-hole weights together are bounded by \(28/70=2/5\).
+
+If there is no four-payment, the preceding bounds give at most \(8+2/5\) when no five-payment occurs. With a five-payment there can be no one-atom by \(6+5+1=12\) on different pairs and the residual six restriction on the same pair. The weight is at most \(3+28/5+2/5=9\).
+
+If a four-payment occurs, there is no two-atom by \(6+4+2=12\) at different pairs, and the residual six restriction at the same pair. At most one pair has a one-atom by \(6+4+1+1=12\). Thus old charges from sizes one through three total at most two. There are at most sixteen pairs receiving four-payments. For a first-stage six, at most one pair in its internal four-set has a four-witness by \(4+4+4=12\), giving at most fourteen such pairs globally in \(X\). For a second-stage six, its two two-atoms meet in at most one vertex, else there is a tight four. None of their twelve pairs can have a four-witness in \(H\), by maximality at the first stage.
+
+With fewer than four pairs receiving four-payments, the old weight is at most \(2+3/2+28/5+2/5<10\). Otherwise at most one four-payment pair uses the higher amount \(1/2\). Two of them and two other four-payment pairs would give
+\[
+                  6+(4+1)+(4+1)+4+4=24 ,
+\]
+using the covering loss of each higher payment. There is also at most one five-payment pair, since two and a different four-payment pair give \(6+(5+2)+(5+2)+4=24\). In both arguments witnesses at distinct pairs of \(X\) are disjoint when the total fits. An extended witness is still external to the removed six, and it meets its support on just that pair. Therefore the old weight is at most
+\[
+                  2+16(2/5)+1/10+1/5+2/5 <10.
+\]
+This proves the restoration bound.
+
+\subsection{Restoring the twelves}
+
+Within each removed fourteen-vertex support, at most \(12/j-1\) pairs can have payment certificates of size \(j\) for \(j=1,2,3,4,6\). This uses \(24\)-sparsity and the distinct-pair rule, with size-six certificates for all restored sixes. The total number of those pairs is at most 22. Each remaining pair has old weight at most \(1/5+1/70\). Thus restoring unit weight to all 91 pairs gains at least
+\[
+                 91-22-69(1/5+1/70)>36 .
+\]
+This proves the required upper bound. \(\square\)
+
+\section{The case of twelve triples}\label{twelve}
+At \(k=12\) the target is \(\pi(12)=31/184\). Work with the atoms of Section~\ref{atomic} and the primitive splits from Section~\ref{assembly}. Remove a maximal family of disjoint tight sixes containing a tight four, then a maximal family of disjoint tight sixes containing at least two two-atoms. As in Section~\ref{twentyfour}, the removed supports of eight vertices have pairwise disjoint pair sets. Write \(H\) for the remainder.
+
+\subsection{The ideal roots}
+
+Give each pair capacity one. Our goal in \(H\) is to obtain three units per unit of size, with a supplementary allowance of \(1/31\) per unit of size. Spend one on every pair contained in an atom, called occupied. For each pair in several atoms, choose one two-atom as anchor and join each other atom there to this one. This gives precisely the remaining demand, one unit per such block of size three or four.
+
+A three-block \(R=S+D_0\) joins a singleton to a two-atom. Call it full if both its cross pairs are occupied by two-atoms. Call these atoms \(D_1,D_2\), choosing one on each cross pair. The five-blocks \(R+D_i\), \(i=1,2\), are tight and primitive on their six respective cross pairs. These twelve pairs are distinct by primitivity, since the five-blocks overlap. Regard the seven-set \(Z=R+D_1+D_2\) as a partial ideal. This is an isomorphic copy on the atomic supports. Each \(D_i\) meets the previous support exactly on its attaching pair, contributing two new vertices. No two of its three two-atoms meet on a pair.
+
+\paragraph{Two-root observation.} No tight set of even size at most twelve can contain two full roots with different singletons. Otherwise add their missing \(D_1,D_2\) atoms one by one, staying tight and even. Avoiding size twelve would require the union of their two seven-sets to have size less than twelve. Their intersection would then be tight of size at least three, containing only two-atoms. This is impossible. Any two of the three two-atoms in one seven-set have at most one common vertex, and all three span at least nine vertices by inclusion-exclusion. Neither two nor three can therefore be tight together.
+
+For each full root its ordinary slots are its two cross pairs and the twelve cross pairs of its five-blocks. A slot's witness is respectively its three-block or its five-block. For multiple full roots at a singleton add one mixed slot for each pair of them, joining one fresh vertex of each of their starting two-atoms. Its primitive witness consists of those two atoms and the singleton. These mixed witnesses have size five. At each slot use a two-atom on the pair if present. Otherwise call it a hole. At a five-slot a one-atom would give a forbidden six with two two-atoms, so holes are unoccupied.
+
+The slots are distinct on actual pairs. At one pair two different primitive slot witnesses would be disjoint and have tight even union of size at most ten. For different singletons this contradicts the two-root observation. For the same singleton they would already intersect. Identical witnesses determine the same slot when the pair agrees, since they distinguish the ordinary and mixed forms and the unique initial hosted diamond in the ordinary case.
+
+The two-atoms used for these slots are also distinct. For distinct slots using the same two-atom it would be external to both witnesses. Intersecting witnesses have tight union, which would meet that atom in at least three vertices. Disjoint witnesses would give an even union together with the atom of size at most twelve, again impossible. A slot atom cannot be another full root's starting diamond either. Adjoining that diamond and its singleton to the slot witness would give a tight even set containing both roots when the singletons are different. With the same singleton the diamond would meet the witness on the slot and its different hosted pair, impossible. Starting diamonds are distinct across full roots, since two different hosting singletons would give a tight four containing both.
+
+Allocate \(1/31\) to the singleton and \(2/31\) per two-atom used, including the starting diamond. Charge \(2/31\) per hole instead of the absent two-atom. This pays each full root since \(1+2(1+2+12)=31\). When roots share their singleton, use one distinct mixed slot per extra use to compensate its \(1/31\) shortfall. Every hole has a primitive five-witness with a further two-atom as option at a different pair, using the other attachment on its three-block. In the mixed case take either attachment on one starting three-block.
+
+\subsection{Other three-blocks and four-blocks}
+
+No two three-blocks share a cross pair since their union there would be a forbidden six with two two-atoms. For a remaining three-block with both cross pairs unoccupied, spend \(1/2\) at each. With exactly one unoccupied cross pair call it hard. If its other pair is occupied by a one-atom, charge \(29/31\) at the hard pair and transfer \(2/31\) to the four-block obtained by merging that one-atom. Otherwise charge one at the hard pair. In the latter case there is an option of size two on the three-block, so no hole occurs at that hard pair by \(5+2+3+2=12\). With both pairs occupied, both must be occupied by one-atoms since \(3+1+2\) is a forbidden six and full blocks were settled above. Join to each one-atom separately to give two four-blocks of demand \(1/2\).
+
+Thus four-blocks with split \(2+2\) have demand one over four cross pairs and those with split \(3+1\) have demand at most \(1/2\) over three. They are distinct by the primitive split lemma. A cross pair is lost if occupied or hard. There is at most one occupied loss by \(4+2=6\) and \(4+1+1=6\). There is at most one hard loss as each hard three-block carries an option one or two. Two such contacts on different pairs would give \(4+4+4=12\) or \(4+5+3=12\).
+
+Among surviving pairs at most one is shared with any other primitive four-witness, by \(4+4+4=12\). With two losses none is shared, by \(4+1+3+4=12\). With at most one loss charge \(2/5\) at each unshared surviving pair and \(1/5\) at each shared one. The totals are at least \(2/5+2/5+1/5=1\) and \(2/5+1/5>1/2\) respectively. With two losses charge \(1/2\) per surviving pair. Call these latter payments high.
+
+All charges fit in capacity one. At most two primitive four-witnesses occur per pair. At a nonhard unoccupied pair the three-charge and four-charge are each at most \(1/2\), and a hole cannot occur with both by \(5+3+4=12\). Hard payments were adjusted above for holes. A high charge never coexists with a hole. The covering loss and the hole option on the distinct blocks would give \((4+1)+(5+2)=12\) by the path lemma.
+
+\subsection{Restoring the sixes}
+
+Consider the pair set of a removed eight-vertex support. The external certificates on different pairs can be added simultaneously whenever their total is at most six. Thus at most five pairs have one-atoms, at most two have two-atoms and at most one has a three-block contact. If there is no four-payment the old total is at most \(8+28(2/31)<10\).
+
+With a four-payment there is no two-atom by \(6+4+2=12\) at distinct pairs and the residual six restriction at the same pair. There is at most one one-atom by \(6+4+1+1=12\). At most sixteen pairs have four-payments. In a first-stage six the internal four-set admits at most one such pair on its support by \(4+4+4=12\). In a second-stage six the two two-atoms do not meet in a pair, and none of their twelve pairs admits a four-witness, by the first-stage priority.
+
+If there is no high charge, at most sixteen pairs use \(2/5+2/31\) from four-payments and holes, and at most two others can be charged up to one. The total is at most
+\[
+             2+16(2/5+2/31)+10(2/31)=1562/155.
+\]
+If a high charge occurs, its four-witness with the covering loss is a five-witness. No one-atom meets the removed support on a pair by \(6+5+1=12\), since the high charge is at an unoccupied pair. Thus at most one pair bears a three-charge, and high charges exclude holes. Every other pair with a four-payment uses at most \(1/2\) including any hole payment. The upper bound becomes
+\[
+                    1+16/2+11(2/31)=301/31.
+\]
+Both are at most \(28-6(92/31)=316/31\). Restoring unit weight to every pair on this support gains at least \(6(92/31)\). The restored pair sets are disjoint, so \((92/31)|F|\le\binom n2\), as required. The lower bound is the ideal with fifteen diamonds of Section~\ref{build}, giving \(31/(2\cdot92)\). \(\square\)
+
+Together with the cited result at \(k=8\), the upper and lower bounds prove Theorem~\ref{thm} for every even \(k\ge8\).
+
+\appendix
+\section{Verifying the transition rules}\label{records}
+This appendix explains the finite recurrence in Section~\ref{big}. Every increment set contains zero. The table lists its positive choices.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Choice&Positive increments&Source\\
+\midrule
+\(P\)&1&One-atom\\
+\(Q\)&2&Two-atom\\
+\(R\)&3, 4&Hard three-contact with a further one-atom\\
+\(T\)&3, 5&Hard three-contact with a further two-atom\\
+\(U\)&3&Plain three-contact at a soft pair\\
+\bottomrule
+\end{tabular}
+\end{center}
+Choices on different sites are summed by Minkowski addition. The tree lemma in Section~\ref{tree} proves their joint availability whenever the total fits. Only positive odd choices 1 or 3 need to be tested for parity, since a choice offering 5 also offers 3. When a hard three is merged instead of retained, its additional atom yields a bonus \(P\) or \(Q\), at a site internal to the merged three, away from the new cross pairs. That atom is external whenever it fits by the same tree argument.
+
+A record \((m,t,I)\) has size \(m\), at least \(t\) cross pairs before any protected-pair exclusion but \emph{after} setting aside options in the six-block rule, and increment set containing \(I\). For a high-demand six the cross count \(t\) is only a convenient bookkeeping lower bound since that six proceeds immediately to its successor. We call \(P,Q,R,T\) hard choices whether retained individually or in a product.
+
+\subsection{Entry records}
+
+\begin{itemize}
+\item An initial \(3+2\) has \(t=6\) and one hard choice. A \(4+1\) or \(4+3\) has \(t=4\) or \(12\), respectively, and a retained odd hard choice. Thus all entries at five and seven are covered. The extra two entries in the program at seven need not be realized.
+\item An initial \(3+3\) has nine pairs. A \(4+2\) has eight. At high demand the former has an atom option and the latter has an odd hard choice. At lower demand both have at most two unprotected bare pairs after the special six-forest test fails. If necessary, set aside one or two contacts to provide a hard choice or two plain \(U\)'s. A \(4+2\) with no earlier option arose in the protected four-block case. Its \emph{old} protected pair is internal to the four-side of the new six, away from every new cross pair. Its protected witness remains external by the tree lemma applied at the two distinct pairs of the four-block. An odd contact at any new cross pair, together with the six and this witness, would give a tight even collection of size at most \(6+3+k/4<k\) containing a special root. Thus every new contact is a two, so it suffices to set aside one contact even if the new six has no protected cross pair. A \(4+2\) arriving with a lone plain three need only set aside one more contact. These give \(t\ge7\). A \(5+1\) enters by ordinary growth at \(t=5\), inheriting at least one hard choice from size five.
+\item On a \(3+2\) five-block leading to a pure seven, the retained \(Q\) came from the other occupied cross pair of a three-block with both occupied. The active-anchor case has an extended three-option instead. Thus the pure chain starts at a nonspecial three-block with both cross pairs occupied. At a failing five with \(t=6\) at most four pairs are bare, and at least one hard contact exists. Upon merging a two-atom retain one further contact, using a soft three when necessary. A retained odd contact leads to a main seven. Otherwise retain a two, so a pure seven has two twos. From any pure size at least seven, use an odd hard contact if present, and otherwise use a two-atom and discard optional soft contacts so as to stay pure.
+\item The pure-to-main merger by \(j=1,3\) retains \(2\) twos at seven and nine, \(6\) at eleven, and thereafter \(6+\sum_{i=11,13,\dots,m-2}(2i-14)\) twos, plus \(2m-14\) new hard choices. The odd hard choice used for the merger is excluded in the latter count, and the bonus is unnecessary. These are exactly the pure entry bounds of the program.
+
+\end{itemize}
+\subsection{Ordinary transitions}
+
+If a protected pair is present, exclude it. By saturation all other contacts and all existing options are even, necessarily twos. At \(m\ne6\) there are at most five unprotected soft pairs on failure. Thus one can merge a two and retain \(t-6\) further twos when this is positive. At six there are at most two unprotected bare pairs, giving \(t-4\) further twos. In the exceptional high-demand protected six there are nine pairs, at most four others bare and a pre-existing two. This gives at least three further twos after the merger, matching the record \(t=7\).
+
+With no protected pair and \(m\ne6\), failure leaves at most five soft and at most four bare pairs. There are at least \(t-4\) contacts, at least \(t-5\) of them hard. A hard merger leaves at least \(\max(0,t-5)\) further choices, with at most one plain \(U\) needed. The only \(t=4\) case is a \(4+1\) of demand at most \(1/3\) for which even four soft pairs suffice, so a hard merger exists on failure. A hard three merger supplies its bonus.
+
+At low six the two-bare rule leaves at least \(t-3\) choices after a merger. At high six there are at least eight actual unprotected pairs with at most four bare, leaving at least three contacts after a merger. Thus in both cases retain \(\min(3,t-3)\) choices. At high six omit a lone odd contact from the list of \emph{mergers}, retaining that contact as an option. At low six with an old \(U+U\) record, at least seven pairs and at most five soft ensure an unused hard contact after merging. For the \(5+1\) case with only soft contacts a soft merger is possible and there are at least two other contacts. Omit the possible bonus at six.
+
+In any even-to-odd step the selected choices can preserve an odd increment. At size at least eight, if no two is available there are at least two hard contacts, both odd. At six one uses the rule for high demand above, or the spare odd contact at low demand. If a six has a single odd hard contact and no even hard contact, then all remaining contacts are plain threes, with at least two available. In particular if there are old \(U+U\) choices their odd increments are already present. No pure odd state arises from an even state.
+
+\subsection{Dominance}
+
+At a fixed size, use a smaller record if it has smaller or equal \(t\), a subset of the increments, and matching presence of an odd increment. The new cross count after adding \(j\) is \(mj\), independent of the old record. All lower bounds on retained choices are nondecreasing in \(t\). Reducing the number to retain can preserve an odd choice if one is required, since at even sizes the lower bound is at least one. At six, the extra rule for \(U+U\) cannot be newly imposed in reducing a different record. The only such record has \(t=7\), no \(t=5\) record can be replaced by it, and none of the other initial \(t=7\) choices contains its increment set \(\{0,3,6\}\). The protected transition needs only the absence of odd choices, which is preserved.
+
+For \(m\ge7\) odd, every main record retains an odd increment. For the transition from five to seven preserving absence of odd increments simply uses the pure rule instead. In the program a one- or three-merge from an even block is tested for an odd choice \emph{before} adding any possible bonus. The count above supplies this stronger condition. All reductions may be understood as recording a subset of the real increments, with future option retention performed on the original block. The proof does not need new actual witnesses for a subset representation.
+
+\subsection{Reproduction}
+Run \texttt{uv run spectra.py} and \texttt{uv run ideals.py} in the directory containing the paper, with assertions enabled. The first generates possible increment sets by ordinary set addition. At each size it sorts by the lower bound for the cross count and then by cardinality, retaining records using the dominance rule above. It tests width, the smaller independent choices and the periodic-word exclusions. The second program compares the recurrence with an explicit generation of all 41,715 diamonds at \(h=6\) and checks the losses associated with each. The arguments extending the bounds beyond the finite ranges are given in the text.
+
+\begin{thebibliography}{9}
+\bibitem{chl} T.-W. Chao, X. Huang and H. Liu.
+\href{https://arxiv.org/abs/2609.38115}{Asymptotics of the Brown--Erd\H{o}s--S\'os problem at integer exponents}. arXiv:2609.38115.
+\bibitem{dp} M. Delcourt and L. Postle.
+\href{https://arxiv.org/pdf/2210.01105v2}{The limit in the \((k+2,k)\)-problem of Brown, Erd\H{o}s and S\'os exists for all \(k\ge2\)}. arXiv:2210.01105v2.
+\bibitem{packing} S. Glock, F. Joos, J. Kim, M. K\"uhn, L. Lichev and O. Pikhurko.
+\href{https://pikhurko.github.io/E/GlockJoosKimKuhnLichevPikhurko24pams.pdf}{On the \((6,4)\)-problem of Brown, Erd\H{o}s and S\'os}. \emph{Proc.\ Amer.\ Math.\ Soc.\ Ser.\ B} 11 (2024), 173--186, Theorem 3.1.
+\bibitem{left} Left to Solve.
+\href{https://lefttosolve.com/p/bes-quadratic-12-edge-density}{Exact density in the quadratic 12-edge Brown--Erd\H{o}s--S\'os problem}. Problem description, accessed 29 December 2026.
+\bibitem{lw} Q. Liu and C. Wang.
+\href{https://arxiv.org/abs/2612.20709}{The limiting density of \((10,8)\)-free triple systems}. arXiv:2612.20709.
+\bibitem{wp} P. Wu and Q. Peng.
+\href{https://hexagonmath.org/2612.07701v1}{The \((10,8)\)-problem of Brown, Erd\H{o}s and S\'os}. Hexagon 2612.07701v1.
+\end{thebibliography}
+\end{document}
