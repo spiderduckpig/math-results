@@ -1,0 +1,425 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,top=1.04in,bottom=1.04in,left=1.04in,right=1.04in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173D57}
+\definecolor{accent}{HTML}{106C6B}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Brian Yu},pdftitle={Sparse sums of dilates in prime fields},pdfsubject={ADDITIVE COMBINATORICS}]{hyperref}
+\usepackage{microtype}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Brian Yu}
+\fancyhead[R]{\small\color{ink}Sparse sums of dilates in prime fields}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.8pt}
+\setlength{\emergencystretch}{1.1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}{Claim}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\la}{\boldsymbol\lambda}
+\newcommand{\al}{\boldsymbol\alpha}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\height}{\operatorname{ht}}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\diag}{diag}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\thispagestyle{plain}
+\noindent {\small\sffamily\color{accent}\textbf{ADDITIVE COMBINATORICS}\hfill PREPRINT\quad 29 DECEMBER 2026}\par
+\vspace{9pt}
+\noindent {\color{ink}\LARGE\bfseries Sparse sums of dilates in prime fields\par}
+\vspace{6pt}
+\noindent {\large Brian Yu}\par
+\vspace{9pt}
+\hrule height .35pt
+\vspace{8pt}
+\noindent\begin{minipage}{\linewidth}\small
+\textbf{Abstract.} Let \(A\subset\mathbb F_p\) grow in size with \(|A|=o(p)\). We prove that \(|A+\lambda A|=O(|A|)\) forces the varying multiplier \(\lambda\) to satisfy one of finitely many nonzero integer polynomials of bounded degree and height, modulo \(p\). For a fixed algebraic tuple we obtain an exact transfer in both directions between characteristic zero and the prime field, preserving all the weighted sum equalities. For any fixed number of summands we determine the bounded part of the minimum expansion factor, uniformly over all tuples of multipliers. It is the least Conlon--Lim constant of an algebraic lift of the tuple, up to \(o(1)\). In particular, if \(\lambda\) avoids every fixed rational then \(A+A+\lambda A\) has size at least \((9-o(1))|A|\). We determine the cases of equality to first order and the next sharp threshold.
+\end{minipage}
+\vspace{7pt}
+\hrule height .35pt
+\vspace{6pt}
+\section{The question and results}
+Fix \(r\ge2\). Let \(p\) run through primes. For a tuple \(\la=(1,\lambda_1,\ldots,\lambda_{r-1})\) with all entries nonzero in \(\Fp\) put
+\[
+ S_{\la}(A)=A+\lambda_1 A+\cdots+\lambda_{r-1} A,\qquad
+ m_p(k,\la)=\min_{\substack{A\subset\Fp\\ |A|=k}}\frac{|S_{\la}(A)|}{k}.
+\]
+Here \(\lambda A=\{\lambda a:a\in A\}\), and every summand uses an independent choice from \(A\). Repetition of coefficients is allowed. Multiplying all coefficients by the same nonzero scalar leaves the cardinality unchanged. We use the sparse range
+\begin{equation}\label{sparse}
+                    k\longrightarrow\infty,\qquad k/p\longrightarrow0.
+\end{equation}
+The coefficients may vary with both \(k\) and \(p\).
+
+\begin{theorem}[Rigidity of a multiplier]\label{rig}
+For every \(B\) there are \(C\), \(k_0\) and \(\eta>0\) with the following property. If \(k_0\le |A|\le\eta p\), \(\lambda\in\Fp^\times\), and \(|A+\lambda A|\le B|A|\), there is a nonzero polynomial \(f\in\ZZ[X]\) of degree at most \(C\) with coefficients of absolute value at most \(C\) such that \(f(\lambda)=0\) in \(\Fp\).
+\end{theorem}
+
+Thus a bounded ratio allows only a bounded number of multipliers per prime, even if one chooses a different set for each multiplier. For example, if \(u\) is an integer with \(|u|\to\infty\) and \(|u|=p^{o(1)}\), then \(|A+u A|/|A|\to\infty\) throughout \eqref{sparse}. Each possible nonzero \(f(u)\) would eventually have absolute value strictly between zero and \(p\).
+
+\subsection{A constant for each residue tuple}
+For nonzero algebraic numbers \(\al=(1,\alpha_1,\ldots,\alpha_{r-1})\) set
+\[
+ K=\QQ(\alpha_1,\ldots,\alpha_{r-1}),\qquad d=[K:\QQ],\qquad
+ \dd=\{x\in\OO_K:x\alpha_j\in\OO_K\ \text{for every }j\}.
+\]
+Write \(D=[\OO_K:\dd]\). The constant introduced by Conlon and Lim \cite{CL} is
+\begin{equation}\label{H}
+ H(\al)=D\prod_{\sigma:K\hookrightarrow\CC}
+              \left(1+\sum_{j=1}^{r-1}|\sigma(\alpha_j)|\right).
+\end{equation}
+Both embeddings in a complex conjugate pair occur in this product.
+
+We say \(\al\) \emph{lifts} \(\la\) if a unital ring homomorphism
+\(\rho:\OO_K[1/D]\to\Fp\) sends \(\alpha_j\) to \(\lambda_j\) for every \(j\). The elements are in the indicated ring because \(D\OO_K\subseteq\dd\). All coefficients must use the same homomorphism. Define
+\[
+             \HH_p(\la)=\min_{\al\ \text{lifting }\la} H(\al).
+\]
+Integer representatives always supply a lift. Section~\ref{lower} shows that there are just finitely many tuples of bounded \(H\) for each \(r\).
+
+\begin{theorem}[Sparse expansion]\label{main}
+For every fixed \(r\ge2\) and every fixed real \(B>0\), uniformly in \(\la\) in the range \eqref{sparse},
+\begin{equation}\label{trunc}
+        \min\{m_p(k,\la),B\}=\min\{\HH_p(\la),B\}+o(1).
+\end{equation}
+\end{theorem}
+
+In particular, \(m_p(k,\la)=\HH_p(\la)+o(1)\) whenever either side stays bounded. If \(\HH_p(\la)\to\infty\) then \(m_p(k,\la)\to\infty\). The theorem gives no relative error in this last regime. For each fixed \(B\), computing the right hand side of \eqref{trunc} requires one finite list of algebraic tuples independent of \(p\) and \(k\).
+
+
+\subsection{Exact equivalence for a fixed algebraic tuple}
+The comparison underlying Theorem~\ref{main} also gives an exact result. For \(\al\) fixed, write
+\[
+        m_{\CC}(k,\al)=\min_{\substack{V\subset\CC\\|V|=k}}\frac{|S_{\al}(V)|}{k}.
+\]
+
+\begin{theorem}[Exact transfer]\label{exact}
+Fix \(\al\). There is a positive \(c_{\al}\) such that for every sufficiently large prime \(p\), every reduction \(\la\) of \(\al\), and every \(1\le k\le c_{\al} p\),
+\[
+                     m_p(k,\la)=m_{\CC}(k,\al).
+\]
+More generally, fix \(B\) and a finite list of homogeneous linear equations over \(K\). For a possibly smaller positive \(c\), every \(k\)-point set on either side of this identity with expansion at most \(B\) admits a bijection to a set on the other side preserving and reflecting every equation on the list, on all tuples of its elements. The bijection can simultaneously preserve and reflect equality between any two representations in the indicated sumset. Coefficients on the prime side use the same reduction, extended over fixed denominators.
+\end{theorem}
+
+In fact, the bounded part of the problem has a finite exact description. For fixed \(r,B\) there are \(c>0\), \(k_0\) and a finite list \(\mathcal L\) of algebraic tuples such that for all \(k_0\le k\le cp\) and large enough \(p\),
+\begin{equation}\label{finite-table}
+ \min\{B,m_p(k,\la)\}
+  =\min\big(\{B\}\cup
+    \{m_{\CC}(k,\al):\al\in\mathcal L\text{ lifts }\la\}\big).
+\end{equation}
+Thus one can transfer finite extremal questions, including lower-order terms and patterns of repeated sums. For instance this applies to every square root of \(-1\) modulo a large prime, with the complex multiplier \(i\). The constant \(c\) is independent of the particular reduction. We give a proof of the structural input for the transfer in the appendix.
+
+\subsection{Relation to earlier work}
+For fixed integer coefficients, Bukh \cite{Bukh} proved the sharp asymptotic sum-of-dilates bound in the integers. Conlon and Lim \cite[Theorem 1.2]{CL} obtained the general algebraic result in characteristic zero, with the construction in \cite[Proposition 3.3]{CL}. The estimate \eqref{trunc} uses their theorem for its lower bound. The issue in passing to a prime field is that both the characteristic and the coefficients change. A residue represented by a very large integer can still act as a fixed small algebraic number, for example as a square root of \(-1\).
+
+Conlon and Lim \cite{fixed} study two summands at fixed positive density as the integer multiplier grows. Here the density tends to zero. We first use the inverse theorem of Green and Ruzsa \cite{GR} and the progression theorem of Tao and Vu \cite{TV} to get Theorem~\ref{rig}. We lift the weighted sum equalities simultaneously using rectification \cite{rect}. For the reverse direction, proper algebraic progressions let us avoid collisions among all tested sums at once. The key is to count possible difference vectors before choosing an image of the generators.
+
+\section{A longest direction in a progression}\label{long}
+We write \(X-Y=\{x-y:x\in X,y\in Y\}\). We will use the inequality
+\begin{equation}\label{triangle}
+ |X-Z|\,|Y|\le |X-Y|\,|Y-Z|
+\end{equation}
+for nonempty finite sets in an abelian group. Fix one expression \(x-z\) for each difference, and map it and \(y\in Y\) to \((x-y,y-z)\). This is injective. Also, if \(|X-Y|\le K|Y|\), a maximal disjoint family of translates \(x-Y\) with \(x\in X\) gives a cover of \(X\) by at most \(K\) translates of \(Y-Y\).
+
+For clarity, \(|A+\lambda A|\le Bk\) implies \(|A+A|\le B^2 k\). Indeed, take nonempty \(X\subset A\) minimizing \(c=|X+\lambda A|/|X|\). The usual minimal-growth argument gives
+\[
+ |X+\lambda A+Z|\le c|X+Z|
+\]
+for every finite \(Z\). Add translates by \(z\in Z\) one at a time. If \(Y\subset X\) is the part of \(X\) already covered after translation by \(z\), at most \(|X+\lambda A|-|Y+\lambda A|\le c(|X|-|Y|)\) new elements appear in the larger union. Now take \(Z=\lambda A\) and use that \(\lambda\ne0\).
+
+\subsection{A choice of progression}
+We work along any sequence satisfying \eqref{sparse} and the expansion hypothesis of Theorem~\ref{rig}. Constants in this argument may depend on \(B\) and on the subsequence chosen. A symmetric progression \(P\) of rank \(s\) has the form
+\[
+ P=\left\{z_1 v_1+\cdots+z_s v_s:z_i\in\ZZ,\ |z_i|\le L_i\right\}.
+\]
+Write \(P_t\) for the progression with bounds \(tL_i\). Call \(P\) \(t\)-proper if the coordinate map is injective on the enlarged integer box with these bounds.
+
+After taking a subsequence, there are translates of such \(P\) containing \(A\), of fixed rank \(s\) and size \(O(k)\), with
+\begin{equation}\label{proper}
+                  P\ \text{eventually \(t\)-proper for each fixed }t\ge1 .
+\end{equation}
+Indeed, by Green--Ruzsa \cite[Theorem 1.1]{GR} there is a cover by a translate of a coset progression of bounded rank and cardinality \(O(k)\). Its subgroup is trivial since \(k=o(p)\). We may make the progression symmetric at bounded cost by taking its difference with itself. Choose the least rank available on any infinite subsequence with some fixed size bound \(Ck\). A rank of zero is impossible as \(k\to\infty\).
+
+If properness failed infinitely often for a fixed integer \(t\), apply \cite[Theorem 1.17]{TV} with properness parameter one to \(P_{2t}\). This progression fails to be \(1/2\)-proper. The theorem gives a coset progression \(Q\) of rank at most \(s-1\), of size at most \(|P_{2t}|\), with \(P_{2t}\subset Q_{c_s}\) for a constant \(c_s\). For each fixed \(u\ge1\), \(|P_u|\ll_{u,s}|P|\) simply by covering the larger coordinate box by translates of the smaller. The same is true for \(Q\). So \(|Q_{c_s}|=O(k)\), the subgroup again vanishes, and we have contradicted minimal rank. This proves \eqref{proper}. Take positive integer side bounds, rounding down if needed.
+
+\subsection{Short coordinates for each power}
+Put \(L=L_1=\max_i L_i\) after relabelling and \(v=v_1\). Then \(L\to\infty\), \(v\ne0\), and \(\prod_i(2L_i+1)=O(k)\) by properness. Some line in the longest direction contains a positive density of the set of possible coordinates. Thus
+\[
+             x+n v\in A\quad(n\in E),\qquad
+       E\subset[-L,L]\cap\ZZ,\qquad |E|\gg L.
+\]
+Put \(\theta=-\lambda\). For each \(1\le j\le s\), \eqref{triangle} gives
+\[
+                 |A-\theta^j A|\le B^j k .
+\]
+Cover \(\theta^j A\) by a bounded number of translates of \(A-A\subset P_2\). For some \(E_j\subset E\) of size \(\gg L\), all \(\theta^j(x+n v)\), \(n\in E_j\), belong to a single translate. Write \(w=\theta^j v\). Then
+\begin{equation}\label{window}
+                     (E_j-E_j) w\subset P_4.
+\end{equation}
+
+We claim that there is a bounded integer \(b_j\ge1\) such that \(b_j w\) has \emph{bounded coordinates} in the generators of \(P\), independently of all side lengths. Choose \(b_j\) to be a positive difference of consecutive elements of \(E_j\) of minimum size. It is bounded, and \(b_jw\in P_4\). The integers in \([0,L]\) lie in a bounded number of translates of \(E_j-E_j\), by the covering argument after \eqref{triangle} since \(|[0,L]-E_j|\le3L+1\). Thus the entire path
+\[
+         0,\ b_j w,\ 2b_jw,\ \ldots,\ \lfloor L/b_j\rfloor b_jw
+\]
+lies in a bounded number of translates of \(P_4\).
+
+Choose a covering translate at each point. Consecutive centers differ by an element of \(P_{12}\) since the step belongs to \(P_4\). The graph of centers traversed is connected and has bounded order. A simple path to each center, starting at the center chosen for zero, shows that all the points belong to \(P_C\) for some bounded \(C\). By \eqref{proper} at \(C+4\), adding the step now adds its coordinates without any change of representatives. If \(u_i\) are its coordinates, we have
+\[
+              \lfloor L/b_j\rfloor |u_i|\le C L_i\le CL .
+\]
+This proves the claim. The path argument uses consecutive steps only after a bounded rescaling. It requires no long progression in \(E_j\).
+
+\subsection{A polynomial of bounded size}
+For \(j=0\) use \(b_0=1\) and the first coordinate vector. For \(0\le j\le s\) we have written
+\[
+            b_j\theta^j v=\sum_{i=1}^s u_{ji}v_i
+\]
+with all the integers \(b_j,u_{ji}\) bounded. The \(s+1\) integer vectors of length \(s\) have a nonzero integer dependence \((a_0,\ldots,a_s)\) of bounded size, since there are only finitely many possible matrices. Dividing the resulting identity by \(v\) in \(\Fp\) proves
+\[
+                  \sum_{j=0}^s a_j b_j(-\lambda)^j=0 .
+\]
+The polynomial is nonzero over \(\ZZ\). If Theorem~\ref{rig} failed, we could choose the \(n\)-th counterexample with \(k\ge n\), \(k/p\le1/n\), excluding every polynomial of degree and coefficient bound at most \(n\). The subsequence we have just found contradicts this choice. \(\square\)
+
+\section{Joint algebraic lifts}\label{lower}
+\subsection{Finiteness and the degree bound}
+For \(\alpha_0=1\) as above, each \(D|N_{K/\QQ}(\alpha_j)|\) is a positive integer, the index of \(\alpha_j\dd\) in \(\OO_K\). By H\"older,
+\begin{equation}\label{degree}
+ H(\al)^{1/d}\ \ge\
+ \sum_{j=0}^{r-1}\left(D|N_{K/\QQ}(\alpha_j)|\right)^{1/d}
+ \ \ge\ r.
+\end{equation}
+If \(H\le B\), then both \(d\) and \(D\) are bounded. Each \(D\alpha_j\) is an algebraic integer all of whose conjugates have absolute value at most \(B\), by \eqref{H}. Their monic minimal polynomials have bounded degree and coefficients. This proves finiteness.
+
+If \(H=r^d\), then \(D=1\), every \(\alpha_j\) is a unit and the vectors of absolute values in H\"older are proportional across the embeddings. Their first coordinates are one, so \(|\sigma(\alpha_j)|=1\) for each \(\sigma,j\). These numbers are roots of unity, since their powers are algebraic integers of bounded degree with bounded conjugates. The converse is immediate.
+
+\subsection{Obtaining a common reduction}
+Suppose that \(|S_{\la}(A)|\le Bk\) along a sequence satisfying \eqref{sparse}. Since the sumset contains a translate of \(A+\lambda_j A\) for each \(j\), Theorem~\ref{rig} and passage to a subsequence provide a fixed nonzero polynomial for each coordinate. Pass to a further diagonal subsequence on which every integer polynomial in all the coordinates either vanishes eventually or is eventually nonzero, upon evaluation in \(\Fp\).
+
+The polynomials vanishing eventually form a prime ideal. Indeed if neither factor vanishes eventually then both are eventually nonzero. The resulting quotient of the integer polynomial ring is a domain of characteristic zero. Its fraction field \(K\) is a number field by the individual equations. Denote the variable images by \(\alpha_j\), which are nonzero. Thus \(\al\) is now a single fixed tuple.
+
+For all sufficiently late terms, it lifts the residue tuple in our stated sense. To see this, write an integral basis of \(\OO_K\) as rational polynomials in the \(\alpha_j\), possible since \(\QQ[\alpha_1,\ldots,\alpha_{r-1}]=K\). Evaluate these polynomials at the \(\lambda_j\) modulo \(p\). The finite multiplication table, the unit identity and the expressions for each \(D\alpha_j\) in the basis hold eventually after clearing denominators. These identities define the required homomorphism since \(p\nmid D\). This step prevents one from choosing incompatible conjugates for different coordinates.
+
+
+\section{Exact transfer}\label{sec:transfer}
+We may work throughout this section in the range \(k/p\to0\), without assuming \(k\to\infty\). Indeed, a failure for every choice of \(c>0\) and every prime cutoff gives counterexamples with \(p\to\infty\) and \(k/p\to0\). Adjoin zero to the set being modelled if necessary. This costs at most a factor \(2^r\) in the sumset size, by fixing which summands use the new element. We will send zero to zero and can restrict to the original set at the end. Enlarge the list by the equation equating two sums with coefficients \(\al\), and by \(x-y=0\).
+
+\subsection{From a prime field to the number field}
+Fix \(\al\) and its reductions along the sequence. We will send \(A\subset\Fp\) with \(|S_{\la}(A)|\ll k\) to a set \(V\subset K\) with
+\begin{equation}\label{transport}
+                   |S_{\al}(V)|=|S_{\la}(A)|.
+\end{equation}
+All constants here may depend on the fixed lift. Choose a basis \(e_1=1,e_2,\ldots,e_d\) of \(K\) over \(\QQ\) consisting of monomials in the \(\alpha_j\). Write \(\bar e_i=\rho(e_i)\), nonzero for all sufficiently large \(p\). Let
+\[
+                         U=\bigcup_{i=1}^d \bar e_i A.
+\]
+Each \(|A-\lambda_j A|=O(k)\) by \eqref{triangle} with intermediate set \(-\lambda_j A\) and the bound for \(|A+A|\) in Section~\ref{long}. The same holds for \(\lambda_j^{-1}\) by scaling. Repeated use of \eqref{triangle} gives \(|A-\gamma A|=O(k)\) for every fixed product of these multipliers and their inverses. Including the factor \(-1\) here is allowed by the bound on \(|A+A|\). Summing over pairs of basis elements gives \(|U+U|=O(k)\).
+
+By Green--Ruzsa \cite[Theorem 1.2]{rect} a common nonzero multiplier \(t\) puts \(tU\) in an interval of length \(o(p)\) on the circle of residues. The interval contains zero by our convention above, so all elements have signed representatives of size \(o(p)\). For \(a\in A\) let
+\[
+             v(a)=\big(\widetilde{t\bar e_i a}\big)_{i=1}^d\in\ZZ^d,
+\]
+a column of these representatives. The first coordinate makes \(v\) injective. For \(\beta\in K\) let \(M_\beta\) be the rational matrix specified by
+\[
+                    \beta e_i=\sum_{\ell=1}^d (M_\beta)_{i\ell}e_\ell.
+\]
+These matrices give a unital representation of the field \(K\). They make \(\QQ^d\) a one-dimensional space over \(K\), since its rational dimension is \(d\). The row convention here is important for the next congruence.
+
+For \(a_0,\ldots,a_{r-1}\in A\), the \(i\)-th coordinate of
+\(\sum_j M_{\alpha_j}v(a_j)\) reduces modulo \(p\) to
+\[
+                       t\bar e_i\sum_j\lambda_j a_j.
+\]
+The matrices are fixed. All coordinates are \(o(p)\) in absolute value with a common bounded denominator. Two such vectors coincide modulo \(p\) exactly when they coincide over \(\QQ\), by clearing the denominator. Equality of the scalar sums is equivalent to that of the reduced vectors, using \(e_1=1\). Identify the one-dimensional \(K\)-space with \(K\), and take the image of \(v(A)\) as \(V\). This proves \eqref{transport}, with all relations preserved in both directions.
+
+
+The same computation applies to each listed equation using its fixed matrices \(M_\beta\), after excluding the finitely many primes dividing their denominators. In particular it detects vanishing, and the vector for zero is zero.
+
+\subsection{From the complex numbers to a prime field}
+First reduce to a set \(V\subset K\). Project the finite-dimensional \(K\)-span of the original complex set to \(K\) by a \(K\)-linear map avoiding the vanishing of every nonzero evaluation in our finite tests, including all input tuples. This is possible because finitely many proper hyperplanes cannot cover a vector space over an infinite field. We retain all zero evaluations by linearity.
+
+We use the algebraic progression theorem of Conlon and Lim \cite[Theorem 1.9]{CL}. A proof using Section~\ref{long} is included in Appendix~\ref{app}. Fix an integral basis and use maximum coordinate norm on \(K\). For any fixed properness parameter \(q\) we can put \(V\) in
+\begin{equation}\label{box}
+        z+\left\{\sum_{i=1}^m x_i w_i:x_i\in\OO_K,\
+                                  \|x_i\|\le N_i\right\}
+\end{equation}
+where \(z,w_i\in K\), \(m=O(1)\), \(N_i\ge1\), and
+\(\prod_i N_i^d=O(k)\). The representation is injective even on multiplying all bounds by \(q\). Fixed changes of norm and rounding of the box can be absorbed in \(q\) and the constants. Subtract the coordinates of zero, so we can take \(z=0\) with twice the original coordinate bounds.
+
+Clear all the coefficients of our equations by a common integer. This makes each equation an integral linear form. Each tuple from \(V\) then yields an evaluation
+\[
+              \sum_i y_i w_i,\qquad
+            y_i\in\OO_K,\qquad \|y_i\|\le C N_i ,
+\]
+where \(C\) is fixed by the basis and the equations alone. Take \(q>C\) at the start. The evaluation is zero if and only if every \(y_i=0\).
+
+There are \(O(\prod_i N_i^d)=O(k)\) possible evaluation vectors \((y_i)\), even when the number of tested tuples is much larger. If \(y_i\ne0\), then
+\[
+           0<|N_{K/\QQ}(y_i)|\ll N_i^d\ll k=o(p).
+\]
+Thus \(\rho(y_i)\ne0\), since otherwise the quotient \(\OO_K/(y_i)\) would map onto \(\Fp\). Choose \(u_1,\ldots,u_m\) independently and uniformly in \(\Fp\). The map
+\[
+                     \sum_i x_i w_i\ \longmapsto\
+                                  \sum_i \rho(x_i)u_i
+\]
+preserves every zero. Each nonzero evaluation vector has probability \(1/p\) of giving zero after mapping. Their total failure probability is \(O(k/p)=o(1)\). This proves the desired transfer, including injectivity.
+
+\subsection{Minima and the sharp constant}
+To apply these transfers to minimizing sets, we only need a bounded comparison ratio on one side. We recall the lattice construction of \cite[Proposition 3.3]{CL} with the cardinality made explicit.
+Embed \(K\) into \(\mathbb R^{r_1}\times\CC^{r_2}\) by its real embeddings and one from each conjugate pair. Let \(\mathcal B\) be the product of the intervals \([-1,1]\) and closed complex unit discs. The integer ring and \(\dd\) are full lattices, the latter having \(D\) times the covolume of the former. With \(c=\vol(\mathcal B)/\operatorname{covol}(\dd)\), one has
+\[
+ \left|\dd\cap R\mathcal B\right|=cR^d+O_{\al}(R^{d-1})\quad(R\ge1).
+\]
+This and the count below follow by covering with fundamental parallelepipeds. Those meeting the boundary lie in a fixed thickness shell, of volume \(O_{\al}(R^{d-1})\).
+
+Take \(R=(k/c)^{1/d}+C_{\al}\) for a sufficiently large constant, so the intersection contains at least \(k\) points. Choose any \(k\) of these as \(V\). Its sumset lies in \(\OO_K\), inside the product with radii
+\[
+                  R\left(1+\sum_{j=1}^{r-1}|\sigma(\alpha_j)|\right).
+\]
+The volume multiplier is the product in \eqref{H}, with the complex factors squared. Counting in \(\OO_K\) gives
+\begin{equation}\label{upper}
+                    |S_{\al}(V)|\le H(\al) k+O_{\al}(k^{1-1/d}).
+\end{equation}
+
+Thus \(m_{\CC}(k,\al)\) is bounded independently of \(k\). Transfer a minimizer to \(\Fp\) using the preceding subsection, then transfer a minimizer in \(\Fp\) back using \eqref{transport}. This proves both inequalities in Theorem~\ref{exact}. \(\square\)
+
+For \eqref{finite-table}, take all tuples of roots of the finitely many possible polynomials of Theorem~\ref{rig}, with first coordinate one and no zero coordinates. If there were no \(k_0,c\) working for this list, failures would occur on a sequence satisfying \eqref{sparse}. By Theorem~\ref{exact}, every lift from the list gives exactly the same minimum as the prime problem once \(p\) is large enough along this sequence. A failure thus requires \(m_p(k,\la)<B\) and no such lift. But the common reduction argument in Section~\ref{lower} gives precisely such a lift on a subsequence.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For fixed \(\al\), Conlon--Lim \cite[Theorem 1.2]{CL} and \eqref{upper} give
+\[
+                   m_{\CC}(k,\al)=H(\al)+o(1)
+\]
+as \(k\to\infty\). For the upper bound in \eqref{trunc}, apply Theorem~\ref{exact} to the finite list with \(H\le B\). If the list has no lift, the upper bound after truncation is automatic. A lower bound failure by a fixed amount on a sequence gives minimizing sets with \(|S_{\la}(A)|\le Bk\). Section~\ref{lower} gives a subsequence and one fixed lift \(\al\). By Theorem~\ref{exact} we have
+\[
+                  m_p(k,\la)=m_{\CC}(k,\al)=H(\al)+o(1)
+                                  \ \ge\ \HH_p(\la)+o(1),
+\]
+a contradiction.
+\end{proof}
+
+\section{The first two values away from rational slopes}
+
+Fix a positive integer \(s\). Write
+\[
+             T_s(A,\lambda)=\underbrace{A+\cdots+A}_{s\ \text{copies}}+\lambda A
+\]
+and put
+\[
+ h_s(\lambda)=\min\{|a|+s b: a\in\ZZ\setminus\{0\},\ b\in\ZZ_{>0},
+             \ p\nmid b,\ a\equiv b\lambda\pmod p\}.
+\]
+These are the costs in \eqref{H} of rational lifts, minimized over reduced representatives. In particular \(h_s(\lambda)\to\infty\) exactly when \(\lambda\) eventually avoids the reduction of each fixed nonzero rational.
+
+\begin{corollary}\label{first}
+Throughout \eqref{sparse}, uniformly in \(\lambda\ne0\),
+\[
+       |T_s(A,\lambda)|\ \ge\
+       \left(\min\{h_s(\lambda),(s+1)^2\}-o(1)\right) k .
+\]
+If \(h_s(\lambda)\to\infty\), the minimum ratio over \(A\) tends to \((s+1)^2\) if and only if \(\lambda\) eventually has multiplicative order three, four or six. Excluding these orders and still assuming \(h_s(\lambda)\to\infty\), the sharp next lower bound for the ratio is
+\begin{equation}\label{gold}
+                      s^2+s\sqrt5+1-o(1).
+\end{equation}
+The minimum ratio tends to the constant in \eqref{gold} precisely when \(\lambda^2+\lambda-1=0\) or \(\lambda^2-\lambda-1=0\) eventually, allowing the sign to vary.
+\end{corollary}
+
+\begin{proof}
+A lift has \(s-1\) prescribed entries reducing to one besides the first. For every fixed bound on \(H\), they are themselves one for all sufficiently large \(p\). Indeed, the list of lifts is finite, and a fixed nonzero difference from one vanishes only at prime divisors of a fixed nonzero norm after clearing denominators. The same test applies to all fixed polynomial identities used below.
+
+Degree at least two gives \((s+1)^2\) by \eqref{degree}, with equality only for a quadratic root of unity. These have the three orders listed. Degree at least three gives \((s+1)^3>s^2+s\sqrt5+1\). For a quadratic last entry \(\alpha\), let \(E=D|N(\alpha)|\). By \eqref{degree},
+\[
+                   H\ge(s\sqrt D+\sqrt E)^2 .
+\]
+If \(D\) or \(E\) exceeds one, this is at least \((s+\sqrt2)^2>s^2+s\sqrt5+1\).
+
+It remains to examine quadratic units. A nonreal quadratic unit has absolute value one and is a root of unity. If the two conjugates are real, write their integral trace as \(t\). At norm one the sum of absolute values is \(|t|\ge3\). At norm minus one it is \(\sqrt{t^2+4}\), with \(|t|\ge1\) by irreducibility. Hence \eqref{gold} follows from \eqref{H}, and equality requires norm minus one and trace \(\pm1\). A root of each displayed quadratic or quadratic cyclotomic polynomial generates the full ring of integers of its field, so every root modulo \(p\) supplies the corresponding lift. Theorem~\ref{main} and finiteness below each fixed threshold now give both converses. There are arbitrarily large primes with roots of each polynomial. For instance, evaluate at large multiples of all primes through any given bound and take a prime divisor, using that each constant coefficient is \(\pm1\).
+\end{proof}
+
+For \(s=2\), the two values are \(9\) and \(5+2\sqrt5\). To see the first value directly, take a root \(\lambda^2=-1\) and
+\[
+                A=\{a+b\lambda:0\le a,b<m\}.
+\]
+If \(18m^2<p\), the coordinates in the sumset are unique as residue pairs, since a nontrivial relation \(u+v\lambda=0\) with \(|u|,|v|\le3m\) would give \(0<u^2+v^2<p\) divisible by \(p\). The dilate \(\lambda A\) is a translate of \(A\), so the sumset has \((3m-2)^2\) elements for \(k=m^2\). An integer representative of \(\lambda\) can be large even though this two-dimensional realization is simple.
+
+\section*{Finite checks}
+The accompanying program \texttt{checks.py} tests the path argument in Section~\ref{long} by following coordinates in progressions with unequal side lengths, including a case where uniqueness fails at a larger scale. It also checks the transfer of individual equalities, comparing 220,556 ordered triples in quadratic and cubic examples. The lattice counts in the two real embeddings of \(\QQ(\sqrt5)\) use exact rounding. At radius 5000 the input box contains 44,721,361 points and the output box contains 423,606,801.  The ratio \(9.47213572\) concerns the containing boxes. No equality with the size of the sumset is presumed. A further 5,000 two-scale tests check the multiplication identities in Appendix~\ref{app}. The asymptotic bounds use the arguments above.
+
+
+\appendix
+\section{An alternative route to the algebraic progression theorem}\label{app}
+
+Here we derive the form of \cite[Theorem 1.9]{CL} used in \eqref{box} from ordinary progressions. The observation is that side lengths which tend to infinity must come in groups of \(d\) at comparable scales. One can therefore replace \(d\) ordinary coordinates by one coordinate over \(\OO_K\) without inflating the volume by more than a bounded factor.
+
+Fix \(K=\QQ(\alpha_1,\ldots,\alpha_{r-1})\), \(B\) and \(q\), and consider any sequence of finite sets \(V\subset K\) with \(|S_{\al}(V)|\le B|V|\). It suffices to find \eqref{box} along a subsequence with uniform bounds on rank and on the ratio of the box volume \(\prod_i N_i^d\) to \(|V|\). Otherwise a sequence with both allowable bounds tending to infinity would contradict this conclusion.
+
+\subsection{Multiplication on the long coordinates}
+Use the ordinary symmetric progression \(P\) of Section~\ref{long} containing \(V\) up to a translate and satisfying \eqref{proper}. The same proof applies in the additive group of \(K\), which has no nontrivial finite subgroups. Initially suppose \(|V|\to\infty\). List the bounds \(L_i\) in decreasing order, take a subsequence on which all ratios have limits in \([0,\infty]\), and assume each bound either tends to infinity or remains bounded. Call the former indices long and the latter short. Suppose there are \(m\) long ones, with ordinary generators \(v_1,\ldots,v_m\).
+
+Let \(\beta_1=1,\ldots,\beta_d\) be a basis of \(K\) over \(\QQ\) consisting of monomials in the coefficients. By \eqref{triangle}, each \(\beta_a V\) lies in a bounded number of translates of \(P_2\), using the same argument as for \(U\) in Section~\ref{sec:transfer}. Repeat the path argument of Section~\ref{long} in \emph{each} long direction \(i\), using a dense line of length \(2L_i+1\) and target multiplier \(\beta_a\). Before using maximality of \(L\), that argument gives
+\begin{equation}\label{action}
+          \beta_a v_i=\sum_{j=1}^m (M_a)_{ji}v_j,\qquad
+                    |(M_a)_{ji}|\ll L_j/L_i ,
+\end{equation}
+with rational entries of bounded denominator. The short indices disappeared since their coefficient bounds tend to zero.
+
+On \(W=\QQ^m\) the matrices \(M_a\) give an action of \(K\). Indeed \(M_1\) may be taken to be the identity. If \(\beta_a\beta_b=\sum_c t_c\beta_c\), each column \(i\) of \(M_a M_b-\sum_c t_cM_c\) gives a rational relation on the \(v_j\) by \eqref{action}. Its coefficients are \(O(L_j/L_i)\) with bounded denominators. Clearing denominators contradicts \eqref{proper} unless the column is zero. This proves all multiplication identities. Consequently the map \(W\to K\) sending the \(i\)-th standard vector \(E_i\) to \(v_i\) is \(K\)-linear for this action.
+
+\subsection{Regrouping without a loss of volume}
+Group comparable lengths, so distinct groups are separated by ratios tending to infinity. Each initial segment ending at a group boundary spans a \(K\)-subspace of \(W\), since \eqref{action} has zero entries from a longer group to a shorter one. Thus each group has cardinality divisible by \(d\). Greedily select a basis over \(K\) from the \(E_i\) in the given order. Its index set \(I\) takes exactly a \(1/d\) fraction of each group. In particular
+\begin{equation}\label{product}
+            \prod_{i\in I} L_i^d\asymp\prod_{j=1}^m L_j\ll |V|.
+\end{equation}
+
+Let \(T\) have columns \(M_a E_i\) for \(i\in I,\ 1\le a\le d\). These are a rational basis, with bounded denominators. Row \(j\) in column \((i,a)\) is \(O(L_j/L_i)\). After multiplying rows by \(1/L_j\) and columns by \(L_i\), the matrix is bounded, and its determinant is bounded away from zero by \eqref{product} and the denominator bound for \(\det T\). Thus
+\[
+                   |(T^{-1})_{(i,a),j}|\ll L_i/L_j .
+\]
+Also \(T^{-1}\) has bounded denominators, since \(|\det T|\) is bounded above by the same scaling calculation.
+
+It follows that every long-coordinate sum in \(P\) belongs to
+\[
+                 \left\{\sum_{i\in I} x_i v_i :
+                              x_i\in D_0^{-1}\OO_K,\
+                              \|x_i\|\ll L_i\right\},
+\]
+for a bounded positive integer \(D_0\). Indeed, apply \(T^{-1}\) and change from the fixed \(\beta_a\) basis to the integral basis. Absorb \(D_0\) into the generators. This box is eventually proper at every fixed dilation. A collision in such a dilation, transformed back by \(T\), would give a nonzero relation on the \(v_j\) with coefficients \(O(L_j)\) of bounded denominator, contrary to \eqref{proper} after clearing denominators.
+
+\subsection{Bounded coordinates}
+Adjoin the short generators using bounded integral boxes, large enough to include the original integer coefficients. If \(|V|\) stays bounded along a subsequence, one may start here with just a bounded number of bounded boxes, using the elements themselves as generators. The same holds for a singleton using an empty box and a translate.
+
+If the combined progression fails to be \(q\)-proper, a collision gives a nontrivial relation \(\sum_i a_i w_i=0\) with \(\|a_i\|\le 2qN_i\). It must involve a short generator, say \(a_j\ne0\), since the long box is proper at each fixed dilation. Eliminate \(w_j\). With generators \(w_i/a_j\) for \(i\ne j\), the new coordinates are \(a_j x_i-a_i x_j\). They are integral and of size \(O(N_i)\), because both \(a_j\) and \(x_j\) are bounded. Enlarge the remaining bounds by that fixed factor. Properness of the long box at any required fixed scale is preserved eventually, since all long generators have undergone the same division. There are only boundedly many eliminations, each with a bounded cost. Thus \eqref{product} still gives the required size bound when the progression is \(q\)-proper. This proves the structural assertion.
+
+\begin{thebibliography}{9}
+\bibitem{Bukh} B. Bukh.
+\href{https://arxiv.org/abs/0711.1610}{Sums of dilates}.
+\bibitem{CL} D. Conlon and J. Lim.
+\href{https://arxiv.org/abs/2508.18586}{Sums of algebraic dilates}. Theorem 1.2 and Proposition 3.3.
+\bibitem{fixed} D. Conlon and J. Lim.
+\href{https://arxiv.org/abs/2409.17112}{Sums of dilates over groups of prime order}.
+\bibitem{GR} B. Green and I. Z. Ruzsa.
+\href{https://arxiv.org/abs/math/0505198}{Freiman's theorem in an arbitrary abelian group}. Theorem 1.1.
+\bibitem{rect} B. Green and I. Z. Ruzsa.
+\href{https://arxiv.org/abs/math/0403338}{Sets with small sumset and rectification}. Theorem 1.2.
+\bibitem{TV} T. Tao and V. Vu.
+\href{https://arxiv.org/abs/math/0701005}{John-type theorems for generalized arithmetic progressions and iterated sumsets}. Theorem 1.17.
+\end{thebibliography}
+\end{document}
