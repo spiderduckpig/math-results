@@ -7,10 +7,11 @@
 The synthetic tests exercise the residue assignment in sections 2 to 4.
 They neither generate the full configuration nor verify the asymptotic argument."""
 
+from collections import Counter, defaultdict
 from fractions import Fraction as F
-from math import factorial, ceil, floor
+from itertools import pairwise
+from math import ceil, factorial, floor
 from random import Random
-from collections import defaultdict, Counter
 
 R, P, w, phi = map(F, [".49597541", ".33548756", "2.475184", "-.9644666"])
 h = F(1, 2)
@@ -145,8 +146,8 @@ def witnesses():
                 shifted = {(u + step) * copies for b, t, u in labels}
                 bad += int(not shifted.isdisjoint(good))
         x = sorted(good)
-        assert all(a < b for a, b in zip(x, x[1:]))
-        near += sum(b - a == 1 for a, b in zip(x, x[1:]))
+        assert all(a < b for a, b in pairwise(x))
+        near += sum(b - a == 1 for a, b in pairwise(x))
         nobs += len(x)
         broken += int(broken_here)
         hidden += int(hidden_here)

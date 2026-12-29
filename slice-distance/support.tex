@@ -1,0 +1,634 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,top=1.025in,bottom=1.025in,left=1.025in,right=1.025in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173D57}
+\definecolor{accent}{HTML}{106C6B}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Brian Yu},pdftitle={Minimum support on slices and multislices},pdfsubject={ALGEBRAIC COMBINATORICS}]{hyperref}
+\usepackage{microtype}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Brian Yu}
+\fancyhead[R]{\small\color{ink}Minimum support on slices and multislices}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}{Claim}
+
+\begin{document}
+\thispagestyle{plain}
+\noindent {\small\sffamily\color{accent}\textbf{ALGEBRAIC COMBINATORICS}\hfill PREPRINT\quad 29 DECEMBER 2026}\par
+\vspace{9pt}
+\noindent {\color{ink}\LARGE\bfseries Minimum support on slices and multislices\par}
+\vspace{6pt}
+\noindent {\large Brian Yu}\par
+\vspace{9pt}
+\hrule height .35pt
+\vspace{8pt}
+\noindent\begin{minipage}{\linewidth}\small
+\textbf{Abstract.} We determine the least support of a nonzero polynomial with coefficients in any abelian group on a binary slice, in every degree. On words with at least three symbols we obtain the exact minimum through the smallest symbol count. We classify all equality cases. As a consequence, we give the sharp one-rank deletion threshold for subset inclusion matrices off the middle layer over every field, and a criterion for attaining the smaller bound on the middle layer. This answers the subset question of Plaza and Xiang.
+\end{minipage}
+\vspace{7pt}
+\hrule height .35pt
+\vspace{6pt}
+\section{Two support theorems}
+
+Take a word uniformly at random among the words with prescribed symbol
+counts. A simple way to make a low-degree function rarely nonzero is to
+require the least frequent symbol at several specified sites. Is there a
+better way? We show that there is one exception to the predicted minimum
+in the range \(1\le d< m\), where \(m\) is the smallest multiplicity.
+It occurs for a binary alphabet with equal counts. In that case one
+can use \(d+1\) sites, testing if their bits agree.
+
+Let \(G\ne0\) be an abelian group. A polynomial of degree at most \(d\)
+on a set of words is a sum of terms \(g\,\mathbf1_E\), where \(g\in G\)
+and \(E\) fixes the values of at most \(d\) sites. In the binary case
+this agrees with restriction of a multilinear polynomial of degree
+at most \(d\), by expanding the factors \(1-x_i\). We always minimize
+over functions that are nonzero somewhere on the given set of words.
+Write \((u)_j=u(u-1)\cdots(u-j+1)\), with \((u)_0=1\).
+
+\begin{theorem}[Binary slices]\label{thm:binary}
+Let \(\Omega(n,k)\) be the binary words of length \(n\) and weight \(k\).
+Set \(m=\min(k,n-k)\). The minimum support size is
+\[
+ D(n,k,d)=
+ \begin{cases}
+    1 & d\ge m,\\[2pt]
+    \binom{n-d}{m-d} & d<m,\ n>2m,\\[3pt]
+    2\binom{n-d-1}{m-d-1} & d<m,\ n=2m .
+ \end{cases}
+\]
+Complement if necessary to take \(k=m\). For \(1\le d<m\), the only
+minimizers, up to multiplication by a nonzero \(g\in G\), are the
+following integer-valued functions.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Function & Sites & Range of equality\\
+\midrule
+\(\displaystyle\prod_{i\in I}x_i\) & \(|I|=d\) & \(n\ge 2m+1\)\\[6pt]
+\(\displaystyle E_J(x)=\prod_{i\in J}x_i+(-1)^d\prod_{i\in J}(1-x_i)\)
+    & \(|J|=d+1\) & \(n=2m,2m+1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(d\ge m\) take a single supported word. At \(d=0<m\) take a
+nonzero constant.
+\end{theorem}
+
+The first family will be called stars. In the second family the coefficient
+of degree \(d+1\) cancels over the integers. Counting completions of the two
+constant patterns gives the stated minimum in the indicated cases. In
+particular the two families tie exactly one site away from balance.
+
+\begin{theorem}\label{thm:multi}
+Let \(h\ge3\), let \(k_1,\ldots,k_h\) be positive integers of sum \(n\),
+and put \(m=\min k_i\). Let \(\Omega\) consist of all words containing
+\(k_i\) copies of symbol \(i\), with uniform measure. For \(0\le d\le m\)
+and any nontrivial abelian group \(G\), every nonzero polynomial function
+\(f:\Omega\to G\) of degree at most \(d\) satisfies
+\[
+    \Pr(f\ne0)\ \ge\ \frac{(m)_d}{(n)_d}.
+\]
+For \(d\ge1\) and \(n\ge4\), equality holds precisely for a nonzero group element times the
+indicator that \(d\) specified sites all carry one specified symbol of
+multiplicity \(m\). At \(d=0\) all nonzero constants attain equality. When \(n=3,d=1\),
+any two distinct permutations can be the support. The two values are
+equal for opposite parities and negatives of each other for equal parities.
+\end{theorem}
+
+
+
+Amireddy, Behera, Srinivasan and Sudan \cite[Theorem 1.1]{ABSS}
+give an asymptotic lower bound for Boolean slices in a range
+\(d\le m^\epsilon\) for an absolute \(\epsilon>0\).
+Theorem~\ref{thm:binary} gives the exact value throughout. For example the
+minimum relative support is \((1-o(1))(m/n)^d\) uniformly for
+\(d=o(\sqrt m)\) as \(m\to\infty\), by expanding the falling factorials.
+At \(n=3m\) and \(d\sim c\sqrt m\), the ratio to \((m/n)^d\) tends to
+\(\exp(-c^2/3)\). Section~\ref{sec:rank} applies the exact answer to a
+question on inclusion matrices from \cite{PX}. The two support theorems
+use different inductions. Neither needs division in \(G\).
+
+\section{Swap cubes and restrictions}\label{sec:rules}
+
+Say that a function has \emph{swap degree at most \(d\)} if the alternating
+sum on every cube of \(d+1\) disjoint swaps vanishes. A swap exchanges
+two different symbols prescribed at two sites. In a cube, independently
+choose the orientation of each pair, keeping all other sites fixed. Give
+each word the sign \((-1)^{\#\text{reversals}}\). A polynomial of degree
+at most \(d\) passes this test since every summand misses a pair.
+
+We prove Theorem~\ref{thm:binary} for all functions of swap degree at most
+\(d\), and Theorem~\ref{thm:multi} for that class whenever \(n>h\).
+For \(n=h\) the latter theorem concerns polynomials only. The distinction
+matters already on the six permutations of three symbols, where the
+test with two disjoint swaps is vacuous.
+
+Fixing sites cannot increase swap degree. Taking the difference between
+the two orientations of a pair with prescribed symbols reduces the
+degree bound by one, since one can append that pair to a tested cube.
+Swap degree zero means constant by connectivity. We use one further rule.
+
+\begin{lemma}[Restriction rule]\label{lem:restriction}
+Suppose a function of swap degree at most \(d\ge1\) vanishes whenever
+site \(i\) carries symbol \(b\), and there are at least \(d+1\) copies of
+\(b\). On fixing site \(i\) to any other symbol, the restriction has
+swap degree at most \(d-1\).
+\end{lemma}
+\begin{proof}
+In any \(d\) further disjoint swaps, at most \(d\) copies of \(b\) occur.
+Pair site \(i\) with an unused copy. The opposite face of the enlarged
+cube vanishes, so the alternating sum on the original cube is zero.
+\end{proof}
+
+\section{Binary distance}\label{sec:binary}
+
+Induct on \(n\). The case \(d\ge m\) follows by specifying all minority
+positions, and degree zero follows by connectivity. Take \(1\le d<m\),
+\(k=m\), and let \(S\) be the support. Binomial coefficients with negative
+lower index are zero.
+
+\paragraph{A forced bit.}
+If a site is fixed on \(S\), use Lemma~\ref{lem:restriction}.
+A forced one leaves the parameters \(n-1,m-1,d-1\) and gives
+\(\binom{n-d}{m-d}\). This exceeds the balanced target for \(d>0\).
+On the balanced slice we can always arrange a forced one by complementation.
+A forced zero when \(n\ge 2m+2\) gives \(\binom{n-d}{m-d+1}\).
+At \(n=2m+1\) the remaining slice is balanced and gives
+\(2\binom{2m-d}{m-d}\). Both forced-zero bounds strictly exceed
+\(\binom{n-d}{m-d}\).
+
+\paragraph{No forced bit.}
+For \(n\ge 2m+2\), restrict any site to zero and to one.
+The two nonzero restrictions give
+\[
+ |S|\ \ge\ \binom{n-1-d}{m-d}+\binom{n-1-d}{m-1-d}
+          =\binom{n-d}{m-d}.
+\]
+For \(n=2m\), each restriction contributes at least
+\(\binom{n-1-d}{m-1-d}\), as its minority count is \(m-1\).
+These formulas include the one-point bounds when \(d=m-1\).
+
+\paragraph{The odd middle layer.}
+Let \(n=2m+1\) and put
+\[
+       T=\binom{n-d}{m-d},\qquad
+       H=\binom{n-1-d}{m-d},\qquad
+       J=\binom{n-2-d}{m-2-d}.
+\]
+Suppose \(|S|\le T\). Every pair of sites realizes \(00\) on \(S\).
+Otherwise setting either bit to zero forces the other to one.
+There are \(m\ge d+1\) remaining zeros. The restriction rule and
+induction give at least \(D(n-2,m-1,d-1)=H\) words for each of the
+disjoint patterns \(01,10\). This is impossible because
+\(H/T=(m+1)/(n-d)>1/2\). Likewise, if \(d\le m-2\), every pair realizes
+\(11\). Now setting one bit to one leaves \(m-1\ge d+1\) ones opposite
+the newly forced zero.
+
+The function is nonconstant. Choose a pair of sites whose swap changes
+it somewhere. Its difference on the two mixed orientations has degree
+at most \(d-1\), so at least \(H\) words of \(S\) are mixed on this pair.
+The \(00\) restriction contributes at least
+\(\binom{n-2-d}{m-1-d}\), since the remaining minority count is \(m-1\).
+The \(11\) restriction contributes at least \(J\), a vacuous bound if
+\(d=m-1\). Their sum with \(H\) equals \(T\) by Pascal's rule twice.
+This proves the lower bound. For equality, each of the three counts is
+exact for \emph{every} pair whose swap changes the function.
+
+\section{Binary equality}\label{sec:equality}
+
+We first determine the values once the support is known. On a star,
+fixing the \(d\) required ones successively leaves degree zero by
+Lemma~\ref{lem:restriction}. On the support where \(J_0\) of size \(d+1\)
+is constant, let \(U,V\) be the sets of exterior ones on the all-one
+and all-zero branches respectively. Their sizes are \(m-d-1,m\).
+If \(U\subset V\), pair \(J_0\) with \(V\setminus U\).
+Only the two endpoints contribute, so the value on \(V\) is \((-1)^d\)
+times the value on \(U\). Two sets \(U\) differing by one exchange have
+a common such \(V\), since there are at least \(m\) exterior sites.
+Connectivity and incidence with every \(V\) give the claimed values.
+
+\paragraph{At least two sites off the middle.}
+Take \(n\ge2m+2\). A forced zero was excluded by the strict inequality
+in Section~\ref{sec:binary}. A forced one leaves a minimizer with
+parameters \(n-1,m-1,d-1\), hence a star by induction, with a constant
+when \(d=1\). In the absence of forced sites the two restrictions at
+each site attain their lower bounds. On the uniform support each bit has
+probability \((m-d)/(n-d)<m/n\) of being one, contradicting their sum.
+
+\paragraph{The odd middle layer.}
+For \(n=2m+1\) a forced one gives a star by the preceding case, and
+a forced zero remains impossible. Assume there is no forced bit. Group
+sites according to whether their transposition preserves the function.
+This is an equivalence relation by conjugation. All permutations within
+a class preserve the function.
+
+Let \(p_i\) be the probability of a one at site \(i\) under the uniform
+measure on \(S\). With the notation of Section~\ref{sec:binary}, for
+each pair in different classes,
+\[
+     p_i+p_j=\frac{H+2J}{T}
+       =1-\frac{(m-d)(d+2)}{(n-d)(n-d-1)}
+       <\frac{2m}n .
+\]
+The strict comparison follows after clearing denominators from
+\(d(n(m-d)-d-1)>0\). If there were three or more classes, equality of
+the cross sums would make all \(p_i\) equal, contradicting their total.
+There is more than one class by nonconstancy. Write \(A,B\) for the
+two classes with \(|A|\le m\).
+
+If \(d=m-1\), then \(J=0\), so no supported word has ones in both
+classes. Since no site is forced, \(|A|=m=d+1\) and all its bits agree.
+For \(d\le m-2\), fix one bit of each class to one. The restriction
+attains \(J\) at parameters \(n-2,m-2,d\), so is a star by the preceding
+case, including the one-point support if \(d=m-2\). Its \(d\) forced
+ones are a union of whole remaining classes by symmetry. The remainder
+of \(B\) has size at least \(m>d\). Thus precisely the rest of \(A\)
+is forced and \(|A|=d+1\). Every supported word with a one in \(A\)
+also has one in \(B\), since \(m>|A|\). Applying the same argument
+to that pair forces all bits of \(A\) to agree. In either case the
+all-equal support has size \(T\), proving equality of the supports.
+
+\paragraph{The balanced slice.}
+Let \(n=2m\). No site is forced, and the two equal lower bounds at each
+site make its marginal \(1/2\). If \(d=m-1\), the two supported words
+are complements, giving the claimed form. Otherwise each one-site
+restriction is a minimizer on an odd middle slice. If any is a star,
+take its fixed bit to be one by complementation. When this bit is one,
+the star bits are all one, and equal marginals force all \(d+1\) bits
+to agree on the entire support. Their agreement already accounts for
+the full size.
+
+Suppose every restriction is of all-equal type. On \(2r+1\) sites of
+weight \(r=m-1\), its marked block has size between 2 and \(r\), leaving
+at least \(r+1\) exterior sites. Two facts follow.
+\begin{enumerate}
+\item If \(x_u=1\) implies \(x_v=1\) for distinct sites, both must be
+marked. For exterior \(u\), choose \(r\) exterior ones including \(u\)
+and avoiding \(v\). For marked \(u\) and exterior \(v\), take the marked
+bits one and avoid \(v\).
+\item Any two sites can both be zero. If one is marked take the marked
+bits zero and avoid the other site. If both are exterior take the marked
+bits one and avoid those two.
+\end{enumerate}
+Fix site \(i\) to one and choose marked sites \(j,k\) in its restriction.
+Then \(x_i=x_j=1\) implies \(x_k=1\). In the restriction \(x_j=1\)
+the first fact forces \(i,k\) to agree. Thus \(x_j=x_k=1\) forces
+\(x_i=1\). Yet fixing \(i\) to zero and complementing the remaining
+bits, the second fact permits \(j,k\) both one in the original bits.
+This contradiction completes Theorem~\ref{thm:binary}.
+
+\section{A sharp rank threshold}\label{sec:rank}
+
+Let \(W_{r,s}\) be the inclusion matrix with \(r\)-sets as rows, \(s\)-sets
+as columns, and entries \(\mathbf1_{S\subseteq R}\), with \(0\le s<r\le n/2\).
+Write \(b_K(n,r,s)\) for the fewest rows whose deletion reduces the rank
+over a field \(K\). This comparison is with the actual full-matrix rank
+even when the columns are dependent. The question in the concluding remarks about
+Theorem 4 of Plaza and Xiang \cite[p.~16]{PX} asks if fewer than
+\(A=\binom{n-s}{r-s}\) deletions always preserve rank. See also
+Grosu, Person and Szab\'o \cite{GPS} on the large-\(n\) setting.
+
+\begin{theorem}\label{thm:rank}
+For \(n>2r\) one has \(b_K(n,r,s)=A\) over every field. For \(n=2r\),
+\[
+        B=2\binom{2r-s-1}{r-s-1}\ \le\ b_K(n,r,s)\ \le\ A.
+\]
+The lower bound on this boundary is attained if and only if
+\begin{equation}\label{eq:field}
+              \binom{r-t}{s-t}\ne0\text{ in }K
+                       \qquad(0\le t\le s).
+\end{equation}
+For \(s\ge1\), all minimum deletion sets when \(n\ge2r+2\) are column
+supports. At \(n=2r+1\), supports of \(E_J\) are additional possibilities
+exactly under \eqref{eq:field}. At \(n=2r\) under \eqref{eq:field} the
+minimum deletion sets are precisely those supports of \(E_J\).
+\end{theorem}
+
+\begin{proof}
+Projecting the column space to surviving rows lowers its dimension if
+and only if some nonzero vector in that space is supported on the deleted
+rows. These vectors are evaluations of homogeneous squarefree polynomials
+of degree \(s\). Theorem~\ref{thm:binary} therefore gives the lower bounds
+and the only possible witnesses for equality. A single column gives the
+upper bound \(A\).
+
+Under \eqref{eq:field}, a monomial of degree \(t\le s\) belongs to the
+column space by summing all degree-\(s\) monomials containing it and
+dividing by \(\binom{r-t}{s-t}\). This applies to \(E_J\) for \(|J|=s+1\).
+Conversely, suppose \(E_J\) belongs to that space. Difference in \(t\)
+disjoint pairs joining \(J\) to its exterior, taking the marked site first.
+A squarefree monomial survives only if it uses exactly one site per pair.
+Thus the result is represented by a homogeneous polynomial of degree
+\(s-t\) on the weight-\((r-t)\) slice. The difference of \(E_J\) is
+\[
+     \prod_{i\in J'}x_i+(-1)^{s-t}\prod_{i\in J'}(1-x_i),
+          \qquad |J'|=s-t+1,
+\]
+where \(J'\) consists of the unpaired marked sites.
+
+Choose a pool of \(s-t\) marked and \(r-t\) unmarked remaining sites,
+possible since \(n-s-1-t\ge r-t\). Sum over all \((r-t)\)-sets within
+that pool. The all-unmarked set alone contributes to the display,
+giving \((-1)^{s-t}\). Each homogeneous monomial contributes zero or
+\(\binom{r-t}{s-t}\), proving necessity.
+\end{proof}
+
+In particular the answer to the subset question is negative in general.
+In characteristic zero and at \(n=2r\), \(B/A=2(r-s)/(2r-s)<1\) for
+\(s\ge1\). For example, in \(W_{2,1}\) on four points, delete rows
+\(\{1,2\},\{3,4\}\). The remaining rows annihilate \((1,1,-1,-1)\)
+over the rationals. The original matrix has rank four, since vanishing
+of all pair sums forces all four entries to be zero.
+
+If \eqref{eq:field} fails at balance, the exact threshold need not be
+\(A\). Over \(\mathbb F_2\) with \(n=8,r=4,s=1\), summing four columns
+gives support \(2\binom41\binom43=32\), strictly between \(B=30\) and
+\(A=35\). We leave the general threshold in these characteristics open.
+This result concerns subsets and a rank drop of one.
+
+\section{Several symbols and one pair of sites}
+
+\begin{lemma}\label{lem:active}
+Let \(f\) be nonconstant as in Theorem~\ref{thm:multi}, allowing the swap
+degree version when \(n>h\). Fix a cube of largest order \(e\) on which
+the alternating sum is nonzero, so \(1\le e\le d\). Take the difference
+on any \(e-1\) of its pairs, with their given symbols. On the remaining
+sites one obtains a nonconstant function \(F\) of swap degree at most one.
+For two remaining sites \(p,q\), the difference
+\[
+    D_{pq}(a,b)=F(p=a,q=b)-F(p=b,q=a)
+\]
+with the same completion is independent of that completion. There are
+group elements \(v_p(a)\) such that
+\[
+     D_{pq}(a,b)=v_p(a)-v_q(a)-v_p(b)+v_q(b).
+\]
+In particular, pairs of sites with some nonzero difference are the
+cross pairs of a partition into at least two classes. For each such
+pair of sites, the pairs of symbols giving a nonzero difference are
+also the cross pairs of a partition into at least two classes.
+\end{lemma}
+
+\begin{proof}
+A vanishing test at one order implies vanishing at every larger order by
+taking opposite faces. The maximal choice therefore gives the first
+assertions. Independence follows by swaps on the remaining sites.
+At least one copy of each symbol survives, since the first \(e-1\)
+swaps used at most \(e-1\) copies of any symbol.
+
+There is a repeated symbol \(z\) among the remaining sites unless we are
+in the polynomial case \(n=h\), where \(F=f\) has degree one and the
+formula follows from its definition. Indeed if \(e=1\) use \(n>h\),
+and if \(e\ge2\) use \(n-2(e-1)\ge (h-2)e+2>h\).
+Moving a symbol \(a\ne z\) between three distinct sites with two copies of
+\(z\) shows
+\[
+ D_{pq}(a,z)=D_{pr}(a,z)-D_{qr}(a,z).
+\]
+Thus \(D_{pq}(a,z)=v_p(a)-v_q(a)\) by using a reference site, with
+\(v_p(z)=0\). On \(p,q,r\), compare
+\((a,b,z)\) to \((b,a,z)\) via \((z,b,a)\) and \((b,z,a)\). This gives
+\(D_{pq}(a,b)=D_{pq}(a,z)-D_{pq}(b,z)\). The two partitions are by the
+vectors \(v_p\) and, for fixed \(p,q\), by the values of \(v_p-v_q\).
+\end{proof}
+
+Call the cross pairs in this lemma \emph{active}. For fixed active sites,
+an active symbol pair gives a nonzero difference of the original function
+on those two sites. Also, if \(F\) is nonzero at a remaining word, that
+word extends to a supported word of \(f\) by some orientations of the
+fixed pairs. Both observations follow from the definition of the alternating sum.
+
+\section{The multislice bound}
+
+For Theorem~\ref{thm:multi} we induct on \(n\), including the equality statement. All uses of degree
+zero, including a restriction in which a symbol disappears, just use
+constancy. Assume \(1\le d\le m\). Constants give a strict inequality,
+so take \(f\) nonconstant. Put
+\[
+ S=\{f\ne0\},\quad T=\frac{(m)_d}{(n)_d},\quad
+ N=n-d,\qquad l=m-d.
+\]
+Suppose \(\Pr(S)\le T\), and write \(w(E)=\Pr(S\cap E)/T\). In particular
+\(w(\Omega)\le1\).
+
+Choose active sites \(p,q\) from Lemma~\ref{lem:active}. Write \(w_{bc}\)
+for the weight of \(x_p=b,x_q=c\). For an active pair \(b,c\), take the
+nonzero difference at \(p,q\) in the original \(f\). Its degree is at most
+\(d-1\) on a slice with smallest multiplicity at least \(m-1\). Every
+nonzero value requires a supported orientation. By induction,
+\begin{equation}\label{eq:cross}
+  w_{bc}+w_{cb}
+   \ \ge\ \frac{k_b k_c}{n(n-1)T}
+                 \frac{(m-1)_{d-1}}{(n-2)_{d-1}}
+   \ =\ \frac{k_b k_c}{mN}.
+\end{equation}
+When \(d\ge2\) the remaining length is at least \(2h-2>h\), so the
+induction always applies.
+
+If the symbol partition can be grouped into two parts each containing at
+least two symbols, their total multiplicities \(a,B\) are both at least
+\(2m\). Summing \eqref{eq:cross} gives \(aB/(mN)\ge n/N>1\), since
+\(m/a+m/B\le1\). Otherwise the partition has a singleton class, say
+symbol \(A\), with \(a=k_A\) and \(B=n-a\ge2m\). All pairs through \(A\)
+together cost at least \(aB/(mN)\). The remaining budget is at most
+\begin{equation}\label{eq:budget}
+  1-\frac{aB}{mN}
+    =\frac{l-(a-m)(B/m-1)}{N}\le\frac{l}{N}.
+\end{equation}
+An additional active pair would cost at least \(m/N>l/N\).
+Thus the active symbol pairs form exactly a star, with center \(A\). If \(d=m\) this already
+proves the lower bound, with equality requiring \(a=m\) and exactly one
+occurrence of \(A\) on \(p,q\) in every supported word.
+
+\subsection*{When \(d<m\)}
+
+If a site misses a symbol on \(S\), the restriction rule and induction
+give each occurring symbol \(b\) at this site weight at least
+\[
+     \frac{k_b}{nT}\frac{(m-1)_{d-1}}{(n-1)_{d-1}}=\frac{k_b}{m}\ge1.
+\]
+Equality forces a single symbol of multiplicity \(m\). Its remaining
+multiplicity \(m-1\) is uniquely least. Induction gives the asserted
+minimizer, including the constant restriction for \(d=1\).
+
+Suppose therefore every symbol occurs at every site of \(S\). We show
+there is no equality or smaller support. In the array \(w_{bc}\) call
+symbols other than \(A\) leaves. A row \(b\) is deficient if some entry
+\(c\) is absent and \(k_c-[b=c]\ge d+1\), where brackets denote indicators.
+Use the analogous definition for columns. Every positive off-diagonal
+entry in such a row or column has weight at least \(k_b k_c/(mN)\),
+by the restriction rule followed by the computation in \eqref{eq:cross}.
+A positive diagonal entry there has weight at least
+\[
+  \frac{m(m-1)}{n(n-1)T}\frac{(m-2)_{d-1}}{(n-2)_{d-1}}=\frac lN .
+\]
+These bounds also hold at \(d=1\).
+
+A leaf-by-leaf entry in a deficient row or column would spend all the
+budget \eqref{eq:budget} or more. The only possible such entry is one
+diagonal. For another leaf \(b\), both its row and column would then have
+only the entry through \(A\), and both are deficient. So they each pay
+the full cost of the same edge in \eqref{eq:cross}, impossible. Thus no
+such entry occurs.
+
+We may assume the leaf-by-leaf array is symmetric. Indeed if the original
+function has a nonzero swap difference for any pair of leaves, the proof
+of \eqref{eq:cross} applies to it as well, exceeding \eqref{eq:budget}.
+Every leaf row must now have some leaf entry, since otherwise both that
+row and its column pay for the same edge as above. In particular, no
+leaf row is deficient.
+
+All off-diagonal leaf entries are therefore present. Each has weight
+at least \(k_b k_c l/(mN(N-1))\) by ordinary restriction and induction at
+degree \(d\). A leaf diagonal can be absent only when \(k_b=d+1\).
+Its weight in all cases is at least
+\[
+          \frac{k_b l(k_b-d-1)}{mN(N-1)}.
+\]
+Indeed for \(k_b=m\) and \(l\ge2\) use minimum multiplicity \(m-2\)
+in the remainder. For \(k_b>m\) use \(m-1\). When \(l=1\) and \(k_b=m\)
+the right side is zero.
+
+Summing the leaf entries and using \eqref{eq:budget} gives
+\begin{equation}\label{eq:compare}
+ \frac{lB(B-d-1)}m
+   \le \big(l-(a-m)(B/m-1)\big)(N-1)
+   \le l(B+l-1).
+\end{equation}
+The second inequality follows from \(N-1=B+l-1+(a-m)\) and \(B\ge2m\),
+with strict inequality if \(a>m\). Yet
+\[
+ B(B-d-1)-m(B+l-1)
+       =(B-2m)(B+l-1)+m(l-1)\ge0 .
+\]
+Hence all inequalities are equalities. Necessarily \(a=m,\ B=2m,\ l=1\),
+so there are three symbols of equal multiplicity and \(d=m-1\). In this
+case every diagonal entry, including \(w_{AA}\), vanishes. The same
+reasoning holds for every active pair of sites of \(F\).
+
+The residual multiplicities in Lemma~\ref{lem:active} are now all at
+least two. If two disjoint site pairs are active, prescribe a nonzero
+difference across one and put two copies of the third symbol on the other.
+Both orientations must vanish, an impossibility. A complete multipartite
+graph on at least four sites with no two disjoint edges and at least one
+edge is a star. Indeed an extreme class of size at least two and a
+complement of size at least two give a matching, as do four singletons.
+In the star case the center must have a symbol different from every
+other remaining site in every word supporting \(F\). This is impossible
+since each symbol occurs at least twice.
+
+\section{Equality at the endpoint}
+
+Suppose \(d=m\). We know that for each active pair \(p,q\) of remaining sites there is a
+symbol \(A\) of original multiplicity \(m\) such that every word in \(S\)
+has exactly one \(A\) at those two sites. The nonzero differences there
+are precisely between \(A\) and all other symbols. We first show that
+some site is forced to one such symbol on \(S\).
+
+If the active site graph is a star, the symbol \(A\) is the same on
+every edge. This follows from Lemma~\ref{lem:active}, since all leaves
+have the same vector and the singleton in a two-class symbol partition
+is unique for \(h\ge3\). The number \(R\) of remaining sites satisfies
+\(R\ge n-2(m-1)\ge m+2\). Thus all \(R-1\) leaves cannot simultaneously
+equal \(A\), and the center is forced to \(A\).
+
+If \(R\ge5\), two disjoint active edges are impossible. Prescribe a nonzero
+difference across one. Of the remaining symbols, at least two are equal
+to the distinguished symbol for the other edge or at least two are
+different from it. Put those two on the other edge. Neither orientation
+of the first edge can extend to \(S\), a contradiction. This proves the
+assertion for \(R\ge5\) by the star observation above.
+
+If \(R=4\) and there are disjoint active edges, the distinguished symbol
+of either edge must have at least two remaining copies. Otherwise put
+its only copy on the other edge together with that edge's distinguished
+symbol, choosing any different partner if the symbols coincide. Both
+orientations would violate the constraint at the first edge. Hence the
+distinguished symbol has two residual copies and \(m\ge2\). From
+\(4=R\ge m+2\) we get \(m=2\), \(e=d=2\), \(n=6\) and three symbols
+each occurring twice.
+
+Denote the pair already differenced by \(i,j\), its symbols by \(B,C\),
+and the doubled residual symbol by \(A\). The disjoint active edges
+force both copies of \(A\) into those four remaining sites in every
+supported word. Fix one of these edges with symbols \(A,B\). Its
+difference, taken now \emph{first}, leaves a nonzero difference at
+\(i,j\) between \(B,C\). The new residual counts are \(1,1,2\) with
+\(C\) doubled. If the new graph is a star, we have our forced site.
+Otherwise it has disjoint active edges. A complete multipartite graph
+on four vertices with a matching can have class sizes \(2,2\), \(2,1,1\)
+or \(1,1,1,1\). In the middle case the edge between the singletons is
+exceptional, but all four edges to the doubleton have the same
+distinguished symbol \(C\). Subtraction of the potential vectors then
+forces the same symbol on the exceptional edge as well. Thus in all
+cases \(i,j\) have a nonzero difference also between \(A,C\), impossible
+since no supported word uses \(A\) at either of them.
+
+Finally \(R=3\) requires \(m=1\) and \(n=h=3\), since \(R\ge m+2\)
+and \(e\le m\). The statement about affine polynomials follows directly.
+Each one-site indicator supports one even and one odd permutation,
+and every such opposite-parity pair agrees at one site. A pair of the
+same parity can be obtained by subtracting two such indicators with a
+common opposite endpoint. The sums of any affine function over the two
+parity classes agree, so these values exhaust the possibilities.
+
+\paragraph{Removing a forced site.}
+We have \(x_i=A\) throughout the support for some symbol of multiplicity
+\(m\), except for the case just described. The restriction has swap degree
+at most \(d-1\). Otherwise take a nonzero \(d\)-swap difference avoiding
+\(i\), and take the first \(d-1\) differences to form \(F\) as in
+Lemma~\ref{lem:active}. This function vanishes whenever \(x_i\ne A\).
+On two other sites \(p,q\) the difference between \(A\) and any \(b\ne A\)
+vanishes, since a third symbol is still available at \(i\). By additivity
+all differences at \(p,q\) vanish. This contradicts the last swap.
+
+The support on \(x_i=A\) attains the inductive bound for \(d-1\), as
+\(T=(m/n)(m-1)_{d-1}/(n-1)_{d-1}\). When \(d>1\) the unique smallest
+symbol is now \(A\), and the remaining length is at least five. When
+\(d=1\) the restriction is constant. This proves the endpoint classification
+and completes the induction.
+
+\section*{Finite checks}
+The proofs do not rely on finite searches. The accompanying
+\texttt{check.py} gives reproducible tests in small binary and multicolored
+examples over \(\mathbb F_2\). For the evaluation code, take a systematic
+basis with \(r\) pivots on \(L\) words. Permuting sites is transitive on
+the words and preserves the code. A vector of weight at most \(D\)
+therefore has a permuted copy with at most \(\lfloor Dr/L\rfloor\) nonzero
+pivots, by averaging. It suffices to inspect those sums of basis vectors,
+since the proposed equality list is invariant under site permutations.
+The script also generates several spaces directly from the swap constraints.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{ABSS}
+P. Amireddy, A. R. Behera, S. Srinivasan and M. Sudan,
+\emph{A near-optimal polynomial distance lemma over Boolean slices},
+\href{https://arxiv.org/abs/2507.03193}{arXiv:2507.03193} (2025).
+\bibitem{GPS}
+C. Grosu, Y. Person and T. Szab\'o,
+\emph{On the rank of higher inclusion matrices},
+\href{https://arxiv.org/abs/1306.2197}{arXiv:1306.2197} (2013).
+\bibitem{PX}
+R. Plaza and Q. Xiang,
+\emph{Resilience of ranks of higher inclusion matrices},
+\href{https://arxiv.org/abs/1612.08124}{arXiv:1612.08124} (2016).
+\end{thebibliography}
+\endgroup
+\end{document}
