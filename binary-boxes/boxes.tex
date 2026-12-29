@@ -1,0 +1,206 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,top=1.02in,bottom=1.02in,left=1.02in,right=1.02in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173D57}
+\definecolor{accent}{HTML}{106C6B}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Brian Yu},pdftitle={A box-free two-coloring of side 34},pdfsubject={EXTREMAL COMBINATORICS}]{hyperref}
+\usepackage{microtype}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Brian Yu}
+\fancyhead[R]{\small\color{ink}A box-free two-coloring of side 34}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}{Claim}
+
+\begin{document}
+\thispagestyle{plain}
+\noindent {\small\sffamily\color{accent}\textbf{EXTREMAL COMBINATORICS}\hfill PREPRINT\quad 29 DECEMBER 2026}\par
+\vspace{9pt}
+\noindent {\color{ink}\LARGE\bfseries A two-coloring of the four-dimensional grid of side 34\par}
+\vspace{6pt}
+\noindent {\large Brian Yu}\par
+\vspace{9pt}
+\hrule height .35pt
+\vspace{8pt}
+\noindent\begin{minipage}{\linewidth}\small
+\textbf{Abstract.} We partition \([34]^4\) into two sets of \(668\,168\) cells each, neither containing the product of four two-element sets. This gives \(R_4(2)\ge35\). The construction extends the coloring of Menezes on \([32]^4\) by two symbols on each axis. A separate modification gives a single box-free set of \(668\,230\) cells on the same grid.
+\end{minipage}
+\vspace{7pt}
+\hrule height .35pt
+\vspace{6pt}
+\section{The construction}
+
+Write \([n]=\{1,\ldots,n\}\). A box in \([n]^4\) is a Cartesian product
+of four two-element sets, with no restriction on the spacings.
+Let \(R_4(2)\) be the smallest \(n\) forcing a monochromatic box in every
+two-coloring, and \(f_4(n)\) the largest size of a box-free subset.
+Menezes \cite{M} constructs a \(q\)-coloring on \([q^5]^4\) for powers
+of two and obtains \(R_4(2)\ge33\). We give the following finite extension.
+
+\begin{theorem}
+There is a two-coloring of \([34]^4\) with \(668\,168\) cells of each
+color and no monochromatic box. Consequently \(R_4(2)\ge35\).
+\end{theorem}
+All sums are in characteristic two. Use \(K=\mathbb F_2[\alpha]/(\alpha^3+\alpha+1)\), \(H(x)=x^6\) (reciprocal, fixing zero), and \(\langle x,y\rangle=\operatorname{Tr}_{K/\mathbb F_2}(xy)\). The 34 possible entries of each coordinate are
+
+\begin{itemize}
+\item 32 ordinary triples \((u,w,\omega)\) in \(K\times\mathbb F_2^2\),
+\item two extra entries labeled \(t\in\mathbb F_2\).
+
+\end{itemize}
+
+Number the coordinates 1 through 4. Let \(I\) be the indices of the extra entries. Write \(M(a,b,c)=ab+bc+ca\) for binary majority. The color is the following bit.
+\begin{description}
+
+\item[None.] Use Menezes's rule \cite[equation (3.1)]{M}. Put \(A=H(u_1+u_2)\), \(B=H(u_3+u_4)\), \(C=\langle u_1,A\rangle+w_1+w_2\), \(D=\langle u_3,B\rangle+w_3+w_4\). The bit is
+\[
+           \langle A,B\rangle +CD+w_1w_2+w_3w_4+\sum_i\omega_i.
+\]
+\item[One.] For \(I=\{i\}\), let \(j\) be the cyclic successor of \(i\) and \(a<b\) the two remaining indices. Use
+\[
+       t_i+w_j+w_a+w_b+\phi_i(u),\qquad
+       \phi_i(u)=\langle u_j+u_a,H(u_a+u_b)\rangle .
+\]
+\item[Two.] For \(I=\{i,j\}\) with ordinary indices \(a,b\), use
+\[
+                        t_i+t_j+g(u_a+u_b),
+           \qquad g(x)=\langle 1,H(x)\rangle.
+\]
+\item[Three.] For \(I=\{a,b,c\}\) with \(a<b<c\) and lone ordinary coordinate \(i\), use
+\[
+         w_i+\beta_i(t_I),\qquad
+         \beta_i(t_I)=[i\in\{1,4\}]+M(t_a,t_b+[i=3],t_c).
+\]
+\item[Four.] Use \(t_1+t_2\).
+
+\end{description}
+In each region the two colors have equal counts. In order of increasing \(|I|\), vary one \(\omega_i\), one \(w_j\), one extra label, the lone ordinary \(w_i\), or \(t_1\). Restricting all extra entries to label zero produces the side 33 example.
+
+\section{Proof of the coloring bound}
+
+Suppose both entries in some coordinate are extra. Fix one ordinary entry in every coordinate where one is available. The remaining extras vary independently over both bits. Every rule with a positive number of extras is nonconstant in the joint extra labels. Therefore such a box cannot be monochromatic. In what follows each coordinate has an ordinary entry. Call a coordinate \emph{mixed} when exactly one of its two entries is extra.
+
+On the all-ordinary subproduct we can invoke the four-dimensional theorem of Menezes \cite{M}. This disposes of zero mixed coordinates. In a purported monochromatic box with at least one mixed coordinate, every wholly ordinary coordinate has distinct \((u,w)\) tags at its two entries, since the all-ordinary rule determines \(\omega\). The rule with one extra then forces the two \(u\) values to be distinct as well.
+
+Two elementary field facts will be useful.
+
+\begin{enumerate}
+\item Each level of \(g\) contains four elements with sum 1, hence no translate of a two-dimensional binary subspace. This also holds with nonzero sum for \(x\mapsto\langle z,H(x)\rangle\) with any fixed \(z\ne0\), by \(x\mapsto x/z\).
+\item For \(d\ne0\), \(\langle d,H(x)+H(x+d)\rangle=1\). Indeed, scale \(x\) by \(1/d\). In the binary encoding \(x_0+2x_1+4x_2\) for \(x_0+x_1\alpha+x_2\alpha^2\), the values of \(g\) are \(0,1,1,0,1,0,1,0\). Thus \(g(x)+g(x+1)=1\) for every \(x\), and the two level sets are \(\{0,3,5,7\}\) and \(\{1,2,4,6\}\). This proves both facts.
+\end{enumerate}
+
+Consider one mixed coordinate \(i\). Difference the one-extra formula along \(j\) with \(u_j\) difference \(z\ne0\). All four sums \(u_a+u_b\) must lie on a level of \(x\mapsto\langle z,H(x)\rangle\). By fact 1 the two \(u\) differences in \(a,b\) must be equal, say to \(d\). Now sum the colors over the four choices in \(a,b\) with \(j\) fixed. All terms cancel except \(\langle d,H(x)+H(x+d)\rangle\), where \(x\) is one initial sum \(u_a+u_b\). This equals 1, a contradiction.
+
+For two mixed coordinates take both extras. The same argument using \(g\) forces a common difference \(d\ne0\) on the wholly ordinary coordinates. Take just one extra \(i\) and fix the ordinary entry of the other mixed coordinate. If \(j\) is fixed, the preceding sum of four colors is again 1. If \(j\) varies, summing first over \(j\) and then over the other varying coordinate again leaves \(\langle d,H(x)+H(x+d)\rangle=1\), as \(a,b\) now consist of one fixed and one varying coordinate. This covers all six pairs of mixed coordinates.
+
+\clearpage
+\subsection*{The last two cases}
+
+The following short enumerations only use the one-extra and two-extra formulas, and the proposed majority term. Their complete reproduction is in \texttt{corners.py}. Write \(c\) for the common color.
+
+\paragraph{Three mixed coordinates.} Let \(i\) be the wholly ordinary coordinate and \(J\) its complement. By translating all \(u\)'s, take \(u_i=0,d\) with \(d\ne0\). All the formulas used here are invariant under a common translation of the ordinary field entries. The three-extra color forces the same \(w_i=c+\beta_i\) at both entries. Thus the three one-extra phases \(\phi_j\), \(j\in J\), must individually be unchanged as \(u_i\) changes. Summing the three one-extra color equations at zero gives
+\[
+           \sum_{j\in J}\phi_j = \beta_i+\sum_{j\in J}t_j .
+\]
+But the two-extra equations force
+\[
+       g(u_r)=g(u_r+d)=c+\sum_{j\in J\setminus\{r\}}t_j
+                                      \qquad (r\in J).
+\]
+For each \(t_J\) in the table, loop over \(c=0,1\) and the seven nonzero \(d\). Give each \(u_r\) the at most two values satisfying this last display, independently. Keep those triples for which the three phases agree individually at 0 and \(d\). The table gives the only possible sum of phases at zero. The labels are listed in increasing order of their indices.
+
+\begin{center}\small
+\begin{tabular}{c*{8}{c}}
+\toprule
+\(i\backslash t_J\) &000&001&010&011&100&101&110&111\\
+\midrule
+1&0&1&1&1&1&1&1&0\\
+2&1&0&0&0&0&0&0&1\\
+3&1&1&0&1&1&0&1&1\\
+4&0&1&1&1&1&1&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every entry is the opposite of the required bit. This table also explains the choice of the majority term.
+
+\paragraph{Four mixed coordinates.} Translate \(u_1\) to zero. The three-extra equations force \(w_i=c+\beta_i\) for each \(i\). Substitute in the one-extra and two-extra equations to obtain
+\[
+     \phi_i(u)=t_i+\sum_{j\ne i}\beta_j,\qquad
+     g(u_a+u_b)+t_a+t_b+\sum_i t_i=c\quad(a<b).
+\]
+Loop over the \(8^3\) choices for the remaining \(u\)'s and the 16 label vectors \(t\). Require the four phase equations and a single common bit on the six pairs. The surviving \((t,c)\) are exactly \((0101,0)\) and \((1010,0)\). In both cases the four-extra rule gives 1. This excludes the last possible box.
+\clearpage
+\section{A separate one-color enlargement}
+
+\begin{proposition}
+One has \(f_4(34)\ge668\,230\).
+\end{proposition}
+
+Begin with the zero set above and modify only tuples having at least
+three extra indices. If exactly three are extra, denote their bits by
+\(x,y,z\) in increasing index order. For a lone ordinary entry in part
+\(i\), also keep the tuple if \(u_i\in\{0,1\}\) and the corresponding
+condition holds.
+\[
+ \begin{array}{c|cccc}
+ i&1&2&3&4\\ \hline
+ \text{condition}&y=z&x\ne y&y\ne z&x=y
+ \end{array}
+\]
+This adds 64 cells. Among the all-extra tuples keep exactly
+\(0001,0010,0111,1000,1101,1110\), reducing the count by two.
+There is no requirement on the complement of this modified set.
+
+\paragraph{Exhaustive proof.}
+The program \texttt{verify.py} computes the three sets directly from
+the formulas, independently of the preceding small enumerations.
+For each set it forms the binary matrices \(M_{ij}\), where row \(k\)
+and column \(l\) specify membership of \((i,j,k,l)\). For every
+\(i<i'\) and \(j<j'\) form the entrywise intersection
+\[
+                 M_{ij}\cap M_{i'j}\cap M_{ij'}\cap M_{i'j'} .
+\]
+A box with those first two pairs exists if and only if the intersection
+has two rows containing the same unordered pair of occupied columns.
+Scan each row, recording all such pairs and rejecting any repeat.
+There are \(\binom{34}{2}^2=314\,721\) intersections per set.
+The resulting counts are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Set & Cells & Intersections & With a rectangle\\
+\midrule
+Color 0 & \(668\,168\)&\(314\,721\)&0\\
+Color 1 & \(668\,168\)&\(314\,721\)&0\\
+Modified set & \(668\,230\)&\(314\,721\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the proposition and gives a second direct verification of
+the theorem. It uses no external data. The finite improvements do not
+change the known asymptotic exponent in \cite{M}.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{M}
+D. M. Menezes, \emph{A \(19/5\) lower bound for the four-dimensional
+Erd\H{o}s box problem}, \href{https://arxiv.org/abs/2611.17378}{arXiv:2611.17378} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

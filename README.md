@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | [Separated distances in four dimensions](separated-distances/) · [PDF](separated-distances/arcs.pdf) | For every sufficiently large $n$, diameter below $0.849167n^2$ with all pairwise distances more than one apart. | Preprint and a rational certificate for the constants |
 | [Minimum support on slices and multislices](slice-distance/) · [PDF](slice-distance/support.pdf) | Exact binary minimum in every degree, and for larger alphabets through the least symbol count. Includes sharp row-deletion thresholds for subset matrices. | Preprint and small-case checks over three fields |
+| [A two-coloring of the four-dimensional grid of side 34](binary-boxes/) · [PDF](binary-boxes/boxes.pdf) | $R_4(2)\ge35$ and a separate box-free set of 668,230 cells. | Full enumeration and a shorter proof using the field of order eight |
 
 The papers here are preprints. Each directory describes the scope of its verification. A finite calculation can establish an explicit construction or check constants in an argument. It does not by itself verify an asymptotic proof.
 
