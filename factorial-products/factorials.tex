@@ -1,0 +1,509 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,top=1.025in,bottom=1.025in,left=1.025in,right=1.025in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173D57}
+\definecolor{accent}{HTML}{106C6B}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Brian Yu},pdftitle={Products of two factorials},pdfsubject={NUMBER THEORY}]{hyperref}
+\usepackage{microtype}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Brian Yu}
+\fancyhead[R]{\small\color{ink}Products of two factorials}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}{Claim}
+
+\begin{document}
+\thispagestyle{plain}
+\noindent {\small\sffamily\color{accent}\textbf{NUMBER THEORY}\hfill PREPRINT\quad 29 DECEMBER 2026}\par
+\vspace{9pt}
+\noindent {\color{ink}\LARGE\bfseries How many pairs of factorials have the same product?\par}
+\vspace{6pt}
+\noindent {\large Brian Yu}\par
+\vspace{9pt}
+\hrule height .35pt
+\vspace{8pt}
+\noindent\begin{minipage}{\linewidth}\small
+\textbf{Abstract.} We give a computer-assisted proof that a positive integer has at most two representations \(x!y!\) with \(1\le x\le y\). This gives the three extrema conjectured by Kane. The maximum and limit superior for ordered positive pairs are both four, and the maximum allowing zero is six. A hypothetical third pair forces a determinant inequality on two disjoint intervals. We then compare the total weight of large prime divisors required by their common product with upper bounds from reciprocal sums and the spacing of divisors.
+\end{minipage}
+\vspace{7pt}
+\hrule height .35pt
+\vspace{6pt}
+\section{Three questions about factorials}
+
+For a positive integer \(T\), let \(N_+(T)\) count ordered pairs \((x,y)\) of positive integers with \(x!y!=T\), and let \(N_0(T)\) allow zero as an index. Kane \cite{kane} proved that \(\limsup_{T\to\infty} N_0(T)=6\). His three conjectures concern the maximum of \(N_0\) and both the limit superior and the maximum of \(N_+\).
+
+\begin{theorem}\label{main}
+Every positive integer admits at most two unordered representations as a product of two factorials of positive integers. In particular,
+\[
+  \max_T N_0(T)=6,\qquad \limsup_{T\to\infty}N_+(T)=4,\qquad
+  \max_T N_+(T)=4.
+\]
+\end{theorem}
+
+The conclusions follow from the unordered bound. A positive representation contributes at most two orders, and the index zero adds at most two more since the factorial is injective on positive integers. The examples
+\[
+ 720=0!\,6!=1!\,6!=3!\,5!,
+ \qquad
+ (k!)!=1!\,(k!)!=k!\,(k!-1)!\quad(k\ge3)
+\]
+give sharpness, the second being Kane's family.
+
+Three representations force a product identity between two disjoint intervals of integers, with a cut in each interval matching the other interval in reverse order. The cut forces a nonzero integer determinant. This puts the intervals close enough that many large primes would have to divide both products. For primes of intermediate size we count all odd integers that pass two tests on reciprocal phases. For larger primes we exploit pairs of nearby divisors, grouping them by the quotient of the gap between the two multiples.
+
+The proof uses two finite computations. The accompanying \texttt{spans.py} checks short intervals, and \texttt{estimates.py} verifies numerical inequalities by integer enclosures. We also use published prime-gap data \cite{gaps}. A product equality between two intervals without a reversed split can occur. The argument leaves the general classification asked for in Erd\H{o}s problem 388 open.
+
+\section{Reversed cuts and the determinant}
+Write \(P_j(z)=\prod_{i=1}^j(z+i)\), and use natural logarithms except where a base is specified. Suppose there are three unordered pairs for the same \(T\). Since the factorial is strictly increasing on positive integers, their indices can be ordered as
+\[
+         a!b!=c!d!=e!f!,\qquad 1\le a<c<e\le f<d<b .
+\]
+Here \(e\) denotes an index. We write \(\exp\) for the exponential function. Set
+\[
+ m_1=c-a,\quad m_2=e-c,\qquad r_1=b-d,\quad r_2=d-f,
+ \qquad m=m_1+m_2,\quad r=r_1+r_2.
+\]
+Cancelling factorials gives
+\begin{equation}\label{cuts}
+ P_{m_1}(a)=P_{r_1}(d),\quad P_{m_2}(c)=P_{r_2}(f),
+ \qquad P_m(a)=P_r(f).
+\end{equation}
+Every term of \((a,e]\) is smaller than every term of \((f,b]\), so \(m_i>r_i\) for both pieces. In particular \(2\le r\le m-2\). Also \((f,b]\) contains no prime, since no earlier term could supply it.
+
+Let \(\alpha_i,\beta_i\) be the averages of the logarithms on the earlier and later sides of cut identity \(i\). Then \(m_i\alpha_i=r_i\beta_i\). The inequalities \(\alpha_1<\alpha_2\) and \(\beta_1>\beta_2\) give \(m_1/r_1>m_2/r_2\). Thus the integer \(\Delta=m_1r_2-m_2r_1\) is at least one. Subtracting the two log identities with weights \(r_2,r_1\) gives
+\[
+ \Delta\log(a+1)\le \Delta\alpha_1
+ =m_2r_1(\alpha_2-\alpha_1)+r_1r_2(\beta_1-\beta_2)
+ \le \frac{m_2r_1m+r_1r_2r}{2(a+1)} .
+\]
+Indeed the difference of the log averages of adjacent blocks is at most their difference of means divided by the smallest term, by averaging \(\log(v/u)\le(v-u)/u\) over pairs. The differences of means here are \(m/2\) and \(r/2\). With \(x=m_1,\ t=r_1\) we have
+\begin{equation}\label{det}
+ \Delta(a+1)\log(a+1)\le C/2\le m^3/4,\qquad
+ C=t\big((m-x)m+(r-t)r\big),\qquad \Delta=xr-mt .
+\end{equation}
+For the last bound use \(r_1m_2\le m_1m_2\le m^2/4\) and \(r_1r_2\le r^2/4\).
+
+\paragraph{Forced powers.}
+For any such identity with lengths \(m,r\), the later block contains a multiple of
+\[
+ Q(m,r)=2^{v_2(m!)-v_2((r-1)!)} .
+\]
+In fact \(m!\mid P_m(a)\). Remove a term of highest 2-adic valuation from the later block. At each level \(2^j\) at most \(\lfloor(r-1)/2^j\rfloor\) multiples remain, giving total valuation at most \(v_2((r-1)!)\). This argument also applies to the two subblocks individually.
+
+\subsection*{A short independent proof of the limit superior}
+The positive-index limit superior already follows here, before any numerical checks. Suppose \(T\) tends to infinity along a sequence with three unordered pairs. Then \(b\to\infty\). By \eqref{det} we have \(a=O(m^3)\), so \(b\le P_m(a)\) implies \(m\to\infty\). The forced power gives \(m-r=O(\log b)\) from \(v_2(m!)=m-O(\log m)\). Also
+\[
+ \frac{rm}{b}\le\sum_{j=1}^r\log\frac{f+j}{a+j}
+         =\sum_{j=r+1}^m\log(a+j)\le(m-r)\log b,
+\]
+by \(f-a\ge m\) and \(\log(v/u)\ge(v-u)/v\). Thus \(m\ll\sqrt b\log b\), considering separately \(r<m/2\) and \(r\ge m/2\).
+
+In fact \(m=b^{o(1)}\). Otherwise on a subsequence \(m\ge b^\epsilon\) for some \(\epsilon>0\), so \(r\sim m\). Apply the falling-factorial distance estimate of Matom\"aki et al.~\cite[Prop.~5.1]{distance} to \((n,m)=(a+m,m)\) and \((n',m')=(b,r)\). Both lengths lie between \(\exp((\log(n+n'))^{5/6})\) and \((n+n')^{2/3}\) for large \(b\). Their estimate gives \(|n'-n|\ll(m+r)/\log(m+r)=o(r)\), whereas \(n'-n=b-a-m\ge r\).
+
+Now \(f\sim b\) and \(r\log(f+1)\le m\log(a+m)\ll m\log m\), so \(r=o(m)\), then \(m\ll\log b\) and \(r\ll\log m\). On each subblock, \(m_i\log(a+m)\ge r_i\log(f+1)\gg m\), giving \(m_i\gg m/\log m\). Hence
+\[
+ v_2(m_i!)-v_2((r_i-1)!)\gg m/\log m
+\]
+for both \(i\), with the left side exceeding \(\log_2 r\) for large \(m\). Each of two disjoint pieces of an interval of length \(r\) must contain a multiple of the least power of two exceeding \(r\), a contradiction. Together with Kane's family this proves the limit superior is four. The absolute bound below uses a separate argument.
+
+\section{Spans at most 256}\label{small}
+For \(4\le m=e-a\le256,\ 2\le r=b-f\le m-2\), put \(x=c-a,\ t=b-d\). The integer \(\Delta=xr-mt\) is positive. Write \(n=a+1\). By \eqref{det} and \(\log 2>2/3\),
+\[
+       4\Delta n\lfloor\log_2 n\rfloor\le 3C,\qquad
+         C=t\big((m-x)m+(r-t)r\big).
+\]
+For fixed \(m,r,t\), \(C/\Delta\) decreases with \(x\) on the admissible range. Use just \(x=\lfloor mt/r\rfloor+1\), skipping the case \(m-x\le r-t\), and take the maximum ratio over \(1\le t<r\). Monotonicity gives a cap \(A\) for \(a\). The crude \(a<m^3\) from the same determinant suffices to start.
+
+Define
+\[
+   k=\max\{j:2^{v_2(j!)}<r\}.
+\]
+At most one subblock can have its forced power at least \(r\). Otherwise two different terms at distance less than \(r\) would be multiples of the smaller such power. For the other subblock, of lengths \(m_i,r_i\),
+\[
+       2^{v_2((m_i-r_i+1)!)}\le Q(m_i,r_i)<r,
+          \qquad 1<m_i/r_i\le m_i-r_i+1\le k.
+\]
+Therefore \(k\ge2\) and \(f+1\le(A+m)^k\) in addition to \((f+1)^r\le(A+m)^m\).
+
+A sieve to \(10^6\) gives a lower bound \(g(r)\) for \(f\). The interval \((f,f+r]\) has no prime. Thus \(f\) is at least the lower prime of the first gap strictly exceeding \(r\), or at least the final sieved prime if no such gap occurred. Set \(F=\max(m+1,Q(m,r)-r,g(r))\). Apply the two upper bounds above and require \(P_m(A)\ge P_r(F)\). For surviving lengths visit every \(1\le a\le A\) with \(P_m(a)\ge P_r(F)\). Direct binary search in \(f\ge\max(F,a+m)\) uses the powers \((f+1)^r,(f+r)^r\) to bracket the product and the exact value \(r!\binom{f+r}{r}\) whenever needed.
+
+The program \texttt{spans.py} retains 533 length pairs and performs 216,806 searches. The only outer identities in the search are \(P_5(1)=P_3(7)\) and \(P_7(7)=P_4(62)\). All \(4\cdot2+6\cdot3=26\) possible inner cuts fail. Hence \(m\ge257\).
+
+\section{A cubic bound on the largest endpoint}\label{cubic}
+Put \(V=\log_2 m\). The following necessary conditions are explicit.
+\[
+ \begin{aligned}
+      m-4V&\le r\le m-2,\qquad a+1\le \frac{m^3}{8\log m},\\
+      b&\le\frac{m^3}{\log m} .
+ \end{aligned}
+\]
+First, \eqref{det} gives the upper bound for \(a+1\) if \(a+1\ge m^2\), and otherwise \(8\log m\le m\) suffices. Recall \(e=a+m\) is an index. Put \(S=\log_2 e\), so \(V\le S\le 3V-5\) since \(e\le m^3/32\). Write \(\mu=m/r\). We have \(f+1\le e^\mu\), hence \(\log_2 b\le1+\mu S\) since \(r\le m\le f\). Removing a term of maximum 2-valuation from the later block gives
+\begin{equation}\label{initialD}
+             m-r\le\log_2(m+1)+\log_2 b\le V+2+\mu S.
+\end{equation}
+Here \(v_2(m!)\ge m-\log_2(m+1)\) because the smallest number with \(k\) ones in binary is \(2^k-1\).
+
+Suppose \(r\le m/2\). First \eqref{initialD} yields \(\mu\ge(m/2-V-2)/(3V-5)\ge6\), then \(\mu\ge(5m/6-V-2)/(3V-5)\ge10\), then
+\[
+                       \mu\ge\frac{9m/10-V-2}{3V-5}
+                                             \ge\frac{11}8V.
+\]
+The three inequalities follow by substitution \(m=2^V\), checking at \(V=8\) and noting that \(2^V\) grows faster in relative terms than each corresponding polynomial on \(V\ge8\). Because \(a+j\ge e j/m\) for \(1\le j\le m\), the factorial integral bound gives \(\log P_m(a)\ge m(\log e-1)\). Since \(b\le2(f+1)\),
+\[
+        \frac{m_i}{r_i}\ \ge\frac{\log_2(f+1)}S
+             \ge\mu\left(1-\frac1{\log e}\right)-1/S> V .
+\]
+Thus each shorter block in \eqref{cuts} has a term of 2-valuation at least
+\[
+ m_i-\log_2(m_i+1)-(r_i-1)
+      \ge (V-1)r_i+1-\log_2(Vr_i+1)
+      \ge V-\log_2(V+1)>\log_2 r.
+\]
+Both monotonicity steps hold for \(V\ge8,\ r_i\ge1\). The final strict inequality uses \(\mu\ge11V/8>V+1\). This contradicts the impossibility of two multiples of a power of 2 larger than \(r\). So \(r>m/2\).
+
+Now \eqref{initialD} gives \(m-r\le7V-8\). For \(m=2^V,\ V\ge8\),
+\[
+ \frac{(7V-8)(3V-5)}{m-7V+8}<5,\qquad
+ \frac{(4V+2)(3V-5)}{m-4V-2}<3,\qquad
+ \frac{4V(3V-5)}{m-4V}<11/4 .
+\]
+These follow at \(V=8\) and by growth thereafter as above. The respective fractions successively bound \((\mu-1)S\), since \eqref{initialD} with the first bound gives \(m-r\le4V+2\), and with the second gives \(m-r\le4V\). Hence \(f+1<2^{11/4}e<7e\), so \(b<7(a+m)+m\le m^3/\log m\). Here the last step uses \(m^2\ge64\log m\).
+
+\section{Parameters and prime weight}\label{prime}
+Write \(D=m-r,\ s=f-a,\ L=\log b,\ M=\log m\). We have \(s\ge m,\ 2\le D\le 4\log_2 m\) and \(r\ge7m/8\) since \(m\ge257\). We use two published estimates.
+\begin{itemize}
+\item Table 8 in Oliveira e Silva, Herzog and Pardi \cite[p.~2050]{gaps} gives upper bounds \(220,540,1476\) for prime gaps through \(10^8,10^{12},4\cdot10^{18}\), respectively. The next record after each of the first two bounds starts above the corresponding cutoff. We use the final bound only through \(Z_0=\exp(42.8)\).
+\item Write \(\vartheta(z)=\sum_{p\le z}\log p\) over primes. We use \(\vartheta(z)\le1.002z\) for \(z>0\) and \(\vartheta(z)\ge .998z\) for \(z\ge10^8\). These follow from the Rosser--Schoenfeld bound \(|\vartheta(z)-z|\le .0242269z/\log z\) for \(z\ge10^8\) and B\"uthe's \(\vartheta(z)<z\) below \(10^{19}\), as quoted in \cite[pp.~2--3]{theta}.
+\end{itemize}
+In particular \(1.002Z_0<.998\cdot 4\cdot10^{18}\), so there is a prime between \(Z_0\) and \(4\cdot10^{18}\). The last gap bound therefore suffices even if the table stops at gaps whose upper endpoint is at most \(4\cdot10^{18}\).
+
+The interval \((f,b]\) is prime-free with \(r\ge 7\cdot257/8>220\), excluding \(b\le 10^8\). Once \(b>10^8\), \(m^3>5b\) gives \(m>790\) so \(r>540\), excluding \(b\le10^{12}\). Then \(m>10000\), and the last prime-gap bound shows
+\[
+                            L=\log b>42.8 .
+\]
+
+\subsection{Bounds for the separation}
+For the rest of the argument use
+\[
+ A=a+(m+1)/2,\quad s'=s-D/2,\quad
+ W=ms/A,\qquad T_0=b/m^3,\quad S=s/m^2,\quad \sigma=s/m .
+\]
+The two block centers are \(A,A+s'\). We claim
+\begin{equation}\label{sizes}
+ \begin{aligned}
+ a&>.998 b,\quad D\le1.58L,\quad
+ m^3\ge3.99Lb,\quad m\ge8.5\cdot10^6,\\
+ 1.99L&\le W\le1.6L^2,\quad S\le WT_0\le .402L,\quad
+ s'\ge .999s.
+ \end{aligned}
+\end{equation}
+Removing a highest 2-valuation term in the shorter block gives
+\(v_2((D+1)!)\le v_2(m!)-v_2((r-1)!)\le\log_2 b\),
+since \((D+1)!\) divides \(m!/(r-1)!\). Thus
+\(D\le L/\log 2+\log_2(D+2)-1\).
+Using first \(D\le4\log_2 m\le6L\) and then \(D\le2L\) gives \(D\le1.58L\).
+
+Subtract logs in \eqref{cuts} and use \((v-u)/v\le\log(v/u)\le(v-u)/u\). We have
+\[
+ \frac{rs}{b}\le
+ \sum_{i=1}^r\log\frac{a+s+i}{a+i}
+      =\sum_{i=r+1}^m\log(a+i)\le DL ,
+ \quad
+ \frac{rs}{a+1}\ge D\log(a+r+1).
+\]
+Thus \(s/b\le(8/7)1.58L^2(5b)^{-1/3}<.0013\) and \(m/b\le\sqrt{(8/7)1.58}\,L/\sqrt b<10^{-6}\). This proves the bound for \(a\), hence the stronger lower bounds on \(m\) from \eqref{det}. Now \(m/r=1/(1-D/m)<1.0001\). With \((a+1)/A>.999\), the two log inequalities give
+\[
+  .999D(L+\log .998)\le W\le (m/r)DL/.998.
+\] Also \(S=WA/m^3\le WT_0\) and \(D/(2s)\le D/(2m)\). All exponential versus polynomial comparisons here and below hold at \(L=42.8\) and strengthen thereafter unless stated otherwise.
+
+\subsection{How many common primes are needed?}
+For any \(x\ge1\) let \(B(x)\) be the sum of \(\log p\) over \emph{distinct} primes \(p>xm\) dividing the common product. We need
+\begin{equation}\label{demand}
+                 B(x)/m> L-M-.25-1.002x .
+\end{equation}
+To see this, the contributions from primes \(p\le m\) up to the factorial baseline cost at most \(\log(m!)\le mM-m+1+M\). Above the baseline \(v_p(m!)\), each level \(p^j\le b\) contributes at most one extra. Charge level 1 together with the first occurrences of primes \(m<p\le xm\) at cost \(\vartheta(xm)\). Charge level 2 for \(p\le m\) at cost \(\vartheta(m)\). The remaining higher levels for \(p\le m\) cost at most
+\[
+   1.002 \left(b^{1/3}+b^{1/4}+(L/\log 2)b^{1/5}\right)<.226m.
+\]
+If \(p>m\) occurs at least twice, both blocks contain a multiple of \(p^2\), since each has at most one term divisible by \(p\). Hence \(up^2\) lies in \((s-m,s+m)\) for some positive integer \(u\le S+1\). For each \(u\) at most one such square occurs by spacing. These extra contributions cost at most \((S+1)L\). The full log product is at least \(m\log a>m(L-.003)\). Combining these bounds gives \eqref{demand}. Here \(.226+.002+.003+(1+L+(.402L+1)L)/m<.25\).
+
+A rough consequence will be useful. Each \(p>m\) counted by \(B(1)\) divides at least one member of \((s-m,s+m]\) by taking differences. Therefore
+\[
+   B(1)\le\log\binom{s+m}{2m}+\vartheta(2m)
+      \le m\left(2\log\sigma+4.004\right).
+\]
+Indeed \(s+m\le2s\), and a prime \(p>m\) occurs at most once in the denominator \((2m)!\). In conjunction with \eqref{sizes} and \eqref{demand} this gives
+\begin{equation}\label{sigma}
+ \begin{aligned}
+ \sigma&>.06\sqrt{b/m},\qquad m^3\le \exp(6.6)L^4 b,\\
+ M&\le (L+4\log L+6.6)/3\le .505L,\qquad
+ \sigma>2000.
+ \end{aligned}
+\end{equation}
+For the bound on \(m^3\), combine \(\sigma>.06\sqrt{b/m}\) with \(\sigma=WA/m^2\le1.6L^2b/m^2\).
+
+\subsection{Scaling the prime-free interval}
+We next prove \(L>55.8\) by applying the same gap table at several nearby scales.
+
+Suppose \(L\le55.8\). Put \(Z=Z_0\), \(Q=\lceil b/Z\rceil\), and take any integer \(Q\le q\le1.08Q\). Then
+\[
+     \frac{m}{Q}\ge\frac{(3.99 bL)^{1/3}}{b/Z+1}>1630,\qquad
+     qm/b\le 2.16m/Z<.00006 .
+\]
+The lower bound decreases on this range since \(b/Z\ge1\), and the upper bound after substituting the estimate on \(m/b\) increases. Evaluate both at 55.8. Thus \(r/q>.999\cdot1630/1.08>1476\) and \(b/q\le Z\). The published prime gaps in \cite{gaps} give a prime \(p\) in \((f/q,b/q]\). Indeed \(f/q>2\) since \(Q\le2b/Z\) and \(f=b-r\ge.999b\).
+
+The multiple \(qp\) is in the later block. If the products agree, there is a positive integer \(h\) with \(|hp-s|<m\). Writing \(\theta=s/b\) gives
+\[
+            |h-q\theta|\le m/p+q\theta r/f
+                           <1.01qm/b<.01.
+\]
+But such an \(h\) cannot exist for every \(q\). If \(Q\theta\le.95\) use \(q=Q\). Otherwise the final value of \(q\theta\) exceeds the initial one by at least \(.08\cdot.95-.0013>.07\), and successive values differ by less than .0013. They cannot all remain in the union of the radius-.01 intervals about positive integers. This proves \(L>55.8\).
+
+\section{A bound for reciprocal phases}\label{phase}
+Let \({\rm e}(z)=\exp(2\pi i z)\). We first recall the first derivative bound. On an interval of consecutive integers where the real phase has monotone derivative in \([k+\eta,k+1-\eta]\), \(0<\eta\le1/2,\ k\in\mathbb Z\), the exponential sum has modulus at most \(\cot(\pi\eta/2)\le2/(\pi\eta)\). In fact, if \(z_n={\rm e}(f(n))\), telescope
+\[
+             z_n=(z_n-z_{n+1})/(1-{\rm e}(f(n+1)-f(n))).
+\]
+The reciprocals on the right have constant real part \(1/2\) and monotone imaginary parts of modulus at most \(\cot(\pi\eta)/2\). Including the final term, the two endpoint charges sum to at most \(\csc(\pi\eta)\). Their sum with the interior variation is at most \(\cot(\pi\eta/2)\). This also covers one term.
+
+For \(0<X<Y\le2X,\ C>0\), put
+\[
+    N=(Y-X)/2,\quad J=2C(X^{-2}-Y^{-2}),\quad D_*=Y^3/(8C).
+\]
+Then
+\begin{equation}\label{recip}
+ \left|\sum_{\substack{X<p\le Y\\p\ {\rm odd\ integer}}}{\rm e}(C/p)\right|
+      \le \frac4{\sqrt{\pi}}\sqrt{(N+D_*)(J+2)}+J+2 .
+\end{equation}
+Indeed, set \(p=2t+1\). The magnitude \(z=2C/(2t+1)^2\) of the derivative decreases through an interval of length \(J\). Its inverse has Jacobian \(g(z)=\sqrt{2C}\,z^{-3/2}/4\), a decreasing function bounded by \(D_*\), with integral \(N\) on this interval. Cut out all pieces with distance from \(z\) to the nearest integer at most \(\eta\). Their total length in \(t\) is at most \(2\eta(N+D_*)\). To see it, for each \(-\eta\le a\le\eta\) sum \(g(k+a)\) over the shifted integers in the slope range. The first term costs at most \(D_*\) and all others are bounded by integrating over the preceding unit intervals. Now integrate over \(a\). There are at most \(J+2\) pieces of either type, so the sum has modulus at most
+\[
+        2\eta(N+D_*)+(J+2)(1+2/(\pi\eta)).
+\]
+Use \(\eta=\sqrt{(J+2)/(\pi(N+D_*))}\). If this exceeds \(1/2\), the same conclusion follows from \(N+1\) by the trivial count. This proves \eqref{recip}.
+
+Since \(D_*J/N=Y(X+Y)/(2X^2)\in[1,3]\), using \(2+z\le3\sqrt z\) for \(1\le z\le4\) gives
+\[
+   \sqrt{(N+D_*)(J+2)}\le \sqrt{NJ}+\tfrac32\sqrt{D_*}.
+\]
+Hence \eqref{recip} is at most
+\begin{equation}\label{recip2}
+   2k\sqrt{2C}(X^{-1/2}-Y^{-1/2})
+                 +1.7\sqrt{Y^3/(2C)}+J+2,
+\end{equation}
+where \(k=2.4\) or, for \(Y\le1.1X\), \(k=2.28\). The required coefficient is
+\(\sqrt{2/\pi}(1+\sqrt{Y/X})\sqrt{1+X/Y}\), increasing for \(Y/X\ge1\). The second coefficient uses \(3/\sqrt\pi<1.7\).
+
+\section{Counting intermediate primes}\label{middles}
+For \(8\le x<y\le2x\) and an integer \(2\le H\le x\), use
+\[
+  w_h=\frac{(H-|h|)_+}{H^2},\qquad
+  K_H(z)=\sum_h w_h {\rm e}(hz)=
+      \left|\frac1H\sum_{h=1}^H{\rm e}(hz)\right|^2,\qquad
+  F=\left(\frac{\pi H/(2x)}{\sin(\pi H/(2x))}\right)^4.
+\]
+If \(p\in(xm,ym]\) is a prime dividing the product, then \(\|A/p\|,\|(A+s')/p\|\le1/(2x)\), with the norm denoting distance to an integer. Thus \(FK_H(A/p)K_H((A+s')/p)\ge1\), by the geometric sum and the decrease of \(\sin v/v\) on \([0,\pi/2]\). Count \emph{all odd integers} with this nonnegative weight. Define
+\[
+ \begin{aligned}
+  P_H&=\sum_{h,k}w_hw_k\sqrt{|h+k|},\\
+  J_H&=\sum_{h+k\ne0} w_hw_k/\sqrt{|h+k|},\qquad
+  I_H=\sum_{h\ne0} w_h^2/\sqrt{|h|},\\
+  g&=x^{-1/2}-y^{-1/2},\qquad \delta=W/m .
+ \end{aligned}
+\]
+Take \(H\delta<.1\) and \(H\le m\). With \(k\) as in \eqref{recip2}, the number of primes in \((xm,ym]\) dividing the product, divided by \(m\), is at most
+\begin{equation}\label{middle}
+            F\left(Z+kP+Q+E_*+\min(V_*,V_{\rm first})\right),
+\end{equation}
+where
+\[
+\begin{aligned}
+ Z &= (y-x)/(2H^2),\\
+ P &=2\sqrt{2T_0(1+H\delta)}\,g\,P_H,\\
+ Q &=1.7\,y^{3/2}\sqrt{\frac{m}{2b(.998-H\delta)}}\,J_H,\\
+ E_*&=3/m+4HT_0(x^{-2}-y^{-2}),\\
+ V_*&=2k g\sqrt{\frac{2S}{mH}}+
+            1.7y^{3/2}\sqrt{\frac{1.002}{2\sigma}}\,I_H,\\
+ V_{\rm first}&=\frac{2\cdot1.002 y^2(1+\log H)}
+                          {3.14\,\sigma H^2}\qquad(4HS\le x^2).
+\end{aligned}
+\]
+Omit \(V_{\rm first}\) when its hypothesis fails. Each prime here has weight at most \(M+\log y\).
+
+To prove \eqref{middle}, expand the kernels using frequency indices \(h,j\). The zero mode gives \(Z\), with at most \(1/m\) extra. For \(h+j\ne0\) use \eqref{recip2} with \(X=xm,\ Y=ym\) and
+\[
+ b|h+j|(.998-H\delta)\le C=|(h+j)A+js'|\le b|h+j|(1+H\delta).
+\]
+Indeed \(.998b<A\le b\) and \(s'\le s=A\delta\). The first two terms in \eqref{recip2} then give \(kP\) and \(Q\). For \(h+j=0,\ h\ne0\), take \(C=|h|s'\). Since \(w_h\le1/H\) and the weights sum to one, \(\sum_{h\ne0} w_h^2\sqrt{|h|}\le1/\sqrt H\). This gives \(V_*\), using \(s'\ge.999s\). In both cases \(C\le2Hb\) since both block centers are at most \(b\). Thus \(J/m\le4HT_0(x^{-2}-y^{-2})\), giving \(E_*\) after allowing for the endpoints.
+
+For the alternative estimate, the nonzero opposite modes have phase \(C/p\) with \(C=|h|s'\). On the odd lattice the derivative magnitude is at most \(2HS/x^2\le1/2\) and at least \(2|h|s'/(ym)^2\). The first derivative bound gives a cost at most \((ym)^2/(\pi |h|s')\). Sum the weights \(w_h^2\) against \(1/|h|\), using \(2(1+\log H)/H^2\) as an upper bound, and \(s'\ge.999s\). This proves \eqref{middle}.
+
+\section{Larger prime divisors}\label{tail}
+Let \(R\ge300\) and \(H_0=\sqrt{RW}\). Recall that \(W\ge1.99L>85\). We prove
+\begin{equation}\label{tailbound}
+ \begin{aligned}
+ A_1&=1.001 S/R,\quad A_2=8.15/\sqrt{RW},\quad
+ A_3=\frac{4.25}{R}\left(\frac34+\frac12\log(H_0/2)\right),\\
+ A_4&=\frac{2.05}{R}+\frac{W}{m}(1.6+.51\log W),\\
+ B(R)/m &\le (A_1+A_3)(M+\log R+1)+ A_2(M+\log R+2)\\
+ &\quad +1.063/R+L A_4 .
+ \end{aligned}
+\end{equation}
+We count odd integers \(p>Rm\) dividing a term of each block. There are positive integers \(u,v\) with
+\[
+          |up-s|<m,\qquad a<vp\le a+m,\qquad
+             u\le U_R=\frac{s+m}{Rm}.
+\]
+Here \(up\) is the positive difference of the two multiples. Both \(u\) and \(v\) are unique for each since \(p>m\). Write \(\ell=m/s\le.0005,\ \alpha=A/s^2\), so \(\alpha W=\ell\).
+
+\paragraph{Small \(u\).} For any fixed \(u\), \(v\) lies between \(au/(s+m)\) and \((a+m)u/(s-m)\). These bounds have difference at most \(2.01\alpha m u\), since \(s/a\le .0014\). For fixed \(u,v\) the possible odd \(p\)'s lie in an interval of length \(m/v\), giving count at most \(1+m/(2v)\le1+.502W/u\). Hence for \(u\le z=\lfloor\min(W,U_R)\rfloor\), the count divided by \(m\) is at most
+\[
+ \frac{z+.502W(1+\log z)}m+
+         1.005\alpha z(z+1)+1.01\alpha W z
+\]
+when \(z\ge1\), and zero otherwise. Using \(z\le W,\ W\ge85,\ \alpha Wz\le1.001/R\) proves the \(A_4\) bound. Charge these primes at weight \(L\).
+
+\paragraph{Larger \(u\).} Take \(u>W\). The possible \(p\)'s lie in an interval of length \(2m/u\). Put \(H_u=H_0\sqrt{U_R/u}\). Suppose two occur with even gap \(0<h<H_u\). Since \(\|A/p\|\le m/(2p)\) for each of them,
+\begin{equation}\label{quadratic}
+ \|h\alpha u^2\|
+     \le\frac{\ell u}{1-\ell}
+       +h\alpha u^2\big((1-\ell)^{-2}-1\big)
+     \le\kappa u,\qquad \kappa=1.02\,\ell .
+\end{equation}
+Indeed, subtract the two reciprocal phases, then compare \(1/(p(p+h))\) with \(u^2/s^2\). We have \(hu\le H_0 U_R\) and \(\ell H_0U_R/W\le1.001/\sqrt{RW}\), which proves the last inequality. In \eqref{quadratic} the integer within distance \(\kappa u\) is positive since \(u>W,\ h\ge2,\ \alpha W=\ell\).
+
+For fixed even \(h\) we need only \(u\le U_h=U_R\min(1,H_0^2/h^2)\). Given a positive integer \(n\), the real interval
+\[
+                 |h\alpha u^2-n|\le\kappa u,\qquad u>0
+\]
+has length exactly \(\kappa/(h\alpha)\), by solving both quadratics. For a solution with \(u\le U_h\),
+\[
+   u\ge \sqrt{(1-\kappa U_R)n/(h\alpha)},\qquad
+         n\le h\alpha U_h^2/(1-\kappa U_R).
+\]
+Using \(\sum_{n\le X}n^{-1/2}\le2\sqrt X\) gives
+\begin{equation}\label{invbound}
+ \sum_{\substack{W<u\le U_h\\ \|h\alpha u^2\|\le\kappa u}}
+                \frac1u
+       \le\frac{2 U_h}{1-\kappa U_R}(h\alpha+\kappa).
+\end{equation}
+
+For each \(u\) the number of admissible \(p\)'s is at most
+\[
+       1+\frac{2m}{u H_u}+
+        \frac{2m}{u}
+           \sum_{\substack{0<h<H_u,\ h\ {\rm even}\\
+                           \|h\alpha u^2\|\le\kappa u}}\frac1h.
+\]
+In fact, unless all gaps are at least \(H_u\), use just the smallest actual gap in the last sum. Sum over \(u\), use \eqref{invbound}, and divide by \(m\). The result is at most
+\[
+ \frac{U_R}{m}+\frac4{H_0}+
+ \frac{4U_R}{1-\kappa U_R}\left(
+    \alpha H_0+\kappa\left(\frac34+\frac12\log(H_0/2)\right)\right)
+       \le A_1+A_2+A_3 .
+\]
+Here \(\kappa U_R\le1.021/R\). The sums of \(\min(1,H_0^2/h^2)\) and \(\min(1,H_0^2/h^2)/h\) over positive even \(h\) are bounded respectively by \(H_0\) and \(3/4+(1/2)\log(H_0/2)\), by integration of decreasing functions.
+
+This estimate applies with any \(t\ge R\) in place of \(R\). Thus to charge the logarithmic weight above \(\log(Rm)\) for \(u>W\), integrate the estimate with respect to \(dt/t\) on \([R,\infty)\). The three terms contribute \(A_1,2 A_2,A_3+4.25/(4R)\) respectively. Combined with the small \(u\) contribution this gives \eqref{tailbound}.
+
+\section{Comparing the two bounds}
+\subsection{The unbounded range}
+Suppose \(L\ge200\). Then \eqref{sigma} gives \(M\le .39L\) and \(\sigma>.06\exp(.305L)\). Use five intervals in \eqref{middle}, doubling successively from \(x=L/10\) up to \(R=3.2L\), always with \(H=\lfloor x/2\rfloor\). Thus \(H\ge.44x\) and \(H\delta<.001\) since \(m\ge\exp(L/3)\). We have
+\[
+  F\le(\pi/(2\sqrt 2))^4<1.53,\qquad
+  P_H\le((H^2-1)/3)^{1/4}<.76\sqrt H,\qquad I_H,J_H\le1.
+\]
+The second estimate follows from the second moment of the sum of two independent variables of law \(w_h\), each of mean zero and variance \((H^2-1)/6\). It follows that
+\[
+ F Z\le 3.96/x,\qquad FkP\le .84/\sqrt L,\qquad F(Q+E_*+V_*)<.001 .
+\]
+For the middle estimate use \(g=(1-1/\sqrt2)/\sqrt x,\ H\le x/2,\ k=2.4\) and \(T_0\le1/(3.99L)\). For the last inequality use
+\[
+ E_*\le3\exp(-L/3)+20/(3.99L^2),\qquad
+ y\le R,\quad g\le1,\quad S\le.402L,\quad m/b\le\exp(-.61L).
+\]
+The exponential upper bounds multiplied by the indicated powers of \(L\) all decrease here. Adding the five prime counts gives at most
+\[
+     m\left(3.96\frac{10}{L}\frac{31}{16}
+            +4.2/\sqrt L+.005\right)<.69m .
+\]
+Charge each at most \(M+\log R\le.43L\). By the counting argument of Section~\ref{tail}, there are at most \((A_1+A_2+A_3+A_4)m\) primes above \(Rm\) dividing the product. At \(R=3.2L\) the four coefficients are bounded by \(.126,.027,.040,.004\), respectively. For these estimates take \(.99L\le W\le1.6L^2\), relaxing the lower bound in \eqref{sizes}, and evaluate at \(L=200\), since the resulting bounds are constant or decreasing. Charging the latter primes at \(L\) each gives
+\[
+ B(L/10)/m\le(.69\cdot .43+.197)L<L-M-.25-1.002 L/10,
+\]
+contrary to \eqref{demand}.
+
+\subsection{The bounded range}
+It remains to check \(55.8\le L\le200\). Put
+\[
+              d(t)=(t+\log(3.99t))/3,\qquad q=M-d(L).
+\]
+By \eqref{sizes} and \eqref{sigma}, \(0\le q\le\log L+(6.6-\log3.99)/3\). On a rectangle \(u\le L\le v,\ i\le q\le j\) use the endpoint bounds
+\[
+ \begin{aligned}
+ m&\ge m_*=\exp(d(u)+i),\quad uM/L\le V=d(u)+j,\quad
+          m/b\le G=\exp(V-u),\\
+ T_0&\le \exp(-3i)/(3.99u),\qquad S\le 1.6 v \exp(-3i)/3.99,
+           \quad\delta\le1.6u^2/m_*,\\
+ A_*&=.99u\le W\le1.6 v^2=B_*,\qquad
+ 1/\sigma\le\min\left\{\frac{\exp(2V-u)}{.998 A_*},\sqrt G/.06\right\}.
+ \end{aligned}
+\]
+Here \(d(t)/t\) decreases, \(1/3<d'(t)<.34\), and \(S\le WT_0\). For the reciprocal of \(\sigma\) use \(s/m=WA/m^2\) and the lower bound in \eqref{sigma}.
+
+Start at \(x=10\) and repeat \(y=\min(480,x+\lfloor x/10\rfloor)\), with \(H\) the nearest integer to \(x^{3/4}\), then put \(x\leftarrow y\). All 46 intervals have \(y/x\le1.1\), so take \(k=2.28\). On each interval multiply \eqref{middle} by \(V+\log y\), bounding the contribution to \(uB(10)/(Lm)\). Use \eqref{tailbound} at \(R=480\) with \(M\) replaced by \(V\) and \(L\) by \(u\), since \(uM/L\le V\) and \(u/L\le1\). In each expression take the displayed bounds for all parameters. For \(V_{\rm first}\) use the upper bound on \(S\) to check its hypothesis.
+
+The table gives lower bounds for the required \(u-V-.25-1.002\cdot10\) from \eqref{demand} and upper bounds for the two contributions. The last column bounds the difference from below before the other entries are rounded.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\( [u,v]\)&\( [i,j]\)&Required& \(10m<p\le480m\)& \(p>480m\)&Margin\\
+\midrule
+\( [55.8,63]\) & \( [0,.4]\)&24.728&19.985&4.193&.551\\
+\( [55.8,63]\) & \( [.4,1.8]\)&23.328&16.400&3.305&3.623\\
+\( [55.8,63]\) & \( [1.8,6]\)&19.128&13.445&3.210&2.474\\
+\( [63,95]\) & \( [0,1.2]\)&28.687&21.880&5.470&1.339\\
+\( [63,95]\) & \( [1.2,6.4]\)&23.487&15.148&3.513&4.827\\
+\( [95,200]\) & \( [0,7.1]\)&43.984&31.342&12.299&.343\\
+\bottomrule
+\end{tabular}
+\end{center}
+These rectangles cover the full range by evaluating the upper bound for \(q\) at each right endpoint \(v\). Every margin is positive. This contradicts \eqref{demand} in the remaining cases and proves Theorem~\ref{main}.\hfill\(\square\)
+
+\paragraph{Reproducing the computations.}
+Both programs use only the Python standard library and require assertions to be enabled. Run \texttt{uv run spans.py} and \texttt{uv run estimates.py} from the accompanying directory. The latter uses outward rounding on multiples of \(10^{-105}\). All square roots use integer square roots. To enclose \(\exp t\), reduce to \(0\le t\le1/2\), sum through degree 65, bound the remainder by the last term and undo the reduction by squaring and reciprocation. For \(1\le t\le2\) sum 100 terms of \(2\operatorname{arctanh}((t-1)/(t+1))\), bounding the tail by \(3((t-1)/(t+1))^{201}\). Powers of two reduce general logarithms to this range. For the sinc lower bound use the first six terms of the alternating series at \(355H/(226x)\), since \(3.14<\pi<355/113\). The moments use the exact integer convolution of the triangular weights before scaling. The prime-gap table is an external input. Neither program recomputes it.
+
+\begin{thebibliography}{4}
+\bibitem{theta}
+S. Broadbent, H. Kadiri, A. Lumley, N. Ng and K. Wilk.
+\href{https://arxiv.org/pdf/2002.11068}{Sharper bounds for the Chebyshev function \(\theta(x)\)}.
+\emph{Mathematics of Computation} \textbf{90} (2021), 2281--2315.
+\bibitem{kane}
+D. M. Kane.
+\href{https://www.kurims.kyoto-u.ac.jp/EMIS/journals/INTEGERS/papers/f2/f2.pdf}{On the number of ways of writing \(t\) as a product of factorials}.
+\emph{Integers} \textbf{5} (2005), A02.
+\bibitem{distance}
+K. Matom\"aki, M. Radziwi\l{}\l{}, X. Shao, T. Tao and J. Ter\"av\"ainen.
+\href{https://arxiv.org/pdf/2106.03335}{Singmaster's conjecture in the interior of Pascal's triangle}.
+\href{https://doi.org/10.1093/qmath/haac006}{\emph{Quarterly Journal of Mathematics}}.
+Proposition numbering follows arXiv:2106.03335.
+\bibitem{gaps}
+T. Oliveira e Silva, S. Herzog and S. Pardi.
+\href{https://denisevellachemla.eu/empirical-verification-of-the-even-CG.pdf}{Empirical verification of the even Goldbach conjecture and computation of prime gaps up to \(4\cdot10^{18}\)}.
+\emph{Mathematics of Computation} \textbf{83} (2014), 2033--2060.
+\end{thebibliography}
+\end{document}
