@@ -1,0 +1,356 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,top=1.025in,bottom=1.025in,left=1.025in,right=1.025in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173D57}
+\definecolor{accent}{HTML}{106C6B}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={Brian Yu},pdftitle={Separated distances in four dimensions},pdfsubject={DISCRETE GEOMETRY}]{hyperref}
+\usepackage{microtype}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Brian Yu}
+\fancyhead[R]{\small\color{ink}Separated distances in four dimensions}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.8pt}
+\setlength{\emergencystretch}{1.1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}{Claim}
+
+\begin{document}
+\thispagestyle{plain}
+\noindent {\small\sffamily\color{accent}\textbf{DISCRETE GEOMETRY}\hfill PREPRINT\quad 29 DECEMBER 2026}\par
+\vspace{9pt}
+\noindent {\color{ink}\LARGE\bfseries Separated distances on two circles in four dimensions\par}
+\vspace{6pt}
+\noindent {\large Brian Yu}\par
+\vspace{9pt}
+\hrule height .35pt
+\vspace{8pt}
+\noindent\begin{minipage}{\linewidth}\small
+\textbf{Abstract.} We construct \(n\) points in four-dimensional Euclidean space for every sufficiently large \(n\) with pairwise distances separated by more than one and diameter below \(0.849167\,n^2\). The construction uses two orthogonal circular arcs, a cyclic difference set and a logarithmic change of variable. A finite torus approximation aligns the rows of distances between the arcs while preserving their common chord profile. Rounding gives diameter below \(0.997\,n^2\) on the lattice \((\tfrac1{23}\mathbb Z)^4\) with spacing \(1/23\).
+\end{minipage}
+\vspace{7pt}
+\hrule height .35pt
+\vspace{6pt}
+\begin{theorem}\label{thm:main}
+For every sufficiently large integer \(n\) there are \(n\) points in
+\(\mathbb R^4\) of diameter less than \(0.849167\,n^2\). All distances
+exceed one, and distances of distinct unordered pairs differ by more than one.
+\end{theorem}
+
+Erd\H{o}s asked whether such separation forces diameter at least
+\((1-o(1))n^2\) in every fixed dimension \cite{erdos}. Ordering the
+\(\binom{n}{2}\) distances gives the elementary lower bound
+\(\binom{n}{2}\) for \(n\ge3\), since the shortest distance is at least one
+by the triangle inequality. Tripodo \cite{tripodo} obtained the upper bound
+\(0.85182\,n^2\) in dimension five. Theorem~\ref{thm:main} gives a negative
+answer in dimension four and hence in every larger dimension. It leaves
+dimensions two and three undecided.
+
+We use Tripodo's common Singer ruler, orthogonal arcs and interleaving of
+rows of distances. The unperturbed distance between arcs depends on just
+one endpoint. A small movement of the other endpoint encodes its position.
+The challenge is to adjust many row offsets without spending a fifth
+coordinate or disturbing the distances within the arcs.
+
+Two features make this possible. A logarithmic change of variable makes a
+single displacement along a fixed line act as a different phase correction
+on every row in a block. We then allocate residues in proportion to local
+demand along an arc. A close pair of labels would have to use the same
+residue block, so the corresponding endpoints lie in a short common
+interval. Row types repeat only after moving farther than this interval
+allows.
+\section{A bound in terms of the two arcs}
+
+Take \(R,P,\omega>0\) and \(\phi\) with \(-\pi/2<\phi<\phi+\omega/2<\pi/2\), \(\omega/4<\pi/2\). In two orthogonal copies of \(\mathbb R^2\) write
+\[
+ \begin{aligned}
+ U(t)&=R(\cos(\omega t),\sin(\omega t)), &&-1/4\le t\le 1/4,\\
+ Y(v)&=(R\cos\theta,P+R\sin\theta),\quad \theta=\phi+\omega v,
+ &&0\le v\le 1/2.
+ \end{aligned}
+\]
+Let
+\[
+ J(u)=2R\sin(\omega u/2),\quad
+ D(v)=\sqrt{2R^2+P^2+2RP\sin(\phi+\omega v)},\qquad H=D^2/2.
+\]
+The within-arc chord and the between-arc distance are \(J\) and \(D\). Suppose
+\[
+ J'(1/2)>1,\qquad J(1/2)<D(0).
+ \tag{1}
+\]
+Define
+\[
+ \nu=\frac12+\int_0^{1/2}\min(1,2D'(v))\,dv .
+ \tag{2}
+\]
+We will show that every coefficient strictly exceeding \(D(1/2)/\nu^2\) works in place of \(0.849167\) in Theorem~\ref{thm:main}. Here \(D'>0\) throughout. Section 8 gives rational constants satisfying (1) and the desired numerical bound.
+
+It is useful to allow a larger separation for the between-arc distances, which we call mixed lengths. We call distances within either arc native lengths. To make gaps between different mixed lengths exceed a fixed \(\kappa\ge1\), replace \(2D'\) in (2) by \(2D'/\kappa\). The same statement holds with this modified \(\nu\). Native lengths stay within an arbitrarily small fixed error of the common chord profile in Section 6. The main theorem uses \(\kappa=1\).
+
+Fix \(0<\epsilon<10^{-3}\). Constants may depend on \(\epsilon\) and on the fixed arcs. We keep track of which constants must be chosen before the small analytic parameter and which can be chosen afterwards.
+
+Choose a large fixed \(\lambda>0\). Put
+\[
+ a=(\lambda,0),\quad \ell=(0,1/R),\quad g(v)=a\cdot Y(v),
+ \qquad \rho=H'/g=P\omega/\lambda .
+\]
+Require \(G(v)=g(v)/D(v)>2\kappa/\epsilon\) everywhere. The number of fractional shifts at a block starting at \(v_0\) will be
+\[
+ K=\lfloor(1-\epsilon)G(v_0)/\kappa\rfloor
+       \ \ge\ (1-2\epsilon)G(v_0)/\kappa.
+ \tag{3}
+\]
+Write \(K_{\max}=\lceil\max G\rceil\).
+
+\section{The weak integer labels}
+
+For \(\eta>0\) small put
+\[
+ S_0(t)=\ell\cdot U(t)=\sin(\omega t),\quad
+ S_\eta(t)=\frac{\log(1+\eta S_0(t))}{\eta},\qquad
+ F_\eta(z)=\frac{\exp(\eta z)-1}{\eta}.
+\]
+Thus \(F_\eta(S_\eta(t))=S_0(t)\) and
+\[
+       e^{\eta x} F_\eta(s)=F_\eta(x+s)-F_\eta(x).
+ \tag{4}
+\]
+The \(S_\eta\) have uniformly positive derivatives, bounded second derivatives and \(C^1\) difference \(O(\eta)\) from \(S_0\) on the weak arc.
+
+Call the first arc weak and the second strong. Each strong point indexes a row of mixed lengths, one for each weak point. The weak parameters \(t_i\) will be the actual mark locations in the first half, recentered to \([-1/4,1/4)\), with \(k\) denoting the size of the original ruler. Fix the intervals and constants below uniformly for all sufficiently small \(\eta\).
+
+Partition an interval containing the range of \(S_\eta\) into half-open intervals \(I_b\) of common small width \(\Delta>0\), allowing padding at the ends. Choose constants \(d_b>0\) so that \(S_\eta'(t)\ge d_b\) wherever \(S_\eta(t)\in I_b\), and
+\[
+                  \Delta \sum_b d_b^{-1}<1/2+\epsilon/16.
+ \tag{5}
+\]
+Indeed, \(1/S_0'(S_0^{-1}(s))\) has integral \(1/2\) on the range. Extend it continuously by endpoint values. Add at most a few mesh intervals of padding, take upper sums with a small positive slack, then restrict \(\eta\) by uniform convergence. We require the range to lie strictly inside the padded interval.
+
+Set \(\gamma=\epsilon\Delta/(10\rho)\). The clipping rule in Section 3 will ensure that any interval of length \(w\) on the weak side contains at most \(kw+2\gamma m\) marks. Choose an integer \(m\) sufficiently large, and then an integer \(Q\) sufficiently large. Define
+\[
+ L=\lfloor(2-\epsilon)m\Delta\rfloor\ge(2-2\epsilon)m\Delta,\qquad
+ c_b=\left\lceil Q/(m d_b)+2\gamma m\right\rceil,\qquad C=\sum_b c_b .
+\]
+Then \(m\Delta C/Q<1/2+\epsilon/8\), so \(LC\le Q\). Give the intervals \(I_b\) consecutive disjoint blocks of respectively \(c_b\) residues in \(0,\ldots,C-1\).
+
+We can assign distinct integers \(u_i\) with
+\[
+ |u_i-mk S_\eta(t_i)|\le Q,\qquad
+     u_i\bmod Q\text{ in the block for the interval containing }S_\eta(t_i).
+ \tag{6}
+\]
+For each \(b\), group its marks by \(\lfloor mk S_\eta(t_i)/Q\rfloor\). By the derivative bound a group occupies an interval of length at most \(Q/(mkd_b)\), hence contains at most \(c_b\) marks by clipping. Use the given quotient and assign distinct allowed residues to the members. This works for negative targets as well. The numbers \(s_i=u_i/(mk)\) then satisfy
+\[
+               s_i=S_\eta(t_i)+O(1/k),\qquad |s_i|\le2
+ \tag{7}
+\]
+for all sufficiently large \(k\). The constant can depend on \(Q,m\). The order of these labels need not agree with the order of the marks.
+
+\section{The ruler and local density on both arcs}
+
+For a prime \(q\), let \(k=q+1,\ M=k^2-k+1\). Take \(k\) marks in \(\mathbb Z/M\) with all nonzero ordered differences distinct. Singer's construction \cite{singer} identifies the cyclic group with \(\mathbb F_{q^3}^\times/\mathbb F_q^\times\) and uses the projective points in a two-dimensional subspace \(V\). For every nonidentity coset represented by \(x\), \(V\cap xV\) has dimension one, since \(V=xV\) would imply invariance under the full field. This proves the assertion.
+
+Under a uniform random translation an interval count has variance at most its mean. Distinct locations have joint occupancy probability \(1/M\le k^2/M^2\) by the difference property.
+
+Represent the translated marks by integers \(0\le p<M\). Put \(t=p/M-1/4\) in the first half and \(v=p/M-1/2\) in the second. Positive integer gaps of pairs within either half are all distinct, including across the two halves.
+
+On the weak side take target density one, and on the strong side take
+\[
+ f(v)=(1-12\epsilon)\min(1,2D'(v)/\kappa).
+\]
+Denote the target on either side by \(F\). Subdivide each half into half-open bins of width \(\gamma m/k\), truncating the last. Retain at most \(\lfloor k|I|\inf_I F\rfloor\) marks in bin \(I\), filling each cap when possible. An interval of length \(w\) on either side now contains at most \(kw+2\gamma m\) marks by summing the caps of the bins that meet it.
+
+There is one translation retaining at least \(k/2+k\int f-\epsilon k\) marks altogether for large \(k\). Indeed each full bin has mean \(\gamma m+O(1/k)\), and the expected positive shortfall from its cap is at most \(\sqrt{\gamma m+1}+O(1/k)\). The total expected loss, including roundoff and truncated bins, is \(O(k/\sqrt{\gamma m})+o(k)\). The lower sums converge by continuity. Fix \(m\) large enough in Section 2.
+
+Delete the smaller endpoint of every positive gap within either half at most \(\epsilon k\), at total cost at most \(\epsilon k\) by distinctness. Choose \(C_0\) with \(C_0\min H'>5\max g\). Subdivide the strong interval, independently of its bins, into blocks of width \(A m/k\), truncating the last, and delete the first \(C_0m/k\) of each block. Each such deletion meets bins of total length at most \((C_0+2\gamma)m/k\). Fix \(A\) sufficiently large so that the cost is at most \(\epsilon k\) for all large \(k\).
+
+All choices in this section are independent of \(\eta\). Each block contains at most a constant number \(N\) of points. At the left edge \(v_0\) of a block write \(g_0=g(v_0)\), \(H_0=H(v_0)\), and for its strong points in increasing order use
+\[
+ x_j=\frac{k(H(v_j)-H_0)}{m g_0},\qquad r_j=mk x_j .
+ \tag{8}
+\]
+The \(x_j\) lie in a fixed compact interval and distinct ones have a fixed positive minimum separation independent of \(k\). Indeed \(H'>0\) and the gaps in \(v\) exceed \(\epsilon k/M\).
+
+In each block give the rows successive types \((l,t)\), \(0\le l<L,\ 0\le t<K\), cycling through the \(LK\) pairs. \textbf{Two distinct rows with the same type satisfy}
+\[
+                        |x_j-x_{j'}|>(1+\epsilon)\Delta .
+ \tag{9}
+\]
+To prove this, an interval with \(x\)-length at most \((1+\epsilon)\Delta\) has \(v\)-length at most \(((1+\epsilon)\Delta/\rho+o(1))m/k\), uniformly by (8). Its intersected bins include at most
+\[
+ m\big((1+\epsilon)\Delta/\rho+2\gamma+o(1)\big)
+      (1-12\epsilon)\,2D'(v_0)/\kappa
+ < (2-2\epsilon)m\Delta(1-2\epsilon)G(v_0)/\kappa\ \le LK
+\]
+points, with the \(o(1)\) absorbing the uniform variation of \(D'\) on these bins. This uses \(D'=\rho G\). The claimed separation follows.
+
+
+\section{Moving all row phases in a block}
+
+Assign a row of type \((l,t)\) the target \(z_j=lC+t/K\) modulo \(Q\). Fix \(\delta=\epsilon/(20K_{\max})\). Write \(\|u\|_Q=\min_{b\in\mathbb Z}|u-bQ|\). We claim the following.
+
+For any sufficiently small prescribed \(\eta_0>0\), one can choose \textbf{one} \(\eta\in[\eta_0/2,\eta_0]\), discarding whole blocks with at most \(\epsilon k\) points in total, such that each remaining block admits \(0\le B\le B_*\) and a common phase \(z\) with
+\[
+               \|r_j-BF_\eta(x_j)-z-z_j\|_Q<\delta
+               \quad\text{for every row in the block.}
+ \tag{10}
+\]
+Here \(B_*\) is independent of \(k\). The choices of \(B,z\) are separate for each block.
+
+For the proof subtract the first row to eliminate \(z\). In each possible dimension one through \(N-1\), take a continuous nonnegative function on the \(Q\)-periodic torus with positive mean supported in the open \(\delta\)-box around zero. Approximate uniformly by a trigonometric polynomial to less than one quarter of its mean. There are finitely many frequencies. For each nonzero frequency \(h\) in dimension \(b-1\), the function
+\[
+       \eta\longmapsto Q^{-1}\sum_{j=2}^{b} h_j
+                     (F_\eta(x_j)-F_\eta(x_1))
+\]
+is real analytic and not identically zero. Multiplication by \(Q\eta\) gives a linear combination of exponentials at distinct rates. Their independence follows by taking derivatives and using a Vandermonde matrix.
+
+On this fixed parameter interval the relative measure on which the absolute value is less than \(\sigma\) tends to zero as \(\sigma\downarrow0\), uniformly over all allowable tuples. Otherwise take a convergent subsequence of tuples, using boundedness and the positive minimum separation. The functions converge uniformly, and the limiting function has zero set of measure zero. This proves uniformity. Choose \(\sigma>0\) so the union of the bad sets for each tuple occupies less than an \(\epsilon\) fraction of the parameter interval. Averaging the number of points in bad blocks proves that some \(\eta\) requires discarding at most \(\epsilon k\) points. All tuples here were fixed before choosing \(\eta\).
+
+On a remaining block, average the trigonometric polynomial on the line of the desired phase differences, subtracting the target, for \(0\le B\le B_*\). The modulus of the average of each nonconstant character is at most \(1/(\pi B_*\sigma)\). Thus the original nonnegative function has positive average for a sufficiently large fixed \(B_*\), uniformly in all initial phases. Choosing \(z\) for exact equality on the first row gives (10). For singleton blocks take \(B=0\).
+
+Define the real label of a mixed edge by
+\[
+ W_{ij}= r_j+u_i-BF_\eta(x_j).
+\]
+Distinct mixed edges of one block have label separation at least \(1/K-2\delta\). To see this, (10) places each label within \(\delta\) of the translate by \(z\) of a multiple of \(1/K\). If two labels were closer than the asserted separation, these multiples would agree. Reducing modulo one forces the same fractional shift \(t/K\). Reducing the integer part modulo \(Q\) then identifies the same lane \(l\) since \(LC\le Q\). Within that block of \(C\) residues it also identifies the same weak interval \(I_b\).
+
+Within a single row this is impossible for different weak points since the \(u_i\) are distinct integers. For different rows the repeated type gives \(|x_j-x_{j'}|>(1+\epsilon)\Delta\) by (9). Yet \(|u_i-u_{i'}|\le mk\Delta+2Q\) by (6), and both \(BF_\eta(x_j)\) terms are uniformly bounded. The two labels would differ by at least \(mk\epsilon\Delta-O(1)\), a contradiction for large \(k\). This explains why each weak interval needs its own residue block.
+
+\section{Coordinates and mixed lengths}
+
+Let \(\alpha=m/k\). In the two planes take raw coordinates
+\[
+ \begin{aligned}
+ X_i &=\left(U(t_i)-\tfrac12\alpha^2|a|^2\ell S_0(t_i),\ -\alpha a s_i\right),\\
+ Z_j &=\left(\left[\alpha(g(v_j)-g_0)
+          -g_0B e^{\eta x_j}/k^2\right]\ell,\ Y(v_j)\right).
+ \end{aligned}
+ \tag{11}
+\]
+Multiply both by \(k^2\) for the physical points. The first component of \(Z_j\), before dilation, is \(O(k^{-2})\). In what follows \(O_*(\eta)\) means a bound by a constant times \(\eta\) independent of \(\eta_0,B_*\) and \(k\). The \(o(1)\) terms may depend on all fixed choices, including \(B_*\).
+
+By (6) and (7), \(S_0(t_i)=F_\eta(s_i)+O(k^{-1})\), while \(s_i-S_0(t_i)=O_*(\eta)+O(k^{-1})\). Put \(Q_{ij}=k^2|X_i-Z_j|^2/2\). Expansion of (11) gives
+\[
+ \begin{aligned}
+ Q_{ij}={}&k^2H(v_j)+mk g_0 s_i
+  +mk(g(v_j)-g_0)(s_i-S_0(t_i))\\
+ &+\tfrac12m^2 |a|^2(s_i^2-S_0(t_i)^2)
+     +g_0B e^{\eta x_j}F_\eta(s_i)+o(1)\\
+ ={}& k^2 H_0+g_0\left[ W_{ij}
+          + B F_\eta(x_j+s_i)\right]+O_*(\eta)+o(1).
+ \end{aligned}
+ \tag{12}
+\]
+Indeed \(mk(g(v_j)-g_0)\) is bounded independently of \(\eta_0,B_*\). In the term with \(B\) use the exact identity (4), so no error of size \(B_*\eta\) occurs.
+
+Since \(W_{ij}/(mk)=x_j+s_i+O(1/k)\), the physical length \(k\sqrt{2Q_{ij}}\) equals
+\[
+ \Phi(W_{ij})+O_*(\eta)+o(1),\qquad
+ \Phi(w)= k\sqrt{2\left(k^2H_0+
+           g_0\big[w+B F_\eta(w/(mk))\big]\right)} .
+\]
+The square root map here has bounded sensitivity to errors in \(Q_{ij}\) because \(H\) is bounded below. On the whole label interval \(\Phi'(w)=G(v_0)+o(1)\) uniformly. Hence the ideal length separation is at least
+\[
+ (G(v_0)+o(1))(1/K-2\delta)
+      \ \ge\ \kappa(1-\epsilon/10)/(1-\epsilon)+o(1)>\kappa+\epsilon/2
+\]
+for all large \(k\). For two different blocks, the leading \(k^2 H\) terms are separated by at least \(C_0mk\min H'\). The two linear terms cost at most \(4mk\max g\) in total. All other terms in the first line expansion are bounded. Thus mixed lengths in different blocks have separation tending uniformly to infinity.
+
+\section{Native lengths}
+
+The comparison profile for a positive integer gap \(d\) within either half is \(k^2J(d/M)\). Its slope in \(d\) is uniformly greater than one by (1). On the strong side the extra component contributes \(O(1)\) to the physical squared distance. This gives \(o(1)\) length error since \(d>\epsilon k\).
+
+For a weak pair, write \(\nabla\) for the difference in order of increasing mark. By (11) the correction to the physical squared length is
+\[
+ m^2 k^2|a|^2\big((\nabla s)^2-(\nabla S_0)^2\big)
+          + O_m((\nabla S_0)^2).
+ \tag{13}
+\]
+Here the implicit constant includes the fixed vectors \(a,\ell\). Rationalizing the length error divides this by at least \(d\), and replacing \(\nabla S_0\) by \(\nabla S_\eta\) costs \(O_*(\eta)\) after division, by the \(C^1\) estimate. It remains to prove
+\[
+ \frac{k^2}{d}\left|(\nabla s)^2-(\nabla S_\eta)^2\right|=o(1).
+ \tag{14}
+\]
+
+By (7), \(\nabla s=\nabla S_\eta+O(1/k)\), with \(\nabla S_\eta=O(d/M)\). Consequently the left side of (14) is \(O(1/k+1/d)=o(1)\) uniformly as \(d>\epsilon k\). This also controls the change of direction of the chord. Relative to its length, the extra component in the other plane is \(O(1/k+1/d)\). In the original plane the change in the direction vector has relative size \(O(k^{-2})\).
+
+Every native length therefore has physical error \(O_*(\eta)+o(1)\) relative to the same profile. The ruler makes all its arguments distinct. By (1), the largest native length divided by \(k^2\) is strictly below the smallest mixed length divided by \(k^2\) for large \(k\).
+
+
+\section{Order of the choices}
+
+To make the dependencies explicit, fix the arcs and \(\epsilon\), then \(\lambda\), the weak intervals, \(m,Q\) and the constants specifying the strong bins and blocks. These choices control the constants in \(O_*(\eta)\). Choose \(\eta_0\) so small that each such physical length error is below one eighth of \(\min(\epsilon,J'(1/2)-1)\). The phase argument now fixes the upper bound \(B_*\). Take \(k\) large enough for the uniform remaining errors to be below the same tolerance. The integer labels may be assigned after the common \(\eta\) is chosen. All lengths exceed one and all distinct unordered edges have lengths differing by more than one.
+
+There are at least \((\nu-11\epsilon)k\) points eventually. Indeed replacing \(\min(1,2D'/\kappa)\) by \(f\) costs at most \(6\epsilon k\), the clipping shortfall, deletion of small gaps, removal of block boundaries and phase selection together cost at most \(4\epsilon k\), with room for rounding. The maximum distance is at most \((D(1/2)+o(1))k^2\). For any coefficient strictly above \(D(1/2)/\nu^2\), choose \(\epsilon\) sufficiently small. Take \(q\) to be the first prime at least \(n/(\nu-11\epsilon)\). The prime number theorem gives \(k=q+1=(1+o(1))n/(\nu-11\epsilon)\). Retain any \(n\) points. This proves the bound in Section 1.
+
+\section{Numerical certificate}
+
+Use the exact decimals
+\[
+ R=0.49597541,\quad P=0.33548756,\quad
+ \omega=2.475184,\quad \phi=-0.9644666 .
+\]
+Then \(J'(1/2)>1.000000019\) and
+\[
+ \begin{gathered}
+ J(1/2)<0.575385865<0.575385877<D(0)<0.575385879,\\
+ 0.833247796<D(1/2)<0.833247798.
+ \end{gathered}
+\]
+The condition \(D'\ge1/2\) says
+\[
+ 4(RP\omega)^2(1-z^2)\ge 2R^2+P^2+2RP z,
+ \qquad z=\sin(\phi+\omega v).
+\]
+As \(z\) increases, the inequality holds on one interval \([a,b]\). Testing the four endpoints below brackets both roots,
+\[
+ 0.10030517<a<0.10030518,\qquad 0.45704886<b<0.45704887.
+\]
+Also \(D(0.10030517)>0.621332816\) and \(D(0.45704887)<0.812275441\). Thus
+\[
+ \nu=1/2+2(D(a)-D(0))+(b-a)+2(D(1/2)-D(b))
+ >0.99058225
+\]
+and \(0.833247798/(0.99058225)^2<0.849167\). Each trigonometric argument here has modulus below one. The Taylor polynomials through degree 18 with remainder at most \(1/19!\) suffice, using squared comparisons for positive lengths. This proves Theorem~\ref{thm:main}.
+
+\section{A lattice consequence}
+
+\begin{corollary} The points may be taken on \((\frac1{23}\mathbb Z)^4\) with diameter less than \(0.997 n^2\) and the same strict separation.
+
+\end{corollary}
+\begin{proof}
+Dilate by \(1+4/23\) and round each coordinate to the nearest multiple of \(1/23\). Each point moves by at most \(1/23\), hence a distance changes by at most \(2/23\) and a difference of distances by at most \(4/23\). Since \(0.849167\cdot 27/23<0.997\), even after the additive \(2/23\) the diameter meets the claim for all large \(n\).
+\end{proof}
+\paragraph{Reproducibility.}
+The accompanying \texttt{certificate.py} checks the rational inequalities
+in Sections 8 and 9. It uses Taylor enclosures and squared comparisons.
+The proof is asymptotic. In particular the bound on \(B_*\) in Section 4
+can be very large. No practical threshold for \(n\) is claimed.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{erdos}
+T. F. Bloom (ed.), \href{https://www.erdosproblems.com/670}{Erd\H{o}s problem 670}, on separated distances. See also the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/670.lean}{fixed-dimension formulation in Formal Conjectures}.
+\bibitem{singer}
+J. Singer, A theorem in finite projective geometry and some applications to number theory,
+\emph{Trans. Amer. Math. Soc.} \textbf{43} (1938), 377--385.
+\bibitem{tripodo}
+J. Tripodo, \emph{Separated Euclidean distances in five dimensions}, Theorem 1,
+\href{https://hexagonmath.org/2612.00034v1}{Hexagon 2612.00034v1} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
