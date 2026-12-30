@@ -3,15 +3,14 @@
 \usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
 \usepackage[letterpaper,top=1.025in,bottom=1.025in,left=1.025in,right=1.025in,headheight=15pt]{geometry}
 \usepackage{xcolor,fancyhdr}
-\definecolor{ink}{HTML}{173D57}
-\definecolor{accent}{HTML}{106C6B}
-\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
-  pdfauthor={Brian Yu},pdftitle={Quadratic densities for triples},pdfsubject={EXTREMAL COMBINATORICS}]{hyperref}
+\definecolor{linkink}{HTML}{263D52}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+  pdfauthor={Brian Yu},pdftitle={Quadratic Brown–Erdős–Sós densities for triple systems},pdfsubject={EXTREMAL COMBINATORICS}]{hyperref}
 \usepackage{microtype}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{ink}Brian Yu}
-\fancyhead[R]{\small\color{ink}Quadratic densities for triples}
+\fancyhead[L]{\small\scshape Brian Yu}
+\fancyhead[R]{\small\itshape Quadratic densities for triples}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.25pt}
 \setlength{\parindent}{1.2em}
@@ -33,21 +32,21 @@
 \renewcommand{\thefootnote}{\arabic{footnote}}
 \begin{document}
 \thispagestyle{plain}
-\noindent {\small\sffamily\color{accent}\textbf{EXTREMAL COMBINATORICS}\hfill PREPRINT\quad 29 DECEMBER 2026}\par
-\vspace{9pt}
-\noindent {\color{ink}\LARGE\bfseries Quadratic Brown--Erd\H{o}s--S\'os densities\\[2pt] for triple systems\par}
+\begingroup
+\centering
+{\LARGE\bfseries Quadratic Brown--Erd\H{o}s--S\'os densities\\[2pt]for triple systems\par}
+\vspace{10pt}
+{\large\scshape Brian Yu\par}
+\vspace{5pt}
+{\small 29 December 2026\par}
+\vspace{14pt}
+\begin{minipage}{0.92\linewidth}
+\small
+\textsc{Abstract.} We give a proof of the density theorem of Camelo, Wang and Zhao for triple systems in which every \(k\) edges span at least \(k+3\) vertices, for fixed even \(k\ge8\). The coefficient of \(n^2\) in the extremal number is \(3/16\) for \(3\nmid k\) and \(2/11\) for \(k\equiv6\pmod{12}\). For \(12\mid k\) a recurrence gives the exact coefficient, which equals \(31/184\) at \(k=12\) and tends to \(1/6\) along multiples of twelve. The argument uses packings of finite triple systems, counts of pairs in minimal tight sets and finite computations for the upper bounds.
+\end{minipage}\par
+\endgroup
 \vspace{6pt}
-\noindent {\large Brian Yu}\par
-\vspace{9pt}
-\hrule height .35pt
-\vspace{8pt}
-\noindent\begin{minipage}{\linewidth}\small
-\textbf{Abstract.} For each fixed even \(k\ge8\), we determine the limiting maximum number of triples per \(n^2\) on \(n\) vertices when every \(k\) triples span more than \(k+2\) vertices. The value is \(3/16\) for \(3\nmid k\), and \(2/11\) for \(k\equiv6\pmod{12}\). When \(12\mid k\), a recurrence gives the exact density. It starts at \(31/184\) and tends to \(1/6\). We construct finite systems by attaching diamonds along pairs, and bound their efficiency by counting pairs through minimal tight witnesses. Finite computations check the lists of attainable sizes used in the upper bounds.
-\end{minipage}
-\vspace{7pt}
-\hrule height .35pt
-\vspace{6pt}
-\section{The density and the three cases}\label{intro}
+\section{The density theorem}\label{intro}
 
 Let \(f_3(n;v,k)\) be the largest number of distinct triples on \(n\) vertices such that every \(k\) triples span more than \(v\) vertices. The limit
 \[
@@ -82,12 +81,14 @@ For example, the first three multiples of twelve give
 Along multiples of twelve the excess above \(1/6\) is \(\exp(-(k/4)\log k+O(k))\). Thus the even sequence has exactly three accumulation points.
 
 \subsection*{Context}
-The theorem addresses Question~5.1 of Chao, Huang and Liu \cite{chl}. Their work settles the odd case and shows strict excess over \(1/6\) for every even \(k\ge4\). For \(k=8\) we use the known value due to Liu and Wang \cite{lw} and Wu and Peng \cite{wp}, resolving a conjecture of Pikhurko and Sun. The lower bound \(31/184\) at twelve has also been reported \cite{left}. The general Brown--Erd\H{o}s--S\'os problem includes other relations between \(v\) and \(k\).
+Camelo, Wang and Zhao \cite[Theorem~1.1]{cwz} established this formula, answering Question~5.1 of Chao, Huang and Liu \cite{chl}. The rate above is their Corollary~1.2. Our packing constructions in Section~\ref{seeds} agree with those of \cite[Sections~3.1--3.2]{cwz}, including the recursive extension by diamonds of Chao, Huang and Liu. The recurrence in Theorem~\ref{thm} is the inclusion--exclusion recurrence of \cite[Section~3.3]{cwz}. In their notation \(g(i)=M_i\), \(c_i=A_i\) and \(u_i=F(i,1)\) for \(i\ge2\). Since \(F(1,1)=1\), the two normalizations satisfy \(L_{k/4}=2D_k+1\) when \(12\mid k\).
 
-\subsection*{Why twelve occurs}
+Chao, Huang and Liu settled the odd case and showed strict excess over \(1/6\) for every even \(k\ge4\). For \(k=8\) we use the known value due to Liu and Wang \cite{lw} and Wu and Peng \cite{wp}, resolving a conjecture of Pikhurko and Sun. The lower bound \(31/184\) at twelve has also been reported \cite{left}. The general Brown--Erd\H{o}s--S\'os problem includes other relations between \(v\) and \(k\).
+
+\subsection*{Divisibility obstructions}
 A diamond consists of two triples \(xuv,yuv\) with tip pair \(xy\). A single edge \(xyz\) can be combined with this diamond to form a five-vertex configuration of three edges using only eight covered pairs. If many copies share a missing pair, any \(k/3\) copies on that pair span at most \(k+2\) vertices when \(3\mid k\). There is a corresponding obstruction for two diamonds with a common tip pair when \(4\mid k\). When both obstructions apply, the best configuration grows recursively. The recurrence in the theorem counts the diamonds by their dependencies.
 
-\subsection*{Proof map}
+\subsection*{Outline of the proof}
 The lower bounds use a probabilistic construction followed by a packing theorem. The upper bounds count pairs of vertices, starting with the pairs directly covered by triples. A tight set of \(j\) triples on \(j+2\) vertices provides additional pairs that can be counted. If many tight sets use the same pairs, the corresponding incidence graph often has to be a forest. To prove this, we show that a cycle would admit a segment with optional attachments reaching exactly \(k\) triples. This develops the alteration and incidence methods of \cite[Sections 2--3]{chl}.
 
 \begin{center}
@@ -932,6 +933,8 @@ For \(m\ge7\) odd, every main record retains an odd increment. For the transitio
 Run \texttt{uv run spectra.py} and \texttt{uv run ideals.py} in the directory containing the paper, with assertions enabled. The first generates possible increment sets by ordinary set addition. At each size it sorts by the lower bound for the cross count and then by cardinality, retaining records using the dominance rule above. It tests width, the smaller independent choices and the periodic-word exclusions. The second program compares the recurrence with an explicit generation of all 41,715 diamonds at \(h=6\) and checks the losses associated with each. The arguments extending the bounds beyond the finite ranges are given in the text.
 
 \begin{thebibliography}{9}
+\bibitem{cwz} C. Camelo, Y. Wang and X. Zhao.
+\href{https://arxiv.org/abs/2612.44353v1}{The \((k+2,k)\)-problem of Brown, Erd\H{o}s and S\'os for even \(k\)}. arXiv:2612.44353v1, 28 December 2026.
 \bibitem{chl} T.-W. Chao, X. Huang and H. Liu.
 \href{https://arxiv.org/abs/2609.38115}{Asymptotics of the Brown--Erd\H{o}s--S\'os problem at integer exponents}. arXiv:2609.38115.
 \bibitem{dp} M. Delcourt and L. Postle.

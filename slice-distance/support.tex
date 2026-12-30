@@ -3,15 +3,14 @@
 \usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
 \usepackage[letterpaper,top=1.025in,bottom=1.025in,left=1.025in,right=1.025in,headheight=15pt]{geometry}
 \usepackage{xcolor,fancyhdr}
-\definecolor{ink}{HTML}{173D57}
-\definecolor{accent}{HTML}{106C6B}
-\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+\definecolor{linkink}{HTML}{263D52}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
   pdfauthor={Brian Yu},pdftitle={Minimum support on slices and multislices},pdfsubject={ALGEBRAIC COMBINATORICS}]{hyperref}
 \usepackage{microtype}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{ink}Brian Yu}
-\fancyhead[R]{\small\color{ink}Minimum support on slices and multislices}
+\fancyhead[L]{\small\scshape Brian Yu}
+\fancyhead[R]{\small\itshape Minimum support on slices and multislices}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.25pt}
 \setlength{\parindent}{1.2em}
@@ -29,29 +28,27 @@
 
 \begin{document}
 \thispagestyle{plain}
-\noindent {\small\sffamily\color{accent}\textbf{ALGEBRAIC COMBINATORICS}\hfill PREPRINT\quad 29 DECEMBER 2026}\par
-\vspace{9pt}
-\noindent {\color{ink}\LARGE\bfseries Minimum support on slices and multislices\par}
+\begingroup
+\centering
+{\LARGE\bfseries Minimum support on slices and multislices\par}
+\vspace{10pt}
+{\large\scshape Brian Yu\par}
+\vspace{5pt}
+{\small 29 December 2026\par}
+\vspace{14pt}
+\begin{minipage}{0.92\linewidth}
+\small
+\textsc{Abstract.} We determine the minimum support of a nonzero polynomial function with coefficients in an abelian group on a binary slice in every degree. For multislices with at least three symbols we obtain the minimum through the least symbol multiplicity. We classify the extremizers in both settings. Applied to subset inclusion matrices, the binary result gives the exact row-deletion threshold for rank loss over every field off the middle layer. On the middle layer we characterize when the smaller bound is attained, answering a question of Plaza and Xiang.
+\end{minipage}\par
+\endgroup
 \vspace{6pt}
-\noindent {\large Brian Yu}\par
-\vspace{9pt}
-\hrule height .35pt
-\vspace{8pt}
-\noindent\begin{minipage}{\linewidth}\small
-\textbf{Abstract.} We determine the least support of a nonzero polynomial with coefficients in any abelian group on a binary slice, in every degree. On words with at least three symbols we obtain the exact minimum through the smallest symbol count. We classify all equality cases. As a consequence, we give the sharp one-rank deletion threshold for subset inclusion matrices off the middle layer over every field, and a criterion for attaining the smaller bound on the middle layer. This answers the subset question of Plaza and Xiang.
-\end{minipage}
-\vspace{7pt}
-\hrule height .35pt
-\vspace{6pt}
-\section{Two support theorems}
+\section{Minimum support and equality cases}
 
-Take a word uniformly at random among the words with prescribed symbol
-counts. A simple way to make a low-degree function rarely nonzero is to
-require the least frequent symbol at several specified sites. Is there a
-better way? We show that there is one exception to the predicted minimum
-in the range \(1\le d< m\), where \(m\) is the smallest multiplicity.
-It occurs for a binary alphabet with equal counts. In that case one
-can use \(d+1\) sites, testing if their bits agree.
+Consider the set of words with prescribed symbol counts, the smallest
+of which is \(m\). For \(1\le d<m\), prescribing a symbol of multiplicity
+\(m\) at \(d\) sites gives a degree-\(d\) indicator of minimum support
+except on a balanced binary slice. There the minimum is attained by
+a signed sum of the two constant patterns on \(d+1\) sites.
 
 Let \(G\ne0\) be an abelian group. A polynomial of degree at most \(d\)
 on a set of words is a sum of terms \(g\,\mathbf1_E\), where \(g\in G\)

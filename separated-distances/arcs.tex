@@ -3,15 +3,14 @@
 \usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
 \usepackage[letterpaper,top=1.025in,bottom=1.025in,left=1.025in,right=1.025in,headheight=15pt]{geometry}
 \usepackage{xcolor,fancyhdr}
-\definecolor{ink}{HTML}{173D57}
-\definecolor{accent}{HTML}{106C6B}
-\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+\definecolor{linkink}{HTML}{263D52}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
   pdfauthor={Brian Yu},pdftitle={Separated distances in four dimensions},pdfsubject={DISCRETE GEOMETRY}]{hyperref}
 \usepackage{microtype}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{ink}Brian Yu}
-\fancyhead[R]{\small\color{ink}Separated distances in four dimensions}
+\fancyhead[L]{\small\scshape Brian Yu}
+\fancyhead[R]{\small\itshape Separated distances in four dimensions}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.25pt}
 \setlength{\parindent}{1.2em}
@@ -29,19 +28,19 @@
 
 \begin{document}
 \thispagestyle{plain}
-\noindent {\small\sffamily\color{accent}\textbf{DISCRETE GEOMETRY}\hfill PREPRINT\quad 29 DECEMBER 2026}\par
-\vspace{9pt}
-\noindent {\color{ink}\LARGE\bfseries Separated distances on two circles in four dimensions\par}
-\vspace{6pt}
-\noindent {\large Brian Yu}\par
-\vspace{9pt}
-\hrule height .35pt
-\vspace{8pt}
-\noindent\begin{minipage}{\linewidth}\small
-\textbf{Abstract.} We construct \(n\) points in four-dimensional Euclidean space for every sufficiently large \(n\) with pairwise distances separated by more than one and diameter below \(0.849167\,n^2\). The construction uses two orthogonal circular arcs, a cyclic difference set and a logarithmic change of variable. A finite torus approximation aligns the rows of distances between the arcs while preserving their common chord profile. Rounding gives diameter below \(0.997\,n^2\) on the lattice \((\tfrac1{23}\mathbb Z)^4\) with spacing \(1/23\).
-\end{minipage}
-\vspace{7pt}
-\hrule height .35pt
+\begingroup
+\centering
+{\LARGE\bfseries Separated distances in four dimensions\par}
+\vspace{10pt}
+{\large\scshape Brian Yu\par}
+\vspace{5pt}
+{\small 29 December 2026\par}
+\vspace{14pt}
+\begin{minipage}{0.92\linewidth}
+\small
+\textsc{Abstract.} For every sufficiently large \(n\), we construct \(n\) points in \(\mathbb R^4\) of diameter less than \(0.849167\,n^2\) whose pairwise distances differ from one another by more than one. This reduces the dimension of Tripodo's counterexample to Erd\H{o}s problem~670 from five to four. The construction perturbs two circular arcs in orthogonal planes. A logarithmic change of variable permits simultaneous approximation of the distances between the arcs while preserving the separation of the chords within them. Rounding gives diameter below \(0.997\,n^2\) on \((\tfrac1{23}\mathbb Z)^4\).
+\end{minipage}\par
+\endgroup
 \vspace{6pt}
 \begin{theorem}\label{thm:main}
 For every sufficiently large integer \(n\) there are \(n\) points in

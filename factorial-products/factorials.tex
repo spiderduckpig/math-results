@@ -3,15 +3,14 @@
 \usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
 \usepackage[letterpaper,top=1.025in,bottom=1.025in,left=1.025in,right=1.025in,headheight=15pt]{geometry}
 \usepackage{xcolor,fancyhdr}
-\definecolor{ink}{HTML}{173D57}
-\definecolor{accent}{HTML}{106C6B}
-\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+\definecolor{linkink}{HTML}{263D52}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
   pdfauthor={Brian Yu},pdftitle={Products of two factorials},pdfsubject={NUMBER THEORY}]{hyperref}
 \usepackage{microtype}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{ink}Brian Yu}
-\fancyhead[R]{\small\color{ink}Products of two factorials}
+\fancyhead[L]{\small\scshape Brian Yu}
+\fancyhead[R]{\small\itshape Products of two factorials}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.25pt}
 \setlength{\parindent}{1.2em}
@@ -29,21 +28,21 @@
 
 \begin{document}
 \thispagestyle{plain}
-\noindent {\small\sffamily\color{accent}\textbf{NUMBER THEORY}\hfill PREPRINT\quad 29 DECEMBER 2026}\par
-\vspace{9pt}
-\noindent {\color{ink}\LARGE\bfseries How many pairs of factorials have the same product?\par}
+\begingroup
+\centering
+{\LARGE\bfseries Products of two factorials\par}
+\vspace{10pt}
+{\large\scshape Brian Yu\par}
+\vspace{5pt}
+{\small 29 December 2026\par}
+\vspace{14pt}
+\begin{minipage}{0.92\linewidth}
+\small
+\textsc{Abstract.} Every positive integer has at most two representations as \(x!y!\) with \(1\le x\le y\). This settles three conjectures of Kane. For ordered positive indices, the maximum and the limit superior of the number of representations are both four. Allowing zero raises the maximum to six. The proof combines a determinant estimate for two disjoint intervals with bounds on the large prime factors of their common product and a finite computation.
+\end{minipage}\par
+\endgroup
 \vspace{6pt}
-\noindent {\large Brian Yu}\par
-\vspace{9pt}
-\hrule height .35pt
-\vspace{8pt}
-\noindent\begin{minipage}{\linewidth}\small
-\textbf{Abstract.} We give a computer-assisted proof that a positive integer has at most two representations \(x!y!\) with \(1\le x\le y\). This gives the three extrema conjectured by Kane. The maximum and limit superior for ordered positive pairs are both four, and the maximum allowing zero is six. A hypothetical third pair forces a determinant inequality on two disjoint intervals. We then compare the total weight of large prime divisors required by their common product with upper bounds from reciprocal sums and the spacing of divisors.
-\end{minipage}
-\vspace{7pt}
-\hrule height .35pt
-\vspace{6pt}
-\section{Three questions about factorials}
+\section{Kane's conjectures}
 
 For a positive integer \(T\), let \(N_+(T)\) count ordered pairs \((x,y)\) of positive integers with \(x!y!=T\), and let \(N_0(T)\) allow zero as an index. Kane \cite{kane} proved that \(\limsup_{T\to\infty} N_0(T)=6\). His three conjectures concern the maximum of \(N_0\) and both the limit superior and the maximum of \(N_+\).
 
@@ -230,7 +229,7 @@ Thus \(s/b\le(8/7)1.58L^2(5b)^{-1/3}<.0013\) and \(m/b\le\sqrt{(8/7)1.58}\,L/\sq
   .999D(L+\log .998)\le W\le (m/r)DL/.998.
 \] Also \(S=WA/m^3\le WT_0\) and \(D/(2s)\le D/(2m)\). All exponential versus polynomial comparisons here and below hold at \(L=42.8\) and strengthen thereafter unless stated otherwise.
 
-\subsection{How many common primes are needed?}
+\subsection{A lower bound for the common prime weight}
 For any \(x\ge1\) let \(B(x)\) be the sum of \(\log p\) over \emph{distinct} primes \(p>xm\) dividing the common product. We need
 \begin{equation}\label{demand}
                  B(x)/m> L-M-.25-1.002x .
@@ -494,7 +493,7 @@ S. Broadbent, H. Kadiri, A. Lumley, N. Ng and K. Wilk.
 \emph{Mathematics of Computation} \textbf{90} (2021), 2281--2315.
 \bibitem{kane}
 D. M. Kane.
-\href{https://www.kurims.kyoto-u.ac.jp/EMIS/journals/INTEGERS/papers/f2/f2.pdf}{On the number of ways of writing \(t\) as a product of factorials}.
+\href{https://math.colgate.edu/~integers/f2/f2.pdf}{On the number of ways of writing \(t\) as a product of factorials}.
 \emph{Integers} \textbf{5} (2005), A02.
 \bibitem{distance}
 K. Matom\"aki, M. Radziwi\l{}\l{}, X. Shao, T. Tao and J. Ter\"av\"ainen.

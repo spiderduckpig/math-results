@@ -3,15 +3,14 @@
 \usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
 \usepackage[letterpaper,top=1.04in,bottom=1.04in,left=1.04in,right=1.04in,headheight=15pt]{geometry}
 \usepackage{xcolor,fancyhdr}
-\definecolor{ink}{HTML}{173D57}
-\definecolor{accent}{HTML}{106C6B}
-\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+\definecolor{linkink}{HTML}{263D52}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
   pdfauthor={Brian Yu},pdftitle={Sparse sums of dilates in prime fields},pdfsubject={ADDITIVE COMBINATORICS}]{hyperref}
 \usepackage{microtype}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{ink}Brian Yu}
-\fancyhead[R]{\small\color{ink}Sparse sums of dilates in prime fields}
+\fancyhead[L]{\small\scshape Brian Yu}
+\fancyhead[R]{\small\itshape Sparse sums of dilates in prime fields}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.25pt}
 \setlength{\parindent}{1.2em}
@@ -44,21 +43,21 @@
 \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
 \thispagestyle{plain}
-\noindent {\small\sffamily\color{accent}\textbf{ADDITIVE COMBINATORICS}\hfill PREPRINT\quad 29 DECEMBER 2026}\par
-\vspace{9pt}
-\noindent {\color{ink}\LARGE\bfseries Sparse sums of dilates in prime fields\par}
+\begingroup
+\centering
+{\LARGE\bfseries Sparse sums of dilates in prime fields\par}
+\vspace{10pt}
+{\large\scshape Brian Yu\par}
+\vspace{5pt}
+{\small 29 December 2026\par}
+\vspace{14pt}
+\begin{minipage}{0.92\linewidth}
+\small
+\textsc{Abstract.} Let \(A\subset\mathbb F_p\) with \(|A|\to\infty\) and \(|A|=o(p)\). If \(|A+\lambda A|=O(|A|)\), the multiplier \(\lambda\) satisfies one of finitely many nonzero integer polynomials modulo \(p\). For fixed algebraic coefficients we prove an exact transfer theorem between characteristic zero and prime fields that preserves all coincidences of weighted sums. For a fixed number of summands the minimum expansion ratio, whenever bounded, equals the least Conlon--Lim constant of a simultaneous algebraic lift up to \(o(1)\). If \(\lambda\) eventually avoids each fixed rational, the two smallest limiting minima for \(A+A+\lambda A\) are \(9\) and \(5+2\sqrt5\).
+\end{minipage}\par
+\endgroup
 \vspace{6pt}
-\noindent {\large Brian Yu}\par
-\vspace{9pt}
-\hrule height .35pt
-\vspace{8pt}
-\noindent\begin{minipage}{\linewidth}\small
-\textbf{Abstract.} Let \(A\subset\mathbb F_p\) grow in size with \(|A|=o(p)\). We prove that \(|A+\lambda A|=O(|A|)\) forces the varying multiplier \(\lambda\) to satisfy one of finitely many nonzero integer polynomials of bounded degree and height, modulo \(p\). For a fixed algebraic tuple we obtain an exact transfer in both directions between characteristic zero and the prime field, preserving all the weighted sum equalities. For any fixed number of summands we determine the bounded part of the minimum expansion factor, uniformly over all tuples of multipliers. It is the least Conlon--Lim constant of an algebraic lift of the tuple, up to \(o(1)\). In particular, if \(\lambda\) avoids every fixed rational then \(A+A+\lambda A\) has size at least \((9-o(1))|A|\). We determine the cases of equality to first order and the next sharp threshold.
-\end{minipage}
-\vspace{7pt}
-\hrule height .35pt
-\vspace{6pt}
-\section{The question and results}
+\section{Notation and main results}
 Fix \(r\ge2\). Let \(p\) run through primes. For a tuple \(\la=(1,\lambda_1,\ldots,\lambda_{r-1})\) with all entries nonzero in \(\Fp\) put
 \[
  S_{\la}(A)=A+\lambda_1 A+\cdots+\lambda_{r-1} A,\qquad

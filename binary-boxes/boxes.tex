@@ -3,15 +3,14 @@
 \usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
 \usepackage[letterpaper,top=1.02in,bottom=1.02in,left=1.02in,right=1.02in,headheight=15pt]{geometry}
 \usepackage{xcolor,fancyhdr}
-\definecolor{ink}{HTML}{173D57}
-\definecolor{accent}{HTML}{106C6B}
-\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
-  pdfauthor={Brian Yu},pdftitle={A box-free two-coloring of side 34},pdfsubject={EXTREMAL COMBINATORICS}]{hyperref}
+\definecolor{linkink}{HTML}{263D52}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+  pdfauthor={Brian Yu},pdftitle={A two-coloring of the four-dimensional grid of side 34},pdfsubject={EXTREMAL COMBINATORICS}]{hyperref}
 \usepackage{microtype}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{ink}Brian Yu}
-\fancyhead[R]{\small\color{ink}A box-free two-coloring of side 34}
+\fancyhead[L]{\small\scshape Brian Yu}
+\fancyhead[R]{\small\itshape A box-free two-coloring of side 34}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.25pt}
 \setlength{\parindent}{1.2em}
@@ -29,19 +28,19 @@
 
 \begin{document}
 \thispagestyle{plain}
-\noindent {\small\sffamily\color{accent}\textbf{EXTREMAL COMBINATORICS}\hfill PREPRINT\quad 29 DECEMBER 2026}\par
-\vspace{9pt}
-\noindent {\color{ink}\LARGE\bfseries A two-coloring of the four-dimensional grid of side 34\par}
-\vspace{6pt}
-\noindent {\large Brian Yu}\par
-\vspace{9pt}
-\hrule height .35pt
-\vspace{8pt}
-\noindent\begin{minipage}{\linewidth}\small
-\textbf{Abstract.} We partition \([34]^4\) into two sets of \(668\,168\) cells each, neither containing the product of four two-element sets. This gives \(R_4(2)\ge35\). The construction extends the coloring of Menezes on \([32]^4\) by two symbols on each axis. A separate modification gives a single box-free set of \(668\,230\) cells on the same grid.
-\end{minipage}
-\vspace{7pt}
-\hrule height .35pt
+\begingroup
+\centering
+{\LARGE\bfseries A two-coloring of the four-dimensional grid of side 34\par}
+\vspace{10pt}
+{\large\scshape Brian Yu\par}
+\vspace{5pt}
+{\small 29 December 2026\par}
+\vspace{14pt}
+\begin{minipage}{0.92\linewidth}
+\small
+\textsc{Abstract.} We extend Menezes's two-coloring of \([32]^4\) to \([34]^4\) without introducing a monochromatic Cartesian product of four two-element sets. This raises the lower bound for \(R_4(2)\) from \(33\) to \(35\). Both color classes have size \(668\,168\). A modification of one class gives a box-free set of size \(668\,230\) on the same grid.
+\end{minipage}\par
+\endgroup
 \vspace{6pt}
 \section{The construction}
 
