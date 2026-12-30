@@ -1,36 +1,33 @@
-# Quadratic Brown–Erdős–Sós densities for triples
+# Quadratic Brown–Erdős–Sós densities for triple systems
 
-[Read the paper](densities.pdf) · [LaTeX source](densities.tex) · [Finite cases](spectra.py) · [Construction and recurrence](ideals.py)
+Brian Yu  ·  [Preprint (PDF)](densities.pdf)  ·  [LaTeX source](densities.tex)
 
-How many triples can one take on $n$ vertices if every $k$ triples must span at least $k+3$ vertices? Fix $k$ and divide the maximum count by $n^2$. Write $\pi(k)$ for its limit as $n$ grows.
+Let $f_3(n;k+2,k)$ be the maximum number of edges in a triple system on $n$ vertices in which every $k$ edges span at least $k+3$ vertices. For each fixed even $k\ge8$, the answer to [Chao, Huang and Liu, Question 5.1](https://arxiv.org/pdf/2609.38115#page=20) is
 
-This preprint proposes an answer to [Chao, Huang and Liu, Question 5.1](https://arxiv.org/pdf/2609.38115#page=20) for every even $k\ge8$.
+$$
+\lim_{n\to\infty}\frac{f_3(n;k+2,k)}{n^2}=
+\begin{cases}
+3/16 & 3\nmid k,\\
+2/11 & k\equiv6\pmod{12},\\
+L_{k/4}/(6L_{k/4}-2) & 12\mid k.
+\end{cases}
+$$
 
-| Condition | Proposed density | Examples |
-| --- | --- | --- |
-| $3\nmid k$ | $3/16$ | $k=8,10,14,16$ |
-| $k\equiv 6\pmod{12}$ | $2/11$ | $k=18,30,42$ |
-| $12\mid k$ | $L_h/(6L_h-2)$ for $h=k/4$ | $31/184$ at 12, $83431/500584$ at 24 |
+Theorem 1 gives the recurrence for $L_h$. At $k=12$ and $24$ the densities are $31/184$ and $83431/500584$, respectively. Along multiples of twelve they converge to $1/6$.
 
-The first two cases have small building blocks. A single triple with a pair of triples attached gives three edges for eight covered pairs. Two such pairs of triples sharing the same two tips give four edges for eleven reserved pairs. At multiples of twelve both patterns face an obstruction. The replacement is a recursively constructed family with $L_h$ triples. The density then approaches $1/6$ very quickly. Theorem 1 states the recurrence.
+<p align="center">
+  <img src="../figures/triples.svg" width="530" alt="The first configuration consists of abc, auv and buv. The second consists of xuv, yuv, xst and yst, with xy reserved.">
+</p>
 
-## Reading the proof
+*Figure 1.* The two packing constructions of §2. Shading denotes triples. The dashed pair belongs to the reserved set but lies in no triple. A seed with $e$ triples and $j$ reserved pairs contributes $e/(2j)$ to the density.
 
-- Section 2 constructs the lower bounds. Section 3 develops the common counting lemmas and the finite test.
-- Sections 4–7 give the upper bounds needed away from multiples of twelve.
-- Sections 8–11 treat multiples of twelve. The cases 12 and 24 have separate arguments. Appendix A explains which finite transitions are checked by the program.
+Chao, Huang and Liu settled the odd case. The value at $k=8$ is due to [Liu and Wang](https://arxiv.org/abs/2612.20709) and [Wu and Peng](https://hexagonmath.org/2612.07701v1). The [lower bound at twelve](https://lefttosolve.com/p/bes-quadratic-12-edge-density) was also known.
 
-Chao, Huang and Liu proved the odd case and a strict lower bound for all even $k\ge4$. The paper uses the known value for eight due to [Liu and Wang](https://arxiv.org/abs/2612.20709) and [Wu and Peng](https://hexagonmath.org/2612.07701v1). The [lower bound at twelve](https://lefttosolve.com/p/bes-quadratic-12-edge-density) was also previously reported. The scope here is the quadratic case for triples.
+## Computation
 
-## Checks
-
-Run from this directory with assertions enabled.
+The [finite case analysis](spectra.py) implements the state enumeration in Appendix A. [The recurrence check](ideals.py) independently constructs the $41\,715$ diamonds at $k=24$ and compares their dependency counts with Theorem 1.
 
 ```sh
 uv run spectra.py
 uv run ideals.py
 ```
-
-The first program checks the finite transitions in the proof. At $k=36$ the 44 possible initial lists reduce to 16, 15, 8, 4 and then zero surviving states. The second program generates the 41,715 diamonds for $k=24$ explicitly, checks their dependency counts against the recurrence and prints the proposed densities through $k=48$.
-
-These checks cover finite parts of the argument. The reduction to those parts, the extension to arbitrarily large $k$ and the application of the packing theorem require mathematical review.

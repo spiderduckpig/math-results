@@ -1,31 +1,36 @@
 # Minimum support on slices and multislices
 
-Brian Yu · 29 December 2026 · [Paper](support.pdf) · [LaTeX](support.tex) · [Small-case verification](check.py)
+Brian Yu  ·  [Preprint (PDF)](support.pdf)  ·  [LaTeX source](support.tex)
 
-Choose a word uniformly from all words with fixed symbol counts. How rarely can a nonzero polynomial of degree at most $d$ be nonzero? Coefficients may come from any abelian group. Support means the set of words on which the function is nonzero.
+Let $\Omega$ consist of the words of length $n$ with prescribed positive symbol counts, and write $m$ for the least count. For polynomials of degree at most $d$ with coefficients in any nontrivial abelian group, the paper determines the minimum nonzero support and classifies the minimizers.
 
-## Results
+For two symbols the minimum is
 
-Let $n$ be the length, $m$ the least positive symbol count, and $(a)_d$ the falling factorial.
+$$
+D(n,m,d)=
+\begin{cases}
+1 & d\ge m,\\
+\binom{n-d}{m-d} & d\lt m,\ n>2m,\\
+2\binom{n-d-1}{m-d-1} & d\lt m,\ n=2m.
+\end{cases}
+$$
 
-* **Two symbols.** For $d<m$ and unequal counts, the smallest support has size $\binom{n-d}{m-d}$. With equal counts it has size $2\binom{n-d-1}{m-d-1}$. For $d\ge m$ one word suffices.
-* **Three or more symbols.** For $d\le m$, the smallest support is a fraction $(m)_d/(n)_d$ of the words, even when several symbols tie for least frequent. For $n\ge4$ and positive $d$ in this range, equality requires prescribing one least frequent symbol at $d$ fixed sites. The paper classifies all minimizers, including the exceptional permutations of three letters.
-* **Subset inclusion matrices.** In the matrix of $r$-sets versus $s$-sets, $0\le s<r\le n/2$, the fewest row deletions that lower rank over any field is $\binom{n-s}{r-s}$ when $n>2r$. Section 5 gives the smaller sharp threshold at $n=2r$ in characteristic zero and a criterion for it to hold over other fields.
+For at least three symbols and $0\le d\le m$ the minimum is $|\Omega|(m)_d/(n)_d$, where $(a)_d$ denotes a falling factorial.
 
-A useful small example is the incidence matrix of the six pairs of four points against the four points. Over the rationals its rank drops from four to three when the rows for the two disjoint pairs $12$ and $34$ are deleted. The four remaining rows annihilate $(1,1,-1,-1)$. This gives a negative answer on the boundary to the [subset question of Plaza and Xiang](https://arxiv.org/pdf/1612.08124#page=16).
+<p align="center">
+  <img src="../figures/slices.svg" width="575" alt="Two disjoint edges on four vertices, a disjoint edge and triangle on five vertices, and a four-edge star on five vertices.">
+</p>
 
-## What to check
+*Figure 1.* Minimum supports in degree one on words of weight two. Each pair of sites represents a word. The two inequivalent minimizers on five sites both have support four.
 
-The arguments are written proofs. The binary results use disjoint swaps and restrictions in Sections 2–4. The multislice proof in Sections 6–8 takes a maximal family of swaps with nonzero alternating sum. Removing all but one swap reduces the problem to the differences of a degree-one function, forcing a collection of nonzero differences to occur together.
+## Inclusion matrices
 
-Run from the repository root with assertions enabled.
+For the inclusion matrix of $r$-sets versus $s$-sets, $0\le s\lt r\le n/2$, the minimum number of row deletions that lowers the rank is $\binom{n-s}{r-s}$ over every field when $n>2r$. At $n=2r$ it is $2\binom{2r-s-1}{r-s-1}$ in characteristic zero. Theorem 4 characterizes the fields for which the latter formula holds. This resolves the [subset question of Plaza and Xiang](https://arxiv.org/pdf/1612.08124#page=16).
+
+## Computation
+
+The [finite checks](check.py) test the support formulas and equality cases over the fields of orders 2, 3 and 5. They also verify the rank drop over $\mathbb Q$ for the two disjoint edges in Figure 1.
 
 ```sh
-uv run slice-distance/check.py
+uv run check.py
 ```
-
-The script tests the minimum and its equality cases using coordinate symmetry and linear algebra over the fields of orders 2, 3 and 5. On selected slices it generates the space directly from the swap conditions as a cross-check. It also computes the rational ranks in the four-point example. These finite tests are supplementary.
-
-The general case above the smallest multiplicity for three or more symbols, and the balanced matrix threshold when the criterion in Theorem 4 fails, are outside the results here.
-
-For context see [Amireddy, Behera, Srinivasan and Sudan](https://arxiv.org/abs/2507.03193) on polynomial distance and [Grosu, Person and Szabó](https://arxiv.org/abs/1306.2197) on inclusion matrices. To rebuild the paper, run `tectonic slice-distance/support.tex`.

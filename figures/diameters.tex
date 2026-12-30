@@ -1,0 +1,75 @@
+\documentclass{article}
+\usepackage{lmodern,amsmath,tikz}
+\usepackage[paperwidth=420bp,paperheight=146bp,margin=0bp]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,line cap=round,line join=round]
+\path[use as bounding box,fill=white] (0,0) rectangle (420,146);
+% Coordinates at diameter two, translated to centre the bounding boxes.
+% Numerical evaluation of the even configurations follows maximum.py and
+% value_even.py at erdos-1045, revision 651f846561407ae222c2a322118adcc54b97982e.
+\tikzset{hull/.style={black!45,line width=.42bp},
+         diameter/.style={black,line width=.64bp},
+         leaf/.style={draw=black,fill=white,line width=.78bp}}
+
+\begin{scope}[shift={(72,82)}]
+  \begin{scope}[x=52.5bp,y=52.5bp]
+    \coordinate (v0) at (0,0.974927912);
+    \coordinate (v1) at (-0.801937736,0.588735053);
+    \coordinate (v2) at (-1,-0.279032425);
+    \coordinate (v3) at (-0.445041868,-0.974927912);
+    \coordinate (v4) at (0.445041868,-0.974927912);
+    \coordinate (v5) at (1,-0.279032425);
+    \coordinate (v6) at (0.801937736,0.588735053);
+    \draw[hull] (v0) -- (v1) -- (v2) -- (v3) -- (v4) -- (v5) -- (v6) -- cycle;
+    \foreach \i/\j in {0/3,0/4,1/4,1/5,2/5,2/6,3/6}
+      \draw[diameter] (v\i) -- (v\j);
+    \foreach \i in {0,1,2,3,4,5,6} \fill (v\i) circle[radius=1.88bp];
+  \end{scope}
+  \node at (0,-70) {$n=7$};
+\end{scope}
+
+\begin{scope}[shift={(210,82)}]
+  \begin{scope}[x=52.5bp,y=52.5bp]
+    \coordinate (v0) at (0,1);
+    \coordinate (v1) at (-0.842987071,0.813662813);
+    \coordinate (v2) at (-1,0.036875419);
+    \coordinate (v3) at (-0.592301659,-0.579156724);
+    \coordinate (v4) at (0,-1);
+    \coordinate (v5) at (0.592301659,-0.579156724);
+    \coordinate (v6) at (1,0.036875419);
+    \coordinate (v7) at (0.842987071,0.813662813);
+    \draw[hull] (v0) -- (v1) -- (v2) -- (v3) -- (v4) -- (v5) -- (v6) -- (v7) -- cycle;
+    \foreach \i/\j in {0/4,1/4,1/5,1/6,2/6,2/7,3/7,4/7}
+      \draw[diameter] (v\i) -- (v\j);
+    \foreach \i in {1,2,4,6,7} \fill (v\i) circle[radius=1.88bp];
+    \foreach \i in {0,3,5} \filldraw[leaf] (v\i) circle[radius=2.13bp];
+  \end{scope}
+  \node at (0,-70) {$n=8$};
+\end{scope}
+
+\begin{scope}[shift={(348,82)}]
+  \begin{scope}[x=52.5bp,y=52.5bp]
+    \coordinate (v0) at (0,1);
+    \coordinate (v1) at (-0.517558619,0.931872945);
+    \coordinate (v2) at (-0.931830357,0.613977522);
+    \coordinate (v3) at (-1,0.096259962);
+    \coordinate (v4) at (-0.800220451,-0.386022478);
+    \coordinate (v5) at (-0.482441381,-0.800177863);
+    \coordinate (v6) at (0,-1);
+    \coordinate (v7) at (0.482441381,-0.800177863);
+    \coordinate (v8) at (0.800220451,-0.386022478);
+    \coordinate (v9) at (1,0.096259962);
+    \coordinate (v10) at (0.931830357,0.613977522);
+    \coordinate (v11) at (0.517558619,0.931872945);
+    \draw[hull] (v0) -- (v1) -- (v2) -- (v3) -- (v4) -- (v5) -- (v6) -- (v7) -- (v8) -- (v9) -- (v10) -- (v11) -- cycle;
+    \foreach \i/\j in {0/6,1/6,1/7,2/7,2/8,2/9,3/9,3/10,4/10,5/10,5/11,6/11}
+      \draw[diameter] (v\i) -- (v\j);
+    \foreach \i in {1,2,3,5,6,7,9,10,11} \fill (v\i) circle[radius=1.88bp];
+    \foreach \i in {0,4,8} \filldraw[leaf] (v\i) circle[radius=2.13bp];
+  \end{scope}
+  \node at (0,-70) {$n=12$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

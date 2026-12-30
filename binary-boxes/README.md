@@ -1,26 +1,22 @@
-# A box-free two-coloring of the four-dimensional grid of side 34
+# A two-coloring of the four-dimensional grid of side 34
 
-Brian Yu · 29 December 2026 · [Paper](boxes.pdf) · [LaTeX](boxes.tex) · [Exhaustive checker](verify.py) · [Corner checks](corners.py)
+Brian Yu  ·  [Preprint (PDF)](boxes.pdf)  ·  [LaTeX source](boxes.tex)
 
-A box is the product of two distinct entries on each of four axes. The 16 cells may have arbitrary spacing. The coloring extends [Menezes’s construction](https://arxiv.org/abs/2611.17378) on side 32 by two symbols per axis. It gives the lower bound **$R_4(2)\ge35$**.
+A box in $[n]^4$ is a Cartesian product of four two-element sets. Let $R_4(2)$ denote the least $n$ for which every two-coloring contains a monochromatic box, and let $f_4(n)$ denote the maximum cardinality of a box-free subset.
 
-| Set on the grid | Cells | Intersections checked | Intersections containing a rectangle |
-| --- | ---: | ---: | ---: |
-| Color 0 | 668,168 | 314,721 | 0 |
-| Color 1 | 668,168 | 314,721 | 0 |
-| Modified single set | 668,230 | 314,721 | 0 |
+Extending [Menezes’s coloring](https://arxiv.org/abs/2611.17378) of $[32]^4$ by two symbols in each coordinate gives
 
-The third row is a separate construction for $f_4(34)$. Its complement is unconstrained. These finite results leave the asymptotic exponent in [Erdős 1158](https://www.erdosproblems.com/1158) open.
+$$
+R_4(2)\ge 35.
+$$
 
-## Verification
+Both color classes have size $668\,168$. Modifying one class without imposing a condition on its complement gives $f_4(34)\ge 668\,230$. These are finite bounds for the grid problem associated with [Erdős #1158](https://www.erdosproblems.com/1158).
 
-Run from the repository root. Neither script reads a data file.
+## Computation
+
+Fix two values in each of the first two coordinates. A box exists precisely when the intersection of the four corresponding sections contains a rectangle. [The exhaustive check](verify.py) tests all $\binom{34}{2}^2=314\,721$ intersections for each of the three sets. [The second check](corners.py) verifies the cases in the algebraic proof using a different representation of $\mathbb F_8$.
 
 ```sh
-uv run binary-boxes/verify.py
-uv run binary-boxes/corners.py
+uv run verify.py
+uv run corners.py
 ```
-
-[verify.py](verify.py) evaluates all 1,336,336 cells. For each pair on axis one and each pair on axis two, intersect the four resulting matrices on the last two axes. A repeated pair of occupied columns on different rows of this intersection is exactly a monochromatic box. The script performs this test for all three sets. It also checks the rectangle detector independently on all 512 binary matrices of order three.
-
-The paper gives a shorter argument using two identities in the field with eight elements. [corners.py](corners.py) reproduces its final case splits using a different representation of the field. To rebuild the paper run `tectonic binary-boxes/boxes.tex`.

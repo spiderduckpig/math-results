@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage{lmodern,amsmath,tikz}
+\usepackage[paperwidth=408bp,paperheight=131bp,margin=0bp]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,line cap=round,line join=round]
+\path[use as bounding box,fill=white] (0,0) rectangle (408,131);
+% On the slice of weight two, each word is an unordered pair of sites.
+\tikzset{pair/.style={line width=.40bp,black!30},
+         support/.style={line width=1.0bp,black}}
+\newcommand{\sites}[1]{%
+  \foreach \i in {1,...,#1}{
+    \pgfmathsetmacro{\siteAngle}{90+180/#1-360*(\i-1)/#1}
+    \coordinate (p\i) at (\siteAngle:39bp);
+    \node[font=\small] at (\siteAngle:49bp) {$\i$};
+  }
+  \foreach \i in {1,...,#1}
+    \foreach \j in {1,...,#1}
+      {\ifnum\j>\i \draw[pair] (p\i) -- (p\j);\fi}
+}
+\newcommand{\siteDots}[1]{%
+  \foreach \i in {1,...,#1} \fill (p\i) circle[radius=1.85bp];}
+\begin{scope}[shift={(68,75)}]
+  \sites{4}
+  \draw[support] (p1) -- (p2) (p3) -- (p4);
+  \siteDots{4}
+  \node at (0,-62) {$x_1+x_2-1$};
+\end{scope}
+\begin{scope}[shift={(204,75)}]
+  \sites{5}
+  \draw[support] (p1) -- (p2) (p3) -- (p4) -- (p5) -- cycle;
+  \siteDots{5}
+  \node at (0,-62) {$x_1+x_2-1$};
+\end{scope}
+\begin{scope}[shift={(340,75)}]
+  \sites{5}
+  \foreach \i in {2,...,5} \draw[support] (p1) -- (p\i);
+  \siteDots{5}
+  \node at (0,-62) {$x_1$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

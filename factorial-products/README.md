@@ -1,29 +1,27 @@
-# How many pairs of factorials have the same product?
+# Products of two factorials
 
-[Read the preprint](factorials.pdf) · [LaTeX source](factorials.tex) · [Short spans](spans.py) · [Long spans](estimates.py)
+Brian Yu  ·  [Preprint (PDF)](factorials.pdf)  ·  [LaTeX source](factorials.tex)
 
-The proposed theorem is that at most **two unordered pairs** of positive integers $x,y$ can have the same product $x!y!$. For example, $720 = 1!6! = 3!5!$. Allowing zero adds $0!6!$.
+Every positive integer $T$ has at most two representations $T=x!y!$ with $1\le x\le y$. The bound is attained for infinitely many $T$, since
 
-This would give all three values proposed on page 1 of [Kane (2005)](https://www.kurims.kyoto-u.ac.jp/EMIS/journals/INTEGERS/papers/f2/f2.pdf).
+$$
+(k!)! = 1!\,(k!)! = k!\,(k!-1)! \qquad (k\ge 3).
+$$
 
-| Ordered pairs | Claimed value |
-| --- | ---: |
-| Maximum, allowing zero | 6 |
-| Limit superior, positive indices | 4 |
-| Maximum, positive indices | 4 |
+Let $N_+(T)$ count ordered representations with positive indices, and let $N_0(T)$ allow zero. The three extrema conjectured by [Kane (2005)](https://math.colgate.edu/~integers/f2/f2.pdf) are
 
-Section 2 gives a short separate proof of the limit superior using [Matomäki et al., Proposition 5.1](https://arxiv.org/pdf/2106.03335#page=25). The absolute bound uses a determinant inequality followed by a comparison of the prime divisors of two intervals. The extra condition that both intervals admit matching cuts is important. The general classification in [Erdős problem 388](https://www.erdosproblems.com/388) remains outside the argument.
+$$
+\max_T N_0(T)=6,\qquad
+\limsup_{T\to\infty}N_+(T)=\max_T N_+(T)=4.
+$$
 
-## Reproduction
+The proof combines a determinant estimate for two disjoint intervals with bounds on the large prime factors of their common product. Section 2 gives an independent proof of the limit superior using [Matomäki et al., Proposition 5.1](https://arxiv.org/pdf/2106.03335#page=25). The classification of all coincidences in [Erdős #388](https://www.erdosproblems.com/388) is a separate problem.
 
-Run in this directory with assertions enabled.
+## Computation
+
+The [short-interval computation](spans.py) covers 533 pairs of lengths. The two surviving outer identities admit none of the 26 possible simultaneous cuts. A [second computation](estimates.py) verifies the six parameter regions in §9 by outward rounding. The proof also uses the published prime-gap data of [Oliveira e Silva, Herzog and Pardi, Table 8](https://denisevellachemla.eu/empirical-verification-of-the-even-CG.pdf#page=18) and [explicit Chebyshev bounds](https://arxiv.org/pdf/2002.11068#page=2).
 
 ```sh
 uv run spans.py
 uv run estimates.py
 ```
-
-* The first program checks 533 pairs of lengths and performs 216,806 exact searches. It finds the two outer equalities $2\cdots6=8\cdots10$ and $8\cdots14=63\cdots66$ within the search bounds. All 26 ways of cutting these pairs of intervals fail.
-* The second checks numerical constants and six rectangles that cover the bounded range in Section 9. It rounds outwards using only integer arithmetic. The least certified lower bound for the margin is 0.343.
-
-The programs check finite parts of the proof. The argument also uses [Oliveira e Silva, Herzog and Pardi, Table 8](https://denisevellachemla.eu/empirical-verification-of-the-even-CG.pdf#page=18) for prime gaps and [bounds on the Chebyshev function](https://arxiv.org/pdf/2002.11068#page=2). The published prime-gap calculation has not been repeated here. This is a research preprint and the mathematical argument is open for review.

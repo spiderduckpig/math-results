@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage{lmodern,amsmath,tikz}
+\usepackage[paperwidth=380bp,paperheight=150bp,margin=0bp]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,line cap=round,line join=round]
+\path[use as bounding box,fill=white] (0,0) rectangle (380,150);
+\tikzset{edge/.style={line width=.66bp},
+         face/.style={fill=black!13},
+         vertex/.style={inner sep=3.9bp,font=\small}}
+
+% Three triples abc, auv, buv. Eight pairs in the shadow.
+\begin{scope}[shift={(95,88)}]
+  \coordinate (a) at (-54,0);
+  \coordinate (b) at ( 54,0);
+  \coordinate (c) at (0,46);
+  \coordinate (u) at (0,-46);
+  \coordinate (v) at (0,-17);
+  \fill[face] (a) -- (b) -- (c) -- cycle;
+  \fill[face] (a) -- (v) -- (b) -- (u) -- cycle;
+  \draw[edge] (a) -- (c) -- (b) -- (u) -- cycle;
+  \draw[edge] (a) -- (b) -- (v) -- (a) (u) -- (v);
+  \foreach \p/\loc in {a/left,b/right,c/above,u/below,v/above}
+    \fill (\p) circle[radius=1.75bp] node[vertex,\loc] {$\p$};
+  \node at (0,-72) {$\dfrac{3}{2\cdot8}=\dfrac{3}{16}$};
+\end{scope}
+
+% Four triples xuv, yuv, xst, yst. The extra reserved pair xy is dashed.
+\begin{scope}[shift={(285,88)}]
+  \coordinate (x) at (-55,0);
+  \coordinate (y) at ( 55,0);
+  \coordinate (u) at (0,46);
+  \coordinate (v) at (0,18);
+  \coordinate (s) at (0,-18);
+  \coordinate (t) at (0,-46);
+  \fill[face] (x) -- (u) -- (y) -- (v) -- cycle;
+  \fill[face] (x) -- (t) -- (y) -- (s) -- cycle;
+  \draw[edge] (x) -- (u) -- (y) -- (t) -- cycle;
+  \draw[edge] (x) -- (v) -- (y) -- (s) -- cycle (u) -- (v) (s) -- (t);
+  \draw[line width=.5bp,dash pattern=on 2.5bp off 2.5bp] (x) -- (y);
+  \foreach \p/\loc in {x/left,y/right,u/above,v/below,s/above,t/below}
+    \fill (\p) circle[radius=1.75bp] node[vertex,\loc] {$\p$};
+  \node at (0,-72) {$\dfrac{4}{2\cdot11}=\dfrac{2}{11}$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

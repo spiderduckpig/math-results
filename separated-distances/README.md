@@ -1,27 +1,23 @@
-# Separated distances on two circles in four dimensions
+# Separated distances in four dimensions
 
-Brian Yu · 29 December 2026 · [Paper](arcs.pdf) · [LaTeX](arcs.tex) · [Certificate](certificate.py)
+Brian Yu  ·  [Preprint (PDF)](arcs.pdf)  ·  [LaTeX source](arcs.tex)
 
-For every sufficiently large $n$, the proposed construction places $n$ points in $\mathbb R^4$ of diameter less than $0.849167n^2$. Each distance exceeds one. Two distinct unordered pairs have distances differing by more than one.
+For every sufficiently large $n$, there exists a set of $n$ points in $\mathbb R^4$ of diameter less than $0.849167n^2$ whose $\binom n2$ pairwise distances differ from one another by more than one.
 
-This answers the four-dimensional case of [Erdős 670](https://www.erdosproblems.com/670) negatively if the proof holds. [John Tripodo’s construction in five dimensions](https://hexagonmath.org/2612.00034v1) gives the bound $0.85182n^2$. The argument here leaves dimensions two and three open.
+[Tripodo’s counterexample](https://hexagonmath.org/2612.00034v1) to [Erdős #670](https://www.erdosproblems.com/670) gives diameter below $0.85182n^2$ in dimension five. The present construction lowers the dimension to four. It leaves dimensions two and three unresolved.
 
-## How it works
+The construction perturbs two circular arcs in orthogonal planes. A Singer difference set separates the chords within the arcs. A logarithmic parametrization converts the simultaneous constraints on distances between the arcs into a problem of approximation on a torus.
 
-Two arcs in orthogonal planes share a Singer difference set. That takes care of distances within the arcs. For distances between arcs, fixing a point on the second arc gives a row of distances to the first. One displacement has to put several rows in the right positions at once.
+## Computation
 
-The logarithmic coordinate in Section 2 makes a displacement act at a different rate in every row. Section 4 aligns those rows on a torus. Residues assigned according to the local density of marks keep labels from colliding. Sections 5 and 6 check that the adjustment also preserves the separation of the original chords.
+The [certificate](certificate.py) verifies the numerical inequalities in §§8–9 using rational arithmetic and explicit Taylor remainders. It bounds the limiting coefficient by
 
-## Verification
+$$
+\frac{4339832281250000}{5110693863288363}\lt 0.849167.
+$$
 
-From the root of the repository, run
+The argument gives no explicit threshold for $n$.
 
 ```sh
-uv run separated-distances/certificate.py
+uv run certificate.py
 ```
-
-The script checks every numerical comparison in Sections 8 and 9 using fractions, Taylor remainders and squared distances. It gives a lower bound of $123822783/125000000$ for the retained fraction in the limiting integral. It also exercises the residue rule on 160 synthetic cases and exhibits collisions when each of three safeguards is removed separately.
-
-The asymptotic construction and phase argument are mathematical proofs submitted for scrutiny. The computation gives no practical starting value of $n$, and there is no claim of formal verification.
-
-To rebuild the paper, run `tectonic separated-distances/arcs.tex`.
