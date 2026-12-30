@@ -24,6 +24,8 @@ Brian Yu
 
 **[Products of two factorials](factorial-products/).** Each positive integer has at most two representations $x!y!$ with $1\le x\le y$. This settles [Kane’s three conjectures](https://math.colgate.edu/~integers/f2/f2.pdf) on ordered representations. [PDF](factorial-products/factorials.pdf)
 
+**[Coprime consecutive divisors](coprime-divisors/).** For squarefree integers with $n$ prime factors, the maximum number $g(n)$ of coprime consecutive divisor pairs satisfies $\sqrt{3}\le\lim_{n\to\infty}g(n)^{1/n}\lt 1.835996$. The exact rate in [Erdős #1100(iii)](https://www.erdosproblems.com/1100) remains open. [PDF](coprime-divisors/divisors.pdf)
+
 **[Quadratic Brown–Erdős–Sós densities for triple systems](quadratic-triples/).** A proof of [Camelo, Wang and Zhao’s density theorem](https://arxiv.org/abs/2612.44353) for every even $k\ge8$, with finite certificates for the upper bounds. [PDF](quadratic-triples/densities.pdf)
 
 **[Minimum support on slices and multislices](slice-distance/).** The [rank question of Plaza and Xiang](https://arxiv.org/pdf/1612.08124#page=16) for subset inclusion matrices has an affirmative answer for $n\gt 2r$ and a counterexample at $n=2r$. [PDF](slice-distance/support.pdf)
