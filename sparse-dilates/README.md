@@ -4,12 +4,11 @@ Brian Yu  ·  [Preprint (PDF)](sparse.pdf)  ·  [LaTeX source](sparse.tex)
 
 Let $A\subset\mathbb F_p$ with $k=|A|\to\infty$ and $k=o(p)$. If $|A+\lambda A|\le Bk$ for $\lambda\ne0$, then $\lambda$ is a root modulo $p$ of one of finitely many nonzero integer polynomials depending only on $B$.
 
-For a fixed tuple of nonzero algebraic coefficients $\alpha=(1,\alpha_1,\ldots,\alpha_{r-1})$ and any simultaneous reduction $\lambda$ modulo a sufficiently large prime $p$, one has
+For a fixed tuple of nonzero algebraic coefficients $\alpha=(\alpha_0,\ldots,\alpha_{r-1})$ with $\alpha_0=1$ and any simultaneous reduction $\lambda$ modulo a sufficiently large prime $p$, one has
 
 $$
 \min_{\substack{A\subset\mathbb F_p\\ |A|=k}}
-\left|\sum_i\lambda_i A\right|
-=
+\left|\sum_i\lambda_i A\right|=
 \min_{\substack{V\subset\mathbb C\\ |V|=k}}
 \left|\sum_i\alpha_i V\right|
 \qquad (1\le k\le c_\alpha p).

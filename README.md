@@ -12,11 +12,11 @@ Brian Yu
 
 *Figure 1.* Diameter graphs of the maximizers. Open circles mark the three leaves that occur for every even $n\ge 6$.
 
-**Ramsey size-linearity ([Erdős #567(iii)](https://www.erdosproblems.com/567)).** Let $F$ be obtained by subdividing one edge of $K_4$ once. The bound $R(F,K_s)\gg s^{2+\delta}$ for some $\delta>0$ disproves Ramsey size-linearity even against cliques. [Paper](https://github.com/spiderduckpig/erdos-567/blob/main/paper/erdos-567.pdf) · [Lean](https://github.com/spiderduckpig/erdos-567)
+**Ramsey size-linearity ([Erdős #567(iii)](https://www.erdosproblems.com/567)).** Let $F$ be obtained by subdividing one edge of $K_4$ once. The bound $R(F,K_s)\gg s^{2+\delta}$ for some $\delta\gt 0$ disproves Ramsey size-linearity even against cliques. [Paper](https://github.com/spiderduckpig/erdos-567/blob/main/paper/erdos-567.pdf) · [Lean](https://github.com/spiderduckpig/erdos-567)
 
 **[Martinet’s tower question](https://doi.org/10.1007/BF01389902) (1978).** Five is the least 2-class rank that guarantees an infinite 2-class field tower for imaginary quadratic fields. The field $\mathbb Q(\sqrt{-766227})$ has rank four and tower length three, establishing sharpness of the classical bound. [Paper](https://github.com/spiderduckpig/martinet-2-class-tower/blob/main/paper/martinet.pdf) · [Lean proof of finiteness](https://github.com/spiderduckpig/martinet-2-class-tower)
 
-**Unit equations ([Goel, Question 8.1](https://hexagonmath.org/pdf/2612.01634v1#page=27)).** For each $n\ge4$, a rank-$r$ subgroup of $(\overline{\mathbb Q}^{\times})^n$ can contain $\exp(\Omega(r))$ nondegenerate solutions of $x_1+\cdots+x_n=1$. This excludes a subexponential bound uniform in the field degree. [Lean](https://github.com/spiderduckpig/four-term-unit-equations) · [Positive eight-term equations](https://github.com/spiderduckpig/eight-term-unit-equations)
+**Unit equations ([Goel, Question 8.1](https://hexagonmath.org/pdf/2612.01634v1#page=27)).** For each fixed $n\ge4$, the number of nondegenerate solutions to $x_1+\cdots+x_n=1$ in a subgroup of $(\overline{\mathbb Q}^{\times})^n$ can grow exponentially in the rank. This rules out a subexponential bound uniform in the field degree. [Lean](https://github.com/spiderduckpig/four-term-unit-equations) · [Positive eight-term equations](https://github.com/spiderduckpig/eight-term-unit-equations)
 
 **Multiplicity of $k\sigma(k)$ ([Erdős #1060](https://www.erdosproblems.com/1060), conditional).** The Bateman–Horn lower bound for one explicit tuple of 60 polynomials implies that both conjectured bounds fail. For each $0\lt c\lt(\log 2)/248$, the equation $k\sigma(k)=n$ then has more than $n^{c/\log\log n}$ solutions for infinitely many $n$. [Paper and certificate](https://github.com/spiderduckpig/erdos-1060-conditional) · [Lean proof of the implication](https://github.com/spiderduckpig/erdos-1060-lean)
 
@@ -24,9 +24,9 @@ Brian Yu
 
 **[Products of two factorials](factorial-products/).** Each positive integer has at most two representations $x!y!$ with $1\le x\le y$. This settles [Kane’s three conjectures](https://math.colgate.edu/~integers/f2/f2.pdf) on ordered representations. [PDF](factorial-products/factorials.pdf)
 
-**[Quadratic Brown–Erdős–Sós densities for triple systems](quadratic-triples/).** The exact asymptotic density of triple systems in which any $k$ edges span at least $k+3$ vertices is determined for every even $k\ge8$, answering [Chao, Huang and Liu, Question 5.1](https://arxiv.org/pdf/2609.38115#page=20). [PDF](quadratic-triples/densities.pdf)
+**[Quadratic Brown–Erdős–Sós densities for triple systems](quadratic-triples/).** For every even $k\ge8$ the paper determines the maximum asymptotic density of triple systems in which any $k$ edges span at least $k+3$ vertices. This answers [Chao, Huang and Liu, Question 5.1](https://arxiv.org/pdf/2609.38115#page=20). [PDF](quadratic-triples/densities.pdf)
 
-**[Minimum support on slices and multislices](slice-distance/).** The [rank question of Plaza and Xiang](https://arxiv.org/pdf/1612.08124#page=16) for subset inclusion matrices has an affirmative answer for $n>2r$ and a counterexample at $n=2r$. [PDF](slice-distance/support.pdf)
+**[Minimum support on slices and multislices](slice-distance/).** The [rank question of Plaza and Xiang](https://arxiv.org/pdf/1612.08124#page=16) for subset inclusion matrices has an affirmative answer for $n\gt 2r$ and a counterexample at $n=2r$. [PDF](slice-distance/support.pdf)
 
 **[Sparse sums of dilates in prime fields](sparse-dilates/).** Bounded expansion forces the multipliers to satisfy polynomial equations of bounded degree and height. For fixed algebraic coefficients the sparse minimum agrees exactly with its characteristic-zero counterpart. [PDF](sparse-dilates/sparse.pdf)
 
@@ -36,7 +36,7 @@ Brian Yu
 
 ## Further results
 
-- [Planar unit distances](https://github.com/spiderduckpig/planar-unit-distances-1048048). The Lean formalization gives $u(n)>n^{1.048048}$ for infinitely many $n$.
+- [Planar unit distances](https://github.com/spiderduckpig/planar-unit-distances-1048048). The Lean formalization gives $u(n)\gt n^{1.048048}$ for infinitely many $n$.
 - [Real sum–product problem](https://github.com/spiderduckpig/real-sum-product-1898969). Arbitrarily large finite sets $A$ of positive reals satisfy $\max(|A+A|,|AA|)\le |A|^{1.898969}$.
 - [Binary Ihara constant](https://github.com/spiderduckpig/binary-ihara). $A(2)\ge 16382/45843$.
 - [Totally real fields](https://github.com/spiderduckpig/totally-real-87a). An infinite tower has root discriminant below $571.759379$.

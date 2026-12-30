@@ -25,7 +25,7 @@ For at least three symbols and $0\le d\le m$ the minimum is $|\Omega|(m)_d/(n)_d
 
 ## Inclusion matrices
 
-For the inclusion matrix of $r$-sets versus $s$-sets, $0\le s\lt r\le n/2$, the minimum number of row deletions that lowers the rank is $\binom{n-s}{r-s}$ over every field when $n>2r$. At $n=2r$ it is $2\binom{2r-s-1}{r-s-1}$ in characteristic zero. Theorem 4 characterizes the fields for which the latter formula holds. This resolves the [subset question of Plaza and Xiang](https://arxiv.org/pdf/1612.08124#page=16).
+For the inclusion matrix of $r$-sets versus $s$-sets, $0\le s\lt r\le n/2$, the minimum number of row deletions that lowers the rank is $\binom{n-s}{r-s}$ over every field when $n\gt 2r$. At $n=2r$ it is $2\binom{2r-s-1}{r-s-1}$ in characteristic zero. Theorem 4 characterizes the fields for which the latter formula holds. This resolves the [subset question of Plaza and Xiang](https://arxiv.org/pdf/1612.08124#page=16).
 
 ## Computation
 
