@@ -1,0 +1,781 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{linkink}{HTML}{263D52}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+ pdfauthor={Brian Yu},pdftitle={Boolean complexity of divisors of X to the n minus 1},
+ pdfsubject={Degree bounds and linear measurements for factors of large height}]{hyperref}
+\usepackage{microtype}
+\DeclareMathSizes{9}{9}{7}{6}
+\DeclareMathSizes{10}{10}{7}{6}
+\DeclareMathSizes{8}{8}{6}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Brian Yu}
+\fancyhead[R]{\small\itshape Boolean complexity of divisors of $X^n-1$}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\op}{o_{\mathbb P}}
+\newcommand{\Op}{O_{\mathbb P}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\G}{\mathcal G}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\FF}{\mathbb F}
+\begin{document}
+\thispagestyle{plain}
+\begingroup
+\centering
+{\LARGE\bfseries Boolean complexity of divisors of $X^n-1$\par}
+\vspace{10pt}
+{\large\scshape Brian Yu\par}
+\vspace{5pt}
+{\small 31 December 2026\par}
+\vspace{14pt}
+\begin{minipage}{.93\linewidth}
+\small
+\textsc{Abstract.}
+Ryan, Ward and Ward conjectured that one of two parity products attains the largest coefficient in absolute value among the integral divisors of $X^n-1$ for squarefree $n$. We show that for almost all such $n$, both products fall short by more than any fixed power of $n$. More generally, let $w=\omega(n)$ and encode a divisor by the Boolean function selecting its cyclotomic factors. Every divisor within a polynomial factor of the maximum has binary algebraic degree $\gg\log w/\log\log w$ and real threshold degree $\gg\sqrt{\log w/\log\log w}$. For each fixed $0<\epsilon<1$, the first bound persists when $w^{1-\epsilon}$ tests of membership in arbitrary binary affine subspaces may first select the polynomial. The same results hold for squarefree shifts of primes. The proof uses simultaneous approximation on grids of roots of unity and a substitution that switches one prime against three others.
+\end{minipage}\par
+\endgroup
+
+\section{The parity question and the main theorem}
+
+For $f\in\ZZ[X]$ write $H(f)=\max_j|[X^j]f|$. Following Pomerance and Ryan \cite{pr}, put
+\[
+             B(n)=\max_{f\mid X^n-1}H(f),
+\]
+where divisors are taken monic over $\ZZ$. For squarefree $n$ define
+\[
+           E_n=\prod_{\substack{d\mid n\\\mu(d)=1}}\Phi_d,\qquad
+           O_n=\prod_{\substack{d\mid n\\\mu(d)=-1}}\Phi_d ,
+\]
+with $\Phi_d$ the $d$-th cyclotomic polynomial and $\mu$ the M\"obius function. Ryan, Ward and Ward \cite[Conjecture 4.1]{ward} proposed that $B(n)=\max(H(E_n),H(O_n))$. We use the even and odd products as in the preprint. The journal version \cite[Conjecture 5.1]{wardjournal} prints the even condition twice.
+
+\begin{theorem}\label{parity}
+For every fixed $A>0$, almost all squarefree integers $n$ satisfy
+\[
+                    \max(H(E_n),H(O_n))<B(n)/n^A .
+\]
+The assertion also holds for $n=p+a$ with $p$ prime and $a\ne0$ fixed, among those shifts that are squarefree.
+\end{theorem}
+
+A finite example is $n=89\cdot127\cdot33871$. The respective heights of $E_n$ and $O_n$ are $963\,336$ and $964\,827$, whereas the product of the three cyclotomic polynomials of semiprime order has height $968\,725$. Section~\ref{example} gives a short independent check. The proof of Theorem~\ref{parity} uses no finite computation.
+
+\subsection{Complexity of the choice of factors}
+
+The parity rule uses one bit of information about $d$. We ask how complicated the choice must be even if a loss in height is allowed. Write $w=\omega(n)$ and identify each $d\mid n$ with its prime indicators $x_d\in\FF_2^w$. For a monic divisor $f$ of $X^n-1$ put
+\[
+        \sigma_f(d)=2\ind_{\Phi_d\mid f}-1,\qquad
+        (-1)^{F_f(x_d)}=\mu(d)\sigma_f(d).
+\]
+The Boolean function $F_f$ is constant for the two parity products. It differs from the membership indicator by an affine function over $\FF_2$. Binary degree refers to the unique multilinear representation over $\FF_2$. It does not increase under affine substitution and is invariant under invertible affine changes of coordinates.
+
+For $D\ge0$ an integer, define the following three costs.
+\begin{itemize}
+ \item $k_D(f)$ is the least rank of a binary linear map on whose every fiber $F_f$ has degree at most $D$. The polynomial on a fiber can be written in any affine coordinates on it.
+ \item $t_D(f)$ is the least number of questions $A_i x_d=b_i$ whose answers can select a polynomial of degree at most $D$ giving $F_f(x_d)$. Each question tests simultaneous satisfaction of any number of binary affine equations. The questions are fixed before observing $d$ but may depend on $n,f$. Each answer pattern can select its own polynomial.
+ \item $m_D(f)$ is the number of monomials of degree $>D$ in the binary representation of $F_f$ in the original prime coordinates.
+\end{itemize}
+Thus $t_D(f)\le k_D(f)$ and $t_D(f)\le m_D(f)$. In the latter inequality even the number of high-degree monomials in any invertible affine system of coordinates suffices. Each such monomial is one subspace indicator, and its value can be added to the low-degree part. Any decision tree using a total of $t$ distinct questions may ask those questions all at once.
+
+For a sign $\sigma$ on the cube write $\deg_\pm(\sigma)$ for the least degree of a real polynomial with strict sign $\sigma$ everywhere on the cube. Write $m_D^\pm(\sigma)$ for the least number of monomials of degree $>D$ in such a polynomial multilinear in the original bits.
+
+\subsection{Quantitative form}
+
+Sample $n$ uniformly in $(x,2x]$, or take $n=p+a$ with $p$ uniform on the primes in that interval and $a\ne0$ a fixed integer. In both cases condition on squarefreeness. One can also fix the presence or absence of any finite list of primes provided the limiting probability is positive. Put $N=\log\log x$. All logarithms are natural.
+
+\begin{theorem}\label{main}
+Fix $0<\epsilon<1$. For some $c_\epsilon>0$ and every $s_*(x)\to\infty$, the following holds with probability tending to one as $x\to\infty$. Simultaneously for $s_*\le s\le\infty$, $V=\min(s,w)$, every $f$ of height at least $B(n)^{1-\exp(-s)}$ satisfies
+\begin{equation}\label{result}
+       t_D(f)\ \ge\ V^{1-\epsilon}
+                 \qquad\left(0\le D\le c_\epsilon
+                              \frac{\log V}{\log\log V}\right).
+\end{equation}
+For either $\sigma=\sigma_f$ or $\sigma=(-1)^{F_f}$ one also has
+\begin{equation}\label{realthm}
+       m_D^\pm(\sigma)\ \ge\ V^{1-\epsilon}
+                 \qquad\left(0\le D\le c_\epsilon
+                              \sqrt{\frac{\log V}{\log\log V}}\right).
+\end{equation}
+For each fixed $D$, on events of probability tending to one the lower bounds are $\gg_D V$ for $k_D,m_D,m_D^\pm$, and $\gg_D V/\log(2V)$ for $t_D$.
+\end{theorem}
+
+At $s=\infty$ take $\exp(-s)=0$. With probability tending to one,
+\begin{equation}\label{order}
+       w=(1+o(1))N,\qquad
+       \log B(n)=\exp((\log3+o(1))N).
+\end{equation}
+We prove these estimates along the way. Thus $s=.05N$ allows a loss of a factor $n^A$ for any fixed $A$. Taking $\epsilon=1/2$ in Theorem~\ref{main} gives Theorem~\ref{parity} and the two degree bounds in the abstract. Using $\epsilon/2$ instead of $\epsilon$ absorbs the constant in $V\asymp w$ for the subspace assertion. Dyadic sampling gives the density statements by subdivision into successive halves.
+
+The degree bound also applies to the depth of a parity decision tree with constant leaves, since each leaf indicator is a product of as many affine factors as the depth of the leaf. The near-linear lower bound in \eqref{result} concerns the number of distinct tests, and leaves the optimal adaptive depth open.
+
+\paragraph{Proof outline.}
+A vector of regularized logarithms turns coefficient height into a signed maximum. A group of primes in short specified bands creates a large increase in the diameter of this vector. To attain almost all that increase, a sign must agree separately at many prescribed entries, even when each entry contributes only a tiny fraction of the diameter. Switching one variable prime against three ordinary primes keeps a binomial amplitude large while a periodic factor changes sign. This produces two restrictions of the Boolean function. Long intervals of constant sign force high binary degree, and many sign changes force high real threshold degree. To find enough such groups, we approximate several old phases simultaneously on a discrete grid. Two consecutive blocks of primes allow integer relations among the frequencies provided those relations also hold at the targets. Finally we average over later primes and count the rank needed for the tests.
+
+\section{An explicit failure of the parity rule}\label{example}
+
+Let $p<q<r$ be primes with $r>2m$, where $m=pq$. To distinguish the polynomials below from numbers, write $Z_r$ for $Z(X^r)$ and use the abbreviations
+\[
+ L=1-X,\quad C=\Phi_m,\quad U=LC,\quad V=\Phi_p\Phi_q,\quad
+              UV=1-X^m .
+\]
+Up to the harmless choice of constant term $+1$ for $E_n$, at $n=pqr$ we have
+\[
+    F=\Phi_{pq}\Phi_{pr}\Phi_{qr}
+         =\frac{UCV_r}{1-X^m},\quad
+    LF=\frac{U^2V_r}{1-X^m},\quad
+    O_n=\frac{V^2U_r}{1-X^m}.
+\]
+Indeed $LF=-E_n$ and $\Phi_{dr}=\Phi_d(X^r)/\Phi_d(X)$ for $d\mid m$.
+
+To calculate the height of $A(X)B(X^r)/(1-X^m)$ in this display, start $m$ counters at zero. For $i=0,\ldots,\deg B$ in order, and within each $i$ for $j=0,\ldots,\deg A$ in order, add $B_iA_j$ to the counter numbered $(ir+j)\bmod m$. Take the largest absolute counter value ever attained. This works since $\deg A<2m<r$ and the coefficient at index $k$ is the running sum of numerator coefficients at indices $k,k-m,k-2m,\ldots$. Between updates those sums do not change. The short arrays follow by expanding
+\[
+            C=\frac{(1-X)(1-X^m)}{(1-X^p)(1-X^q)},\qquad
+            V=\frac{(1-X^p)(1-X^q)}{(1-X)^2}.
+\]
+The calculation uses $O(m(p+q))$ integer operations and $O(m)$ counters.
+
+At $(p,q,r)=(89,127,33871)$ this gives
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Product} & \text{Height} & \text{First index attaining it} &
+    \text{Coefficient}\\
+\midrule
+-E_n  &963\,336& 3\,194\,937&-963\,336\\
+ O_n  &964\,827&70\,147\,021& 964\,827\\
+ F    &968\,725& 3\,432\,085&-968\,725\\
+\bottomrule
+\end{array}
+\]
+The script \texttt{example.py} implements these sums. This disproves the proposed equality without requiring the exact value of $B(n)$.
+
+\section{From coefficients to phases}\label{phases}
+
+For squarefree $M$ put $\TT=\RR/\ZZ$ and write $\|t\|$ for distance to the nearest integer. Define the following vector indexed by the divisors of $M$,
+\begin{equation}\label{vdef}
+ v_M(t)_d=\log|\Phi_d(\exp(2\pi i t))|
+       +\ind_{d=h_M(t)}\log\frac1{2\|Mt\|}\qquad(t\in\TT).
+\end{equation}
+Here $h_M(t)$ is the order of the nearest $M$-th root to $\exp(2\pi it)$. At a tie the correction vanishes. In the cell about a root at $j/M$, with $z=t-j/M$, the corrected contribution of that root is $\log(|\sin\pi z|/(M|z|))$, so we use continuous extension at the roots. The coordinate sum is
+\begin{equation}\label{total}
+      \sum_{d\mid M}v_M(t)_d
+          =\log\frac{\sin(\pi\|Mt\|)}{\|Mt\|}
+                        \in[\log2,\log\pi].
+\end{equation}
+Write $L_M=\max_t\|v_M(t)\|_1$ and $\Delta_M=\max_{t,t'}\|v_M(t)-v_M(t')\|_1$. For a real vector $b$ define its width
+\[
+                 W_{b,M}=\max_{t,t'} b\cdot(v_M(t)-v_M(t')) .
+\]
+It is convex in $b$ and at most $\Delta_M$ when $\|b\|_\infty\le1$.
+
+\begin{lemma}\label{bounds}
+Uniformly for $M$ squarefree, and for $f\mid X^M-1$, one has
+\begin{align}
+   \|v_M(t)-v_M(t')\|_1&\ll M\log(2M)\|t-t'\|,                         \label{lip}\\
+   2\log H(f)&=\max_t\sigma_f\cdot v_M(t)+O(\log(2M)),                 \label{height}\\
+   2\log B(M)&=L_M+O(\log(2M)).                                      \label{best}
+\end{align}
+For a prime $q\nmid M$, in blocks indexed by $d$ and $dq$ for $d\mid M$,
+\begin{equation}\label{step}
+   \|v_{Mq}(t)-(v_M(t),v_M(qt)-v_M(t))\|_1\le2\log q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The corrected nearest term has bounded derivative inside its cell. The other root terms have derivatives bounded in absolute value by a constant times the reciprocal distance from the root. Summing the harmonic series gives \eqref{lip} by continuity. Also
+\[
+           H(f)\le\max_{|z|=1}|f(z)|\le(M+1)H(f)
+\]
+by coefficient extraction and the triangle inequality. The regularization adds a nonnegative correction. Move a point maximizing the sum of the selected coordinates by at most $1/(4M)$ to make $\|Mt\|\ge1/4$. By \eqref{lip} this costs $O(\log(2M))$ and leaves a bounded correction. Using \eqref{total} converts the selected sum to half the signed sum up to $O(1)$, proving \eqref{height}. All sign vectors are available, giving \eqref{best}.
+
+Before correction the identity in \eqref{step} follows from $\Phi_{dq}(X)=\Phi_d(X^q)/\Phi_d(X)$. If $\|Mt\|<1/(2q)$, the nearest fine root is an old root, and raising it to the $q$-th power preserves its order. The correction at $Mq,t$ equals that at $M,qt$ and is $\log q$ less than the one at $M,t$. Each block error then has norm $\log q$. Otherwise the nearest fine root, away from ties, has order $q$ times that of the nearest old root at $qt$. Those corrections cancel in the second block and both errors have norm $\log(1/(2\|Mt\|))\le\log q$. Use continuity at exceptional points.
+\end{proof}
+
+For a squarefree product $MR$, with $R=q_1\cdots q_j$ in increasing order, identify divisors with subsets and write $|S|=\omega(S)$ for $S\mid R$. Use subscript $S$ for the block of coordinates $dS$, $d\mid M$. Define
+\begin{equation}\label{product}
+  \mathcal T(z)_S=\sum_{U\mid S}\mu(S/U)v_M(z_U),\qquad
+                         (z_U)_{U\mid R}\in\TT^{2^j}.
+\end{equation}
+Iteration of \eqref{step} gives
+\begin{equation}\label{tel}
+    \|v_{MR}(t)-\mathcal T((Ut)_{U\mid R})\|_1
+                       \le 2\sum_{i=1}^j3^{j-i}\log q_i ,
+\end{equation}
+since each past error is used twice at $t$ and once at $q_i t$. In particular $L_M\ll 3^{\omega(M)}\log(2M)$ by starting at 1.
+
+\begin{lemma}\label{phase}
+Suppose that $\sum_{U\mid R}c_U U\ne0$ for every nonzero integer vector with $|c_U|\le F$, $F\ge2$ an integer. The image of $v_{MR}$ has Hausdorff distance in $\ell^1$ at most
+\begin{equation}\label{haus}
+ C_0\left(\sum_{i=1}^j3^{j-i}\log q_i+
+                 3^j M\log(2M) F^{-1/2}\right)
+\end{equation}
+from the image of \eqref{product} with independent arguments. The latter image has diameter $3^j\Delta_M$.
+\end{lemma}
+\begin{proof}
+For a given target $z$ weight the uniform law of $t$ by
+\[
+      \prod_{U\mid R}K_F(Ut-z_U),\qquad
+      K_F(x)=\frac1F\left|\sum_{k=0}^{F-1}\exp(2\pi i kx)\right|^2 .
+\]
+This has integral one by the hypothesis, since the Fourier coefficients of $K_F$ are $(1-|h|/F)_+$. Multiplying by $\cos(2\pi(Ut-z_U))$ for one index still allows only the zero frequency vector to contribute, so its weighted mean is $1-1/F$. Thus $\EE\|Ut-z_U\|\ll F^{-1/2}$ at each index. Use \eqref{lip} over the $3^j$ pairs $U\mid S\mid R$, then \eqref{tel}. For the reverse approximation use \eqref{tel} directly.
+
+Each pair can contribute at most $\Delta_M$ to the diameter. For equality take phases $t_+,t_-$ giving $\Delta_M$. Assign $z_U=t_{\mu(U)}$ for the first list and reverse the choices for the second. In the difference in each block $S$ all terms are equal to the same vector times $\mu(S)$.
+\end{proof}
+
+\section{Individual entries of the phase expansion}\label{block}
+
+Take $m$ large, $r=C_*m$ with $C_*$ a sufficiently large fixed integer, and $l=r+2m$. At time $u$ put
+\[
+         Y=\exp(e^u),\quad H=Y^A,\quad T=\log H,\quad A=\exp(C_1l).
+\]
+The absolute constant $C_1$ will be fixed after the grid estimate of Section~\ref{newgrid}. For growing blocks we only use $l\le\log u$ at sufficiently large $u$. Small errors in the block estimates below tend to zero as $m$ grows, uniformly for sufficiently large $u$ with $l\le\log u$. In the fixed-block application we first choose $m$ large enough to meet the stated numerical bounds and then send $u$ to infinity.
+
+Let the squarefree product $Q$ consist of $r$ ordinary primes and two groups of $m$ variable primes each. Their target log sizes in units of $T$ are respectively
+\[
+          1,\qquad a_1=3-h_1,\qquad a_2=3-h_2,\qquad
+            h_1=\frac8m,\quad h_2=\frac{\xi}{\sqrt m}.
+\]
+Here $\xi>0$ is a sufficiently small absolute constant. At each target subdivide the interval from the target to the target plus $r^{-3}$ into equal bands, one per prime at that target. All the bands are disjoint apart from endpoints, allocated to just one band, for sufficiently large $m$. We choose one prime in each band independently, assigning probability $O(l^4/q)$ to any given prime $q$. All log sizes in the given units lie in $[1,3]$.
+
+Let $P$ be any old squarefree product coprime to $Q$. Throughout, $|V|=\omega(V)$ for squarefree divisors. Define the errors $E$ in blocks $S\mid Q$ by
+\begin{equation}\label{exact}
+ v_{PQ}(t)_S=\sum_{V\mid S}\mu(S/V)v_P(Vt)+E_S(t).
+\end{equation}
+
+Write
+\[
+     D_r^*=\frac{3\cdot 3^r}{8\sqrt{\pi r}},\qquad
+     L^*= T D_r^* 3^{2m},\qquad \tau(t)=1-2\dist(t,2\ZZ).
+\]
+For $S\mid Q$ let $b,i_1,i_2$ be its counts in the three groups. In particular $|S|=b+i_1+i_2$. We use $\alpha=(i_1 h_1+i_2 h_2)/2$ and set
+\[
+  n_0=\left\lfloor s-\frac{a_1i_1+a_2i_2}2\right\rfloor,\qquad
+  \Gamma(b,i_1,i_2;s)=\sqrt r\,2^{-b}\binom{b-2}{n_0-1}
+                    \qquad (b\ge2).
+\]
+Take binomial coefficients to be zero outside their support.
+
+\begin{lemma}\label{profile}
+Choose $\xi$ sufficiently small, $C_*$ sufficiently large, and then $m$ sufficiently large. Except with probability $O(H^{-c})$ in the new primes for some absolute $c>0$, the following hold simultaneously for every $P$.
+\begin{enumerate}
+ \item At each phase, $\|E\|_1\le1.02 L^*$. If $\|E\|_1>.5 L^*$, then for some old coordinate $d_0$ and some real $s$, at every $S$ with $b\ge r/3$,
+ \begin{equation}\label{local}
+  \left\|\frac{\sqrt r\,\mu(S)}{T2^{|S|}}E_S
+       -\ind_{d_0}\Gamma(b,i_1,i_2;s)\tau(s+\alpha)\right\|_1<.001.
+ \end{equation}
+ Here $\ind_{d_0}$ denotes a unit vector. In all cases blocks with $b\notin[.55r,.8r]$ have total norm $o(L^*)$.
+ \item There is an offset $\delta$ with $|\delta|\le1/8$ such that for every integer $z$, at $t=(z+\delta)/P$ the norm on old coordinate $P/(P,z)$ is at least $.99L^*$ and the rest has norm $o(L^*)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Spacing.} We first establish two simultaneous estimates. A numerator in these estimates means the nearest integer to the indicated multiple of $x$. For each dyadic $\eta\in[1/r,1]$, the number of primes $q\mid Q$ with $\|qx\|\le H^{-\eta}$ and numerator coprime to $q$ is $O(1/\eta)$ for all real $x$ at once. The number of pairs with $\|q q' x\|\le H^{-1}$ and coprime numerator is $O(1)$. Indeed at a fixed point of a mesh of size $\lceil H^8\rceil$, the probability for a particular prime at doubled tolerance is $O(l^4 H^{-\eta+2r^{-3}})$ by spacing of fractions with denominators in the given band. The mesh motion costs less than the tolerance even for pairs. This probability is at most $H^{-\eta/2}$ for our parameter range. Exclude $\lceil22/\eta\rceil$ such primes or a matching of 22 such pairs by a union bound over the mesh. For pairs condition on one prime and apply the one-prime bound to the other. The graph of pairs has bounded degree by the first assertion. Even with $l$ growing, the choice of indices and the number of tolerances together cost $\exp(O(l\log(2l)))=H^{o(1)}$.
+
+\emph{Grouping the corrections.} Locally write $x=Pt$, $\lambda_V=\log V/T$ and $n_V$ a nearest integer to $Vx$. Group old corrections by reduced denominator $L$ of $n_V/V$. Each such center $n_L/L$ has $(L,n_L)=1$, and contributes only to old coordinate $P/(P,n_L)$ in blocks $S=LB$, $B\mid Q/L$. In units of $T$ the contribution there is
+\begin{equation}\label{center}
+    -\sum_{V\mid B}\mu(B/V)(s-\lambda_V)_+,\qquad
+            s=\min\big(\lambda_{Q/L},T^{-1}\log(1/(2\|Lx\|))\big).
+\end{equation}
+To verify this formula, first omit the corrections in \eqref{vdef}. The resulting expansion \eqref{exact} holds with zero error by the cyclotomic identity in Lemma~\ref{bounds}. Old corrections of reduced denominator $L$ occur for indices $LV$ with $n_{LV}=Vn_L$, precisely while $V\|Lx\|<1/2$, up to ties with zero correction. Their old order is $P/(P,n_L)$ since $(P,V)=1$. Put $h=T^{-1}\log(1/(2\|Lx\|))$. Their contributions are the negative signed sum in \eqref{center} with $s=h$. If $h>\lambda_{Q/L}$, then $n_Q=(Q/L)n_L$. The new correction occurs in block $L$ at old coordinate $P/(P,n_L)$ with size $T(h-\lambda_{Q/L})$. Truncating $h$ to $\lambda_{Q/L}$ exactly accounts for this correction, since the constant excess cancels from every sum with $B>1$. The new correction, if positive, arises in this way from the reduced denominator of $n_Q/Q$. At exact roots take a limit. Thus $s$ here is local to $L$ and unrelated to the height tolerance in Theorem~\ref{main}.
+
+ The total cost in one output block before cancellations is at most $3l\cdot2^{|S|}$ in units of $T$. Hence the assertion outside $b\in[.55r,.8r]$ follows by a binomial tail with success probability $2/3$.
+
+The next estimate applies for each $S$ separately. If $b\ge r/3$, the contribution of centers with $|L|\ge r/100$ is
+\begin{equation}\label{remainder}
+             O(2^{|S|}\log r/r)
+\end{equation}
+in $1$-norm in units of $T$. Indeed an old term indexed by $U\mid S$ with such a reduced denominator has at least $r/100$ primes dividing $U$ and coprime to $n_U$. If $\|Ux\|\le H^{-\eta}$, drop one such prime. For each smaller divisor the spacing bound permits only $O(1/\eta)$ restorations. Thus there are $O(2^{|S|}/(r\eta))$ such $U$. Above depth 1 drop two such primes, giving $O(2^{|S|}/r^2)$ terms by the pair bound. Integrate the counts up to depth $3l$ using the trivial estimate below the smallest dyadic threshold. The same bounds apply to the positive weights in \eqref{center}, since a term of depth at least $\eta$ there requires $\|Ux\|\le H^{-\eta}$.
+
+For $|L|<r/100$ and $s<.04r$, the contributing old divisors have at most $.06r$ bits, costing only an exponentially small fraction of $2^{|S|}$ for each such $S$ by a fair binomial tail. Of the rest at most one center occurs, since $L\le H^{.011r+6m}$ by the ordinary band sizes. Take $C_*\ge 3000$. Distinct such reduced fractions have separation greater than $2H^{-.04r}$. Call the remaining center principal if it exists.
+
+\emph{Evaluation of the principal term.} Suppose $Q/L$ has $k\ge.99r$ ordinary primes and $j_1,j_2\le m$ variable primes. Replace their log sizes in \eqref{center} by the targets at cost $O(2^{|B|}/r^2)$ per output, keeping $s$ fixed. For the moment let $b,i_1,i_2$ count the indices of $B=S/L$. After removing the sign $-\mu(B)$, the resulting expression is
+\[
+        (I-T_{a_1})^{i_1}(I-T_{a_2})^{i_2}F_b(s),
+   \quad T_a F(s)=F(s-a),\qquad
+        F_b(s)=\sum_{d=0}^b(-1)^d\binom bd(s-d)_+ .
+\]
+At integers $n$ and $b\ge2$, $F_b(n)=(-1)^{n-1}\binom{b-2}{n-1}$, extended by zero. Interpolate linearly. Let $D_\nu\sim\Bin(i_\nu,1/2)$ independently for $\nu=1,2$. Then
+\begin{align}
+ &-2^{-|B|}(I-T_{a_1})^{i_1}(I-T_{a_2})^{i_2}F_b(s) \nonumber\\
+ &\quad =
+   \frac{\Gamma(b,i_1,i_2;s)}{\sqrt r}\,
+        \EE\tau(s+h_1D_1+h_2D_2)
+        +O\left(\frac{1+\sqrt m}{b}\right).                  \label{inter}
+\end{align}
+Indeed consecutive probabilities in a fair binomial of size $b-2$ differ by $O(1/b)$, by splitting it in two and using the first-difference $1$-norm of one and the maximum of the other. Thus at both endpoints of the interpolation we may replace the binomial amplitude by the one at $n_0$ at cost $O((1+\sum_\nu|D_\nu-i_\nu/2|)/b)$. The alternating signs cancel because each target is an odd integer minus $h_\nu$ and $\tau(t+1)=-\tau(t)$. This proves \eqref{inter} uniformly, also near the boundary of the binomial support.
+
+For $b\ge r/3$ one has $0\le\Gamma\le1$ for large $r$ and
+\[
+    |\EE\tau(s+h_1D_1+h_2D_2)-\tau(s+\alpha)|
+                \le 8/\sqrt m+\xi .
+\]
+In particular \eqref{inter} after multiplication by $\sqrt r$ has total error $O(C_*^{-1/2}+\xi)+o(1)$ with absolute implied constants if this replacement is made. When $L=1$, adding \eqref{remainder} and the small-center estimate gives \eqref{local}.
+
+To see the global bounds, for fixed $i_1,i_2$ the integer $n_0$ is independent of $b$. Summing over the ordinary outputs gives
+\begin{align*}
+ \sum_{b=2}^k\binom kb 2^b\,\Gamma(b,i_1,i_2;s)/\sqrt r
+   &=\frac{3^k}{4}\left(\pr\{\Bin(k,1/3)=n_0\}+O(1/k)\right)\\
+   &\le (1+o(1))D_k^* .
+\end{align*}
+Mix the fair binomial over $b$ with law $\Bin(k,2/3)$ and add back two trials, at cost $O(1/b)$ in the conditional probability. Stirling's formula gives the inequality and also a ratio $1+O(C_*^{-1/2})+o(1)$ if $n_0=k/3+O(C_*^{1/4}\sqrt m)$ with absolute constants. The small $b$ tail can always be bounded trivially. Summing \eqref{inter} against output counts and bounding the wave by one gives an upper bound for the principal norm divided by $L^*$ of
+\[
+              (D_k^*/D_r^*)3^{j_1+j_2-2m}
+                        \big(1+O(C_*^{-1/2})+o(1)\big).
+\]
+For $L>1$ this is at most $.35$ for large parameters, since at least one prime is missing. The summed errors from the other centers are $o(L^*)$. Thus $\|E\|_1>.5L^*$ requires $L=1$ and \eqref{local} follows, with the asserted global upper bound.
+
+For the lower bound choose
+\[
+ s=r/3+(a_1+a_2)m/3+O(1)
+      \quad\text{with}\quad s+(h_1+h_2)m/3\in2\ZZ .
+\]
+In particular $0<s<\lambda_Q$. Then $\delta=H^{-s}/2$ gives exactly the principal center $L=1$ at the prescribed coordinate. In the normalized output sum $i_1,i_2$ are independent $\Bin(m,2/3)$. Outside probability $O(C_*^{-1/2})$ both differ from $2m/3$ by at most $C_*^{1/4}\sqrt m$. Thus the averaged ordinary amplitude has ratio at least $1-O(C_*^{-1/2})-o(1)$ to its upper estimate. The expected absolute difference of the wave from one costs $O(\xi)+o(1)$, by the Lipschitz bound and the variances, using the uniform upper bound for the ordinary amplitude. This proves the lower assertion by the same choices of parameters.
+\end{proof}
+
+\section{Approximation with integer relations}\label{newgrid}
+
+Consider independent selections of primes, with probabilities $1/p+O(1/p^2)$ outside a fixed finite set. Write $P(Y)$ for their product through $Y$ and take $P=P(Y)$ in this section. The constant in the error may be fixed in advance. The choices within the $l$ new bands are independent of this sample. We use integer $u$, with $l$ sufficiently large and $l\le\log u$.
+
+We use two successive blocks at a time. When a phase is lifted through the first, the required precision is set by the product \emph{below the second}. This allows a long list of simultaneous target phases, without asking for empty intervals between the old primes. Linear relations coming from the second block are allowed, provided they also hold at the targets.
+
+\begin{lemma}\label{root}
+There is an absolute constant $C$ independent of $C_1$ with the following properties. Except with probability $O(\exp(-c\sqrt l))$, one has
+\begin{equation}\label{coord}
+           \log P+\max_t\|v_P(t)\|_\infty\le \exp(Cl)\log Y .
+\end{equation}
+There is a prime $p_0\mid P$ such that for every list $\theta_V\in\TT$ indexed by $V\mid Q$ and every real $|\delta|\le1/8$, one can take an integer $z$, either divisible or indivisible by $p_0$ as prescribed, with
+\begin{equation}\label{grid}
+      \max_{V\mid Q}
+        \left\|v_P\left(\frac{V(z+\delta)}P\right)-v_P(\theta_V)\right\|_1
+                         \le \exp(Cl)\log Y .
+\end{equation}
+The threshold on $u$ may depend on $C_1$ and the fixed local data. Apart from the count conditions below, the probabilities of failure are summable over $u$, also when $l$ varies.
+\end{lemma}
+
+\subsection{The choice of scales}
+
+Write $W(u)=\omega(P(\exp(e^u)))$. Require
+\begin{equation}\label{back}
+      |W(u)-W(u-t)-t|\le .002t+2\sqrt l
+                 \qquad (0\le t\le u+1).
+\end{equation}
+Indeed the mean is $t+O(1)$ by Mertens' theorem. Exponential Markov bounds at small fixed positive and negative parameters, using the allowance $.002t+\sqrt l$ and summed over the integer values of $t$, cost $O(\exp(-c\sqrt l))$. Interpolate monotonically. The fixed list only affects intervals of length $u-O(1)$ where the allowed linear error absorbs it. By \eqref{step}, adjoining a prime $p$ at most doubles the largest coordinate, apart from an error $\le 2\log p$. Hence \eqref{coord} follows by summing by unit distances $j$ backwards from $u$, using $2^{1.002j+O(\sqrt l)}e^{-j}$ and $O(1+j+\sqrt l)$ primes per interval.
+
+Set $s_0=0$ and $s_i=1000l(1.05)^{i-1}$ for $i\ge1$, stopping at the last $s_b\le .7u$. Put
+\[
+ Y_i=\exp(e^{u-s_i}),\quad P_i=P(Y_i),\quad R_i=P_{i-1}/P_i,\quad
+ n_i=\omega(R_i).
+\]
+In particular $P_0=P$. From \eqref{back},
+\[
+ \log P_i\ll(1+s_i+\sqrt l)\log Y_i,\qquad
+ n_1\le2s_1,\qquad n_{i+1}\le .056s_i\quad(1\le i<b).
+\]
+For the first estimate sum the upper bound on counts at distances $s_i+j$ against $e^{-j}$. Thus for an absolute $C$,
+\begin{equation}\label{add}
+ \sum_{i=1}^{b-1}3^{n_i+n_{i+1}}(1+\log P_{i-1})
+                        \le e^{Cl}\log Y .
+\end{equation}
+For $i\ge2$ the factor $e^{-s_{i-1}}$ absorbs the two counts in the exponent. Since $s_{b-1}>.7u/(1.05)^2$, \eqref{back} gives $.29u\le\omega(P_{b-1})\le .38u$ for large $u$. Choose any $p_0\mid P_{b-1}$. Also
+\[
+        L_{P_{b-1}}\ll 3^{.38u}(1+u)e^{.37u}=o(\log Y)
+\]
+by \eqref{tel}.
+
+\subsection{Congruences which must be identities}
+
+For $1\le i<b$ take
+\[
+        F_i=\left\lceil Y_{i+1}^{K(1+s_{i+1})}\right\rceil
+                     \ge (P_{i+1}Y_{i+1})^{10}
+\]
+with $K$ a sufficiently large absolute constant. For $p\mid R_i$ let $T_p$ be the product of the selected primes strictly between $Y_{i+1}$ and $p$. This includes $R_{i+1}$. Write $\Delta=\log\log p-(u-s_{i+1})$. Then
+\[
+ \Delta\ge .05s_i\ge50l,\qquad
+ \omega(T_p)\le1.002\Delta+.004s_{i+1}+O(\sqrt l)\le1.1\Delta .
+\]
+In particular
+\begin{equation}\label{list}
+                (2F_i+1)^{2^{l+\omega(T_p)}}\le p^{1/3}
+\end{equation}
+for large $l$, since $(1.1+.02)\log2<.78$ and $\log(1+s_{i+1})=o(\Delta)$.
+
+First exclude the event that, at some such $p$, a nonzero \emph{integer} of the form
+\begin{equation}\label{sums}
+                    \sum_{d\mid T_p}c_d d,\qquad |c_d|\le F_i,
+                     \qquad c_d\in\ZZ,
+\end{equation}
+is divisible by $p$. Exact zeros are permitted. On the count conditions the exclusion costs a summable error over $u$, even if we sum over all $l\le\log u$ in the stated range. For clarity, first reveal the selections up to $Y_i$, then the first $j$ selected primes after $Y_i$, with $j=0,\dots,\lceil2u\rceil$. This fixes the list of sums for the next selection. Partition possible values of that next prime by unit intervals of log log size. If the lower endpoint in prime size is $Z$, the upper is at most $Z^{\e}$, and $Z\ge \exp(\exp(.3u-1))$. Use only lists and groups for which \eqref{list} is possible, so there are at most $Z^{\e/3}$ sums. Each nonzero sum has $O((1+u)^2 e^u)$ distinct prime factors by the trivial size bound. Each given prime is next with probability at most $2/Z$. As $\e/3<1$, summing over the groups, indices and scales proves the assertion. This argument intersects with the counts, without conditioning on future counts.
+
+Now for a list $c_{d,V}$ with $d\mid T_p$, $V\mid Q$, consider
+$\sum_V V\sum_d c_{d,V}d$. If any inner sum is nonzero as an integer then the expression is a nonzero multilinear polynomial modulo $p$ in the new primes. Each residue of a new prime has probability $O(l^4(1+\log H)/p)$ by summing over integers in a progression, since $p\le Y<H$. A nonzero polynomial of total degree at most $l$ vanishes with probability at most $l$ times the largest atom, by induction on the variables. By \eqref{list} the cost of excluding all such zeros is
+\[
+              O\left(l^5(1+\log H)\sum_{i<b}
+                                      \sum_{p\mid R_i} p^{-2/3}\right).
+\]
+This too is summable on the count conditions.
+
+It follows that for arbitrary integer coefficients of absolute value at most $F_i$ and indices
+$U\mid R_i$, $U\ne R_i$, $W\mid R_{i+1}$, $V\mid Q$, one has
+\begin{equation}\label{cong}
+ R_i\ \Big|\ \sum_{U,W,V}c_{UWV}UWV
+   \quad\Longrightarrow\quad
+        \sum_{U,W} c_{UWV}UW=0\quad\text{in }\ZZ\text{ for each }V .
+\end{equation}
+Reduce first at the largest prime $p$ of $R_i$. The terms missing $p$ give sums of the form \eqref{sums} for each $V$, all of which must vanish. Remove them and divide the rest by $p$. Repeat with the next largest prime. Each time the terms that are discarded sum to zero separately for each $V$, and their coefficients are still taken from the original list. There are no terms left at the end, since $U=R_i$ was excluded.
+
+\subsection{Positive weights on the discrete grid}
+
+Start with $\theta^{(0)}_V=\theta_V$ and set $\theta^{(i)}_V=R_i\theta^{(i-1)}_V$. Take $z_{b-1}$ equal to zero or one as required modulo $p_0$. For $i=b-1,\ldots,1$ choose $z_{i-1}=z_i+P_i k$ with $k$ modulo $R_i$. Use the errors
+\[
+       e_{UWV}(k)= UWV\,\frac{z_{i-1}+\delta}{P_{i-1}}
+                              -UW\theta^{(i-1)}_V \pmod1
+\]
+for the indices in \eqref{cong}. Weight the uniform law of $k$ by the product of Fej\'er kernels of order $F_i$ at these errors. Its integral is \emph{at least one}. Indeed write $F=F_i$ and $a_j=(1-|j|/F)_+$. Each surviving Fourier term satisfies the congruence in \eqref{cong}. By its conclusion the constant part of the phase vanishes identically, even with $\delta$ present. Each retained term is thus a product of nonnegative $a_j$, and the all-zero term is one.
+
+Multiply this weight by the cosine of $2\pi$ times any one error. The corresponding coefficient changes to $(a_{j-1}+a_{j+1})/2\ge (1-1/F)a_j$. The support is still within $[-F,F]$ in each index, so \eqref{cong} still applies. Thus every cosine has expectation at least $1-1/F$ after normalization. In particular we can take $k$ with
+\[
+        \sum_{U,W,V}\|e_{UWV}(k)\|
+              \ll 2^{l+n_i+n_{i+1}}F_i^{-1/2}=o(1/P_{i+1}).
+\]
+
+At level $i$ expand through $R_i$ by \eqref{tel} at actual and target phases. For every proper $U\mid R_i$ expand again through $R_{i+1}$. At the resulting phases on $P_{i+1}$ use \eqref{lip} and the estimates for the errors. Since $F_i$ dominates every fixed exponential in $u$, the little-oh estimate here holds uniformly in $i$. The total cost for each $V$ at this level, including both expansion errors, is
+$O(3^{n_i+n_{i+1}}(1+\log P_{i-1}))$ since $P_{i+1}\le P_{i-1}$. The full $U=R_i$ occurs only once, with coefficient one, and passes exactly to level $i$ with the new target $\theta^{(i)}_V$ and the same offset $\delta$. Thus errors add, and the unexpanded final cost is at most $2L_{P_{b-1}}$. By \eqref{add} this proves \eqref{grid} with $z=z_0$. The imposed residue modulo $p_0$ persists throughout. This proves Lemma~\ref{root}.\hfill$\square$
+
+\subsection{Loss on one block}
+
+Choose $C_1$ in Section~\ref{block} sufficiently large compared with $C$ in Lemma~\ref{root}. For the old contribution in \eqref{exact} choose a diameter pair of phases for $P$. At the first new phase prescribe the first member when $\mu(V)=1$ and the second when $\mu(V)=-1$. Reverse those choices at the second new phase. By \eqref{grid} the old terms in their difference have norm at least
+$3^l\Delta_P-O(3^l e^{Cl}\log Y)$. Use the offset in Lemma~\ref{profile} at both phases. Require just one of the two integers $z$ to be divisible by $p_0$. Thus the two main errors lie in distinct old coordinates. On those coordinates the old terms cost at most $O(3^l e^{Cl}\log Y)$ by \eqref{coord}, which is $o(L^*)$. Applying the triangle inequality on the respective coordinates gives
+\begin{equation}\label{plus}
+                        \Delta_{PQ}\ge 3^l\Delta_P+1.95 L^* .
+\end{equation}
+
+\section{A restriction which keeps the size and changes the sign}\label{switch}
+
+The next result uses only \eqref{plus}, the estimates of Lemma~\ref{profile} and the coordinate bound \eqref{coord}. Put
+\[
+                   \beta=\exp(-.95l).
+\]
+For a sign $\sigma$ on $PQ$ consider the following consequences of the single condition
+\begin{equation}\label{near}
+                     W_{\sigma,PQ}>\Delta_{PQ}-\beta L^*.
+\end{equation}
+
+\begin{proposition}\label{path}
+Under \eqref{near} there is a fixed old coordinate $d$ and two maps from $m$ bits to the prime bits of $Q$, each using only constants, input variables and their complements as coordinate functions, with the following properties.
+\begin{enumerate}
+ \item On the first map, $\sigma(dS)$ is constant on all inputs with weight in some consecutive interval of at least $c m$ integer weights. It has the opposite value at all inputs of some greater weight.
+ \item On the second map, $\sigma(dS)$ is constant separately at each of at least $c\sqrt m$ increasing weights, with signs alternating between them.
+\end{enumerate}
+Here $c>0$ is absolute, and the assertions apply equally to the twist $\mu(dS)\sigma(dS)$. In fact the same conclusions hold for the forced signs of a test vector with entries in $[-1,1]$ satisfying \eqref{near}. At every entry used in the indicated weight layers its value differs from the forced sign by at most $\exp(-.04l)$.
+\end{proposition}
+
+\begin{proof}
+Take phases $t_+,t_-$ giving the width and write $V=v_{PQ}(t_+)-v_{PQ}(t_-)$. For the old terms in \eqref{exact} the total norm in the difference is at most $3^l\Delta_P$. Thus \eqref{plus}--\eqref{near} imply
+\[
+           \|E(t_+)-E(t_-)\|_1\ge1.9L^* .
+\]
+By the upper bound $1.02L^*$ both errors satisfy \eqref{local}, with parameters $(d_\pm,s_\pm)$. Define
+\[
+    A_d(b,i_1,i_2)=\sum_{\nu=\pm1}\nu\ind_{d=d_\nu}
+           \Gamma(b,i_1,i_2;s_\nu)\tau(s_\nu+\alpha).
+\]
+There exist $b_0\in[.55r,.8r]$, $i_1^0,i_2^0\in[0,m]$ and $d\in\{d_+,d_-\}$ with
+\begin{equation}\label{visible}
+                 |A_d(b_0,i_1^0,i_2^0)|\ge .1 .
+\end{equation}
+Otherwise the norm of the difference would be at most
+$(2\cdot .1+.002+o(1))3^l T/\sqrt r$ by \eqref{local} and the tail bound, whereas $1.9\cdot3/(8\sqrt\pi)>.39$.
+
+We freeze the two binomial amplitudes at these counts. For $0\le i_1,i_2\le m$ put
+\[
+         b=b_0+3(i_1^0+i_2^0-i_1-i_2),
+\quad G(y)=\sum_{\nu=\pm1}\nu\ind_{d=d_\nu}
+                \Gamma(b_0,i_1^0,i_2^0;s_\nu)\tau(s_\nu+y).
+\]
+All such $b$ are in $[r/2,.85r]$. We claim that for all actual blocks $S$ with these counts,
+\begin{equation}\label{freeze}
+             \left|\frac{\sqrt r\,\mu(S)}{T2^{|S|}} V_{dS}
+                             -G(\alpha)\right|<.01 .
+\end{equation}
+Indeed the old terms here have normalized size at most $2\sqrt r\, e^{Cl}/A$, arbitrarily small. The error in the difference in \eqref{local} is less than $.002$. To replace the amplitudes, observe that
+\[
+ n_0-b/2=s_\nu-\frac{b_0+3(i_1^0+i_2^0)}2+\alpha+O(1).
+\]
+Thus this centered index changes by at most $O(1+\xi\sqrt m)$, while $|b-b_0|\le6m$. The uniform fair binomial estimate
+\[
+ \Gamma(b,i_1,i_2;s)=\frac14\sqrt{\frac{2r}{\pi(b-2)}}
+             \exp\left(-\frac{2(n_0-b/2)^2}{b-2}\right)+o(1)
+\]
+holds throughout this range. It follows from Stirling's formula within $\sqrt r\log r$ of the center and the exponential tail outside. The Gaussian has bounded derivatives in $(n_0-b/2)/\sqrt r$ and $(b-2)/r$ on the indicated range. The replacement therefore costs $O(C_*^{-1}+\xi/\sqrt{C_*})+o(1)$, uniformly in both phases. This proves \eqref{freeze}.
+
+Now $G$ has period two, $G(y+1)=-G(y)$, Lipschitz constant at most four and maximum at least $.1$ by \eqref{visible}. Intervals of radius $.005$ about a maximum and each of its integer translates therefore have $|G|\ge.08$ with alternating signs. At every output in these intervals \eqref{freeze} implies $|V_{dS}|\ge .07\, T2^{|S|}/\sqrt r$. Since
+\[
+         \sum_{d',S}(|V_{d'S}|-\sigma(d'S)V_{d'S})<\beta L^*
+\]
+and every summand is nonnegative, the distance of the test vector there from the forced sign is at most
+\[
+    \frac{\beta L^*\sqrt r}{.07\,T\,2^{|S|}}
+       \ll e^{-.95l}3^l 2^{-r/2}\le e^{-.04l}.
+\]
+Only the bound $\|\sigma\|_\infty\le1$ and \eqref{near} were used. In particular a true sign must be exact there.
+
+For the first map, fix $i_2=i_2^0$ with any choice of those prime bits. Take $m$ disjoint triples of ordinary bits, one per first-group variable. Set every bit of each triple equal to the complement of the corresponding variable, and choose the remaining ordinary bits fixed to give $b=b_0+3(i_1^0-i_1)$. This is possible since $b_0$ stays far from either endpoint. The parity of $|S|$ is constant. The parameter $\alpha$ traverses an interval of length four with step $4/m$. Starting at distance between $.1$ and $2.1$ from the left endpoint, we can center an interval of radius $.005$ about a maximum of $G$. Its translate by one lies strictly later in the same traversal. This proves the first assertion.
+
+For the other map keep the first group fixed instead and use the same triples with the second group. Now $\alpha$ traverses length $\xi\sqrt m/2$ in steps $\xi/(2\sqrt m)$. It visits $\gg_\xi\sqrt m$ of the alternating intervals in succession. The parity is again fixed, proving the proposition.
+\end{proof}
+
+\begin{corollary}\label{minus}
+For an absolute $c>0$ one has $W_{\sigma,PQ}\le\Delta_{PQ}-\beta L^*$ if any of the following conditions holds on every slice obtained by fixing all the old bits.
+\begin{enumerate}
+ \item The Boolean exponent of $\mu\sigma$ has degree at most $cm$ over $\FF_2$.
+ \item Either $\sigma$ or $\mu\sigma$ is the strict sign of a real polynomial of degree at most $c\sqrt m$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Both maps in Proposition~\ref{path} preserve the stated degree bounds by substitution. In the first case fix as many input bits to one as the first weight of the constant interval. The resulting polynomial, after subtracting that constant in Boolean notation, vanishes at every input of weight at most its degree for small enough $c$. Coefficient inversion on subsets gives zero identically, contradicting the later weight. In the second case average the real polynomial over each weight layer. A monomial of degree $j$ averages at weight $i$ to $\binom ij/\binom mj$, polynomial of degree $j$ in $i$. The resulting real polynomial has a zero between every two successive forced layers of opposite signs. This contradicts the degree bound for small enough $c$.
+\end{proof}
+
+\section{Finding the prime blocks}\label{accounting}
+
+\subsection{The prime model}
+
+For integer sampling use independent valuations with $\pr(v_p\ge i)=p^{-i}$ for $i\ge1$. For shifted primes use independent valuations with $\pr(v_p\ge i)=1/\varphi(p^i)$ at $p\nmid a$ and zero at $p\mid a$. Condition the model on valuations at most one and the fixed prime requirements. The conditioning probability is positive since the excluded tails are summable and the data admissible. The resulting selections are independent with probabilities $1/p+O_a(p^{-2})$ outside the fixed data.
+
+For $v\ge2$ put $Z=x^{1/v}$. Before conditioning, the vector of valuations through $Z$ for the actual sample is within
+\[
+            O_a\big(\exp(-c v\log v)+1/\log x\big)
+\]
+in total variation of this independent model, with $v$ fixed and $x$ sufficiently large. These are Theorems A and 1 of \cite{ford}, using the Bombieri--Vinogradov case of Hypothesis Z in the latter, for example with $\gamma=1/2$ and $\alpha=1/4$. The comparison for $(x,2x]$ follows by subtracting the counts up to $x$ from those up to $2x$ and using the prime number theorem. The exclusion of larger squares costs $O_a((\log x)/Z)$ by counting multiples through $3x$, also for the prime sample. Thus the actual conditioning probability tends to its model value by taking $v$ arbitrarily large. We may couple the conditioned samples through $Z$ with arbitrarily small failure probability by fixing $v$ large and then taking $x$ large. At most $2v$ further primes occur in the actual sample.
+
+In the model $W(u)/u\to1$ almost surely by Mertens' theorem and exponential Markov bounds on the integers, followed by interpolation. The selected primes in order have logarithms $\exp(i+o(i))$. Hence
+\[
+      \sup_y\frac{L_{P(y)}}{3^{\omega(P(y))}}<\infty
+                            \quad\text{almost surely},
+\]
+by \eqref{tel} and $\log3>1$. In the coupling, $W(\log\log Z)=(1+o(1))N$ with high probability. By \eqref{tel} the contribution of primes above $Z$ to $L_n/3^w$ is $O_v(3^{-W(\log\log Z)}\log x)$, tending to zero in probability on the coupling event. Since the failure probability is arbitrary, we obtain
+\begin{equation}\label{tight}
+       w/N\ \longrightarrow\ 1\ \text{ in probability},
+       \qquad \log B(n)/3^w=\Op(1)
+\end{equation}
+by \eqref{best}. Here $\Op(1)$ means bounded in probability.
+
+\subsection{Frequency of successful blocks}
+
+Use $M=PQ$ as above, $R=n/M$ and $j=\omega(R)$. Call a block successful if \eqref{plus}, Proposition~\ref{path} and Corollary~\ref{minus} hold and the Hausdorff distance of Lemma~\ref{phase} is at most $3^j\beta L^*/32$. We also require $\omega(P)\le1.01u$ and that $M$ consists of all the primes of $n$ up to the end of the block.
+
+For a dyadic $X$ use integral times $u$ in $[X/12,X/9]$. For growing $X$ set
+\begin{equation}\label{choose}
+    m=\left\lfloor c_3\frac{\log X}{\log\log X}\right\rfloor,\qquad
+    r=C_*m,\qquad l=r+2m .
+\end{equation}
+Choose $c_3>0$ sufficiently small in terms of $\epsilon$, so in particular $l\le\log u$ for large $X$. For fixed $D$ we will also use a fixed $m$ large enough for all our estimates and for $D\le c\sqrt m/2$, with $c$ as in Corollary~\ref{minus}.
+
+\begin{lemma}\label{freq}
+With probability tending to one, simultaneously at all dyadic $X$ between a growing threshold and $1.1N$, there are at least $X^{1-\epsilon/2}$ disjoint successful blocks for \eqref{choose}. For fixed sufficiently large $m$ there are at least $c_m X$ such blocks with $c_m>0$.
+\end{lemma}
+
+\begin{proof}
+First work in the independent model. For both choices of $m$ put
+\[
+      Y'=H^{3l+1},\qquad L'=\exp(C_2\sqrt l),\qquad
+      F=\lceil (Y')^{10}\rceil .
+\]
+The local trial requires exactly the prescribed $l$ primes between $Y$ and $Y'$, and no selections between $Y'$ and $(Y')^{L'}$. By \eqref{coord} we have $M\le Y'$ on good histories. The time length of the trial is $\log(A(3l+1)L')=O(l)$. Its probability is at least $\exp(-C l\log l)$. Indeed an empty interval has probability $\gg 1/(A(3l+1)L')$ by Mertens' theorem, and the additional factor for exactly one prime in each band is the product of the sums of selection odds in the bands. Each such sum is $\gg l^{-4}$ by the usual Mertens estimate with error $O(1/\log H)$, as the bands have log-log length $\gg l^{-4}$. This also verifies the point probabilities used in Sections~\ref{block} and~\ref{newgrid}. For \eqref{choose} take $c_3$ small enough that this lower bound for the local probability is at least $X^{-\epsilon/4}$ eventually. Choose a deterministic subcollection of $\gg X/l$ trials with disjoint time intervals.
+
+For the continuation beyond the local trial use groups
+\[
+      (Y')^{L'\exp(i)}<q\le (Y')^{L'\exp(i+1)},\qquad i=0,1,\ldots .
+\]
+Require that the cumulative counts through the first $i$ groups be between $.96i-\sqrt l$ and $1.2i+\sqrt l$. The total failure probability is $O(\exp(-c\sqrt l))$ by the same exponential Markov estimate as in \eqref{back}. The upper counts imply absence of nontrivial relations at bound $F$ on every subsequent prefix, except with probability $O((Y')^{-2})$ on these count conditions. In detail, choose $C_2$ large enough that
+\[
+     2^{1.2(i+1)+\sqrt l}\log(2F+1)
+                   \le \tfrac13 L' e^i\log Y'\qquad (i\ge0).
+\]
+At the first failure, reduce a relation at the latest prime. The terms missing that prime give a nonzero integer sum on the earlier divisors, since otherwise those terms or the remaining terms after division would give an earlier failure. This nonzero sum is divisible by the latest prime. There are at most $(Y')^{L'e^i/3}$ candidate sums in group $i$ after any history meeting the upper count there. Each has $O(i+1+\sqrt l)$ prime factors in the group by the trivial size bound. The probability of any one prime being next is at most $2(Y')^{-L'e^i}$. Summing over the $O(1+i+\sqrt l)$ possible earlier counts and then the groups proves the claimed error. The lower counts give
+\[
+ \sum_{i=1}^{j}3^{-i}\log q_i
+           \ll e^{O(\sqrt l)}\log Y',
+\]
+by summing $(1+i+\sqrt l)e^i3^{-.96 i}$ over groups with the prefactors $L'3^{\sqrt l}$. The second term of \eqref{haus} divided by $3^j$ is negligible since $M\le Y'$. For growing $l$ one has $e^{O(\sqrt l)}\log Y'=o(\beta L^*)$ since $L^*\asymp 3^l T/\sqrt r$ and $\log3>.95$. For all sufficiently large $l$, fixed or growing, the resulting error in \eqref{haus} is at most $3^j\beta L^*/64$.
+
+The local trial indicators are independent within the collection. Their expected sum is $\gg X^{1-\epsilon/4}/l$. By the exponential lower tail estimate the actual sum exceeds half its expectation except with summably small probability over dyadic $X$. On each trial, conditional only on that local event, the probability of failure of the additional history, profile or continuation conditions is $O(\exp(-c\sqrt l))$ for all sufficiently large $X$. The conditions refer to independent ranges or use the stated bounds conditional on the new prime bands. By Markov's inequality the total number discarded is at most one fourth of the expectation except with probability $O(\exp(-c\sqrt l))$. This is summable over dyadic $X$ by \eqref{choose}.
+
+For fixed sufficiently large $m$ use the same conditions. Take integral times on a fixed spacing greater than the local trial length. For each such time retain the local trial, the backward count conditions on integer lengths with allowance $.002t+\sqrt l$, and the continuation counts. The event has probability bounded below by $p_m>0$ for large $u$, since the outside count failures conditional on the trial have probability $O(\exp(-c\sqrt l))$ and we take $l$ sufficiently large. Omit the arithmetic conditions temporarily. For $D'$ sufficiently large in terms of $m$, dropping count windows longer than $D'/2$ gives a superset determined within $[u-D',u+D']$ in log-log time, at probability cost $O_m(\exp(-cD'))$. This follows by summing the exponential bounds on the omitted lengths. Use $D'=\sqrt X$, so the count of supersets has variance $O_m(X^{3/2})$ by independence beyond distance $2D'$. Chebyshev's inequality, then Markov's inequality on the excess, give $\gg_m X$ events except with summable errors over dyadic $X$. All arithmetic failures on these events are summable over $u$, including those in Lemma~\ref{profile}, the congruences in Section~\ref{newgrid} and the relation failures in the continuation. Thus no assumption of independence between the full events is needed.
+
+Finally couple through $Z=x^{1/v}$ for $v$ sufficiently large and fixed, at arbitrarily small cost in probability, by the valuation comparison above. There are at most $2v$ further primes. All history and local tests are below $Z$ for large $x$, since $u<N/5$ and $\log\log Y'=u+O(l)$, with constants allowed to depend on the pattern for fixed $m$. Complete continuation groups before $Z$ give at least $.96(N-u)-O_v(l+1)$ subsequent primes. The primes above $Z$ cost at most
+\[
+      O_v\left(\log x\,3^{-.96(N-u)+O_v(l+1)}\right)=o(\log Y')
+\]
+in the discounted sum, since $.96\log3>1$. The entire continuation has at most $1.25(N-u)$. Thus
+\[
+     2^{1.25(N-u)}\log(2F+1)
+       \le \exp(u+1.25(\log2)(N-u)+O(l+1))\le \tfrac13\log Z .
+\]
+At a first failure of the relation condition beyond $Z$, a prime $q>Z$ must divide one of at most $Z^{1/3}$ nonzero sums for the preceding tail product $V_0\le3x$. Each has $O(\log x)$ prime divisors. For given $V_0,q$ the probability of $V_0q\mid n$ is $O(\log x/(V_0 q))$ by counting multiples through $3x$, also in the shifted experiment. Summing over $V_0\le3x$ and $O(N)$ trials gives $O(N(\log x)^3Z^{-2/3})=o(1)$. This proves the lemma, since the coupling error was arbitrary.
+\end{proof}
+
+
+We can now finish \eqref{order}. Choose a dyadic $X\in[\sqrt N,2\sqrt N]$ and use a successful block for fixed $m$. By \eqref{plus}, Lemma~\ref{phase} and the distance bound,
+\[
+       \Delta_n\ge 3^j L^*,\qquad
+       3^{j-w} L^*\gg_m\exp\big(u-\omega(P)\log3\big)
+                              \ge \exp(-.2u)
+\]
+for large $N$, using $\omega(P)\le1.01u$. As $L_n\ge\Delta_n/2$, \eqref{best} and \eqref{tight} imply \eqref{order}. In particular the additive error $O(\log x)$ in \eqref{best} is negligible here.
+
+\section{The effect of later primes}\label{conclude}
+
+\subsection{A signed maximum and an averaged width}
+
+Take a successful block, with $M=PQ$ and $R=n/M$. Put $j=\omega(R)$. Reserve the largest $j_2=\lfloor N/3\rfloor$ primes of $n$ as $R_2$ and write $R=R_1 R_2$, $j_1=j-j_2$. This same choice of $R_2$ works at every block since $\omega(M)\le1.01u+l<N/4$ for large $N$ and $w/N\to1$ in probability. Work on the simultaneous events of Lemma~\ref{freq}.
+
+Given $\sigma=\sigma_f$, set
+\begin{equation}\label{b}
+ b_{U,S}(d)=2^{-(j_1-|U|)}
+        \sum_{U\mid T_1\mid R_1}\mu(T_1/U)\sigma(dT_1S)
+       \qquad(U\mid R_1,\ S\mid R_2,\ d\mid M).
+\end{equation}
+Use the auxiliary law taking each bit of $U$ with probability $1/3$ and each bit of $S$ with probability $2/3$, independently. Expanding \eqref{product}, the signed expression against $\sigma$ is
+\[
+       \sum_{U\mid R_1}2^{j_1-|U|}\sum_{S\mid R_2}
+              \sum_{V'\mid S}\mu(S/V')\,
+                       b_{U,S}\cdot v_M(z_{UV'}).
+\]
+For $S>1$ there are $2^{|S|-1}$ terms of each sign in the inner sum. Pair opposite signs, at a cost of at most $W_{b_{U,S},M}$ per pair. When $S=1$ use $L_M$. This use of the reserved primes converts a maximum at one phase into a width estimate. Since the block is successful, the Hausdorff error is at most $\eta=3^j\beta L^*/32$. By \eqref{height} and nonnegativity of widths,
+\begin{equation}\label{average}
+       2\log H(f)\le 3^{j_1}L_M+
+         \tfrac12 3^j\EE_{U,S} W_{b_{U,S},M}+\eta+O(\log x).
+\end{equation}
+The term for $S=1$ pays for the unpaired vectors. The weights in the width term are exact, since $2^{j_1-|U|}2^{|S|}/3^j$ is the probability of $(U,S)$. On the other hand \eqref{best}, $L_n\ge\Delta_n/2$ and Lemma~\ref{phase} give
+\[
+       2\log B(n)\ge \tfrac12 3^j\Delta_M-\eta-O(\log x).
+\]
+
+For every $s$ in Theorem~\ref{main} use the dyadic $X$ with $X\le V<2X$. We can take the growing threshold in Lemma~\ref{freq} below $\min(s_*,N/2)/2$, and $X\le1.1N$ with high probability. We claim that for every $f$ in that theorem and every successful block used at this $X$,
+\begin{equation}\label{forced}
+            \EE_{U,S}(\Delta_M-W_{b_{U,S},M})<\beta L^*/4 .
+\end{equation}
+Indeed if this fails, subtraction gives
+\begin{equation}\label{loss}
+    2\log (B(n)/H(f))\ \ge\
+                    3^j\beta L^*/16-3^{j_1}L_M-O(\log x).
+\end{equation}
+Here $u\le V/9$ and
+\[
+       3^{j-w}\beta L^*\gg
+        \frac{\beta A\exp(u-(\log3)\omega(P))}{\sqrt r}
+                       \ge e^{-.2u}
+\]
+for all sufficiently large $X$. This uses $\omega(P)\le1.01u$ and $l=O(\log X)$. The two error terms divided by $3^w$ are respectively $O_{\mathbb P}(3^{-j_2})$ and at most $e^{-.06N}$ with probability tending to one. For the first estimate, all these $M$ are prefixes in the coupling below $Z$, so the simultaneous normalized bound in Section~\ref{accounting} applies. Also $2e^{-s}\log B(n)/3^w=e^{-s}\Op(1)$ uniformly by \eqref{tight}. Thus \eqref{loss} is impossible on events of probability tending to one, proving \eqref{forced}. In particular
+\begin{equation}\label{highprob}
+       \pr_{U,S}\{W_{b_{U,S},M}>\Delta_M-\beta L^*\}>3/4 .
+\end{equation}
+
+\subsection{How the rank is counted}
+
+For the rank assertion suppose $F_f$ has degree at most $D\le cm/2$ on each fiber of a binary matrix $A_0$. Denote its columns in a set of primes $I$ by $(A_0)_I$. Write $C=R_1/U$ for the complementary set of bits. Let
+\[
+      d_C(A_0)=\operatorname{rank}(A_0)_{C\cup Q}
+                       -\operatorname{rank}(A_0)_C .
+\]
+Given $C$, choose a matrix $B$ such that $(A_0)_Q+(A_0)_C B$ has rank $d_C(A_0)$, by projecting the columns along the image of $(A_0)_C$ onto a complementary space. Apart from the factor $\mu(d)\mu(U)\mu(S)$, $b_{U,S}(d)$ is the mean of $(-1)^{F_f}$ with the $U$ bits set to one, the $C$ bits uniform and the $R_2$ bits fixed at $S$. In this uniform average use the substitution
+\[
+                   y\longmapsto y+Bz,\qquad
+                     z\in\FF_2^l,\quad y\in\FF_2^{|C|},
+\]
+where $z$ denotes the bits of $d$ in $Q$. For every fixed $y$ and every fixed old input the measurement now depends on at most $d_C(A_0)$ linear forms on $z$. Thus the composed Boolean exponent has degree at most $D+d_C(A_0)$, by multiplying each polynomial by the indicator of its fiber and summing over the fibers. A polynomial on a fiber extends in coordinates adapted to that fiber without increasing its degree.
+
+If $d_C(A_0)\le cm/2$, we may apply Corollary~\ref{minus} to each sign vector in this average and use convexity of width. Thus \eqref{highprob} implies $d_C(A_0)>cm/2$ with probability greater than $3/4$. Outside $R_2$, retain every column independently with probability $2/3$ and read retained columns from \emph{largest to smallest prime}. At the start of a successful block the span already seen has exactly the law of the span on $C$. From any basis of the new columns modulo this span an expected fraction $2/3$ will be retained. Thus the expected rank increase is at least $cm/4$ at each successful block. These increases add over disjoint blocks regardless of dependence.
+
+\subsection{Questions with arbitrarily many equations}
+
+Now let $t$ affine subspace questions $A_i x=b_i$ select a polynomial of degree $\le D$, with $D\le cm/2$. We can suppose $t\le V$ for the desired lower bounds. Use the deterministic cutoff
+\[
+        K=\lceil 20(\log(2X)+l)\rceil .
+\]
+At a given successful block call a question small if $\operatorname{rank}(A_i)_{R_1}\le K$ and let $A_0$ stack the matrices of all small questions. As $R_1$ grows this collection only shrinks.
+
+For every large question let $r_i(C)=\operatorname{rank}(A_i)_C$. With $C$ sampled as before,
+\[
+      \EE_C\, 2^{-r_i(C)}
+                  \le(2/3)^{\operatorname{rank}(A_i)_{R_1}}
+                  \le (2/3)^K .
+\]
+Indeed each column of a fixed basis is retained independently with probability $2/3$, and the number of retained basis columns is at most $r_i(C)$. Thus except with probability $o(1)$ over $C$, uniformly for the given list of questions,
+\begin{equation}\label{big}
+                    2^l\sum_{i\ {\rm large}}2^{-r_i(C)}<1/8 .
+\end{equation}
+This uses $t\le2X$. The result is deterministic for every list, since the exceptional probability here only refers to the auxiliary draw of $C$.
+
+Choose $(U,S)$ satisfying \eqref{big} and $W_{b_{U,S},M}>\Delta_M-\beta L^*$. Apply Proposition~\ref{path} to $b_{U,S}$, fixing its old input and using its first map. Choose $B$ for the current $A_0$ and draw $y$ uniformly as above. For each large question and fixed $z$, the probability that the answer after substitution is true is at most $2^{-r_i(C)}$, regardless of this choice of $B$ and old input. By \eqref{big}, with probability at least $7/8$ no large question is true anywhere on this input cube. Also, at each forced entry on the first map the probability of an incorrect sign in the uniform average defining $b_{U,S}$ is at most $\exp(-.04l)$ by Proposition~\ref{path}. There are at most $2^m$ entries on the map, and $2^m\exp(-.04l)<1/8$. Therefore some fixed $y$ simultaneously avoids all large questions and agrees with every forced sign.
+
+For this $y$, only the small questions can influence the polynomial chosen. As they are all determined by $A_0$, the resulting exponent on $z$ has degree at most $D+d_C(A_0)$. The first-map argument in Corollary~\ref{minus} therefore forces $d_C(A_0)>cm/2$, decreasing $c$ once if needed. By \eqref{highprob} and the probability estimate for \eqref{big}, this happens with probability at least $1/2$ over $C$ at every successful block.
+
+Again scan retained columns outside $R_2$ in decreasing order, using the current stack of small questions. The expected rank increase within each block is at least $cm/6$. At a gap between blocks first delete the questions which are no longer small, \emph{before} adjoining retained columns from the gap. At deletion the rank lost per question is at most $K+l$, since that question was small before the last block and at most $l$ columns have been added since. Any rank left at the end is likewise at most $K+l$ per remaining question. Each question is charged only once. Since additions in the gaps have nonnegative increments,
+\begin{equation}\label{price}
+      t(K+l)\ \ge\ \frac{cm}{6}
+                             \#\{\text{disjoint successful blocks used}\}.
+\end{equation}
+For fixed $m$ this gives $t\gg_m V/\log(2V)$. For growing $m$ the logarithmic factor is absorbed by the slack in Lemma~\ref{freq}.
+
+\subsection{Counting monomials in the original coordinates}
+
+Expand \eqref{b} directly without changing variables. Conditional on $U$, take $T_1$ uniform on its supersets in $R_1$. Then $S'=T_1S$ includes each prime of the entire tail $R$ independently with probability $2/3$. For either of the two tests in Corollary~\ref{minus}, with probability greater than $1/2$ the sign on $M$ after fixing $S'$ must fail that test. Otherwise convexity of width in \eqref{b} would give an expected deficit at least $\beta L^*/2$ in \eqref{forced}. The extra sign $\mu(T_1/U)$ is constant on $M$ and does not affect either test.
+
+Thus for $D\le cm$ for the binary polynomial, or $D\le c\sqrt m$ for a strict real sign representation of either sign, with probability greater than $1/2$ some monomial must meet $Q$ in more than $D$ indices and have all its indices in $R$ present in $S'$. Otherwise every further slice on $Q$ has the indicated representation.
+
+For a single monomial of support $J$, sum its probabilities over the blocks in which $|J\cap Q|\ge D+1$. They are bounded by
+\[
+    \sum_{\rm blocks}(2/3)^{|J\cap R|}
+             \le\sum_{i\ge0}(2/3)^{i(D+1)}
+             =\frac{1}{1-(2/3)^{D+1}} .
+\]
+Indeed take the blocks in decreasing order of prime size. Every preceding block in this list contributes at least $D+1$ more tail indices. The union bound gives at least one sixth as many high-degree monomials as successful blocks.
+
+For \eqref{choose}, the ranges of $D$ in \eqref{result} and \eqref{realthm} fit the bounds above for sufficiently small $c_\epsilon$. Since $X\le V<2X$, the estimates from $X^{1-\epsilon/2}$ successful blocks imply both results even with the factor $m/(K+l)$ in \eqref{price}. For fixed $D$ choose $m$ sufficiently large and fixed, and apply the fixed version of Lemma~\ref{freq}. This proves Theorem~\ref{main}.\hfill$\square$
+
+
+\begin{thebibliography}{9}
+\bibitem{ford}
+K. Ford,
+\href{https://arxiv.org/pdf/2408.03803\#page=3}{Poisson approximation of prime divisors of shifted primes},
+arXiv:2408.03803v4 (2026).
+
+\bibitem{pr}
+C. Pomerance and N. C. Ryan,
+\href{https://math.dartmouth.edu/~carlp/PDF/cyclo12.pdf}{Maximal height of divisors of $x^n-1$},
+Illinois J. Math. \textbf{51} (2007), 597--604.
+
+\bibitem{ward}
+N. C. Ryan, B. C. Ward and R. Ward,
+\href{https://arxiv.org/pdf/1009.5970\#page=6}{Some conjectures on the maximal height of divisors of $x^n-1$},
+arXiv:1009.5970v1 (2010).
+
+\bibitem{wardjournal}
+N. C. Ryan, B. C. Ward and R. Ward,
+\href{https://msp.org/involve/2010/3-4/involve-v3-n4-p08-s.pdf\#page=6}{Some conjectures on the maximal height of divisors of $x^n-1$},
+Involve \textbf{3} (2010), 451--457.
+\end{thebibliography}
+\end{document}

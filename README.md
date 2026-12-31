@@ -26,6 +26,8 @@ Brian Yu
 
 **[Coprime consecutive divisors](coprime-divisors/).** For squarefree integers with $n$ prime factors, the maximum number $g(n)$ of coprime consecutive divisor pairs satisfies $\sqrt{3}\le\lim_{n\to\infty}g(n)^{1/n}\lt 1.835996$. The exact rate in [Erdős #1100(iii)](https://www.erdosproblems.com/1100) remains open. [PDF](coprime-divisors/divisors.pdf)
 
+**[Boolean complexity of divisors of $X^n-1$](cyclotomic-divisors/).** For almost all squarefree $n$, both parity products in [Ryan, Ward and Ward’s Conjecture 4.1](https://arxiv.org/pdf/1009.5970#page=6) fall short of the maximal height by more than any fixed power of $n$. A finite counterexample occurs at $n=89\cdot127\cdot33871$. [PDF](cyclotomic-divisors/complexity.pdf) · [Integer check](cyclotomic-divisors/example.py)
+
 **[Quadratic Brown–Erdős–Sós densities for triple systems](quadratic-triples/).** A proof of [Camelo, Wang and Zhao’s density theorem](https://arxiv.org/abs/2612.44353) for every even $k\ge8$, with finite certificates for the upper bounds. [PDF](quadratic-triples/densities.pdf)
 
 **[Minimum support on slices and multislices](slice-distance/).** The [rank question of Plaza and Xiang](https://arxiv.org/pdf/1612.08124#page=16) for subset inclusion matrices has an affirmative answer for $n\gt 2r$ and a counterexample at $n=2r$. [PDF](slice-distance/support.pdf)
