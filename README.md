@@ -12,6 +12,8 @@ Brian Yu
 
 *Figure 1.* Diameter graphs of the maximizers. Open circles mark the three leaves that occur for every even $n\ge 6$.
 
+**Negative stepping up ([Erdős #1167](https://www.erdosproblems.com/1167)).** The cardinal partition implication of Erdős, Hajnal and Rado is independent of ZFC, assuming consistency. It holds in the constructible universe. In a forcing extension, the partition relation for triples on $2^\chi$ holds while the corresponding relation for pairs on $\chi=\aleph_{\omega_2}$ fails, with countably many colors. [Paper](https://hexagonmath.org/2701.00960v1) · [Lean](https://github.com/spiderduckpig/erdos-1167-lean/tree/8b48ac697a0c833dfc2208822f7a26a68001286f) · [Preflight](https://github.com/spiderduckpig/erdos-1167-lean/actions/runs/53079972318) · [Kernel verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53081585726)
+
 **Ramsey size-linearity ([Erdős #567(iii)](https://www.erdosproblems.com/567)).** Let $F$ be obtained by subdividing one edge of $K_4$ once. The bound $R(F,K_s)\gg s^{2+\delta}$ for some $\delta\gt 0$ disproves Ramsey size-linearity even against cliques. [Paper](https://github.com/spiderduckpig/erdos-567/blob/main/paper/erdos-567.pdf) · [Lean](https://github.com/spiderduckpig/erdos-567)
 
 **[Martinet’s tower question](https://doi.org/10.1007/BF01389902) (1978).** Five is the least 2-class rank that guarantees an infinite 2-class field tower for imaginary quadratic fields. The field $\mathbb Q(\sqrt{-766227})$ has rank four and tower length three, establishing sharpness of the classical bound. [Paper](https://github.com/spiderduckpig/martinet-2-class-tower/blob/main/paper/martinet.pdf) · [Lean proof of finiteness](https://github.com/spiderduckpig/martinet-2-class-tower)
